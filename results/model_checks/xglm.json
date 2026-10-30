@@ -1,0 +1,59 @@
+{
+  "model": "facebook/xglm-564M",
+  "dtype": "torch.bfloat16",
+  "sentences": 16,
+  "strata": [
+    "Arabic-English",
+    "Cantonese-English",
+    "German-French",
+    "Hindi-English (romanized)",
+    "Japanese-English",
+    "Korean-English",
+    "Russian-English",
+    "Spanish-English"
+  ],
+  "lookahead": {
+    "sentences": 16,
+    "max_change_up_to_t": 0.0,
+    "min_change_after_t": 0.740234375
+  },
+  "padding_max_diff": 0.009765625,
+  "learning_losses": [
+    1.3594,
+    0.8672,
+    0.6328,
+    0.4922,
+    0.4102,
+    0.3477,
+    0.2969,
+    0.25,
+    0.2217,
+    0.1982,
+    0.1709,
+    0.1504,
+    0.1387,
+    0.123,
+    0.1177,
+    0.1182,
+    0.1152,
+    0.1045,
+    0.0967,
+    0.0864,
+    0.0762,
+    0.0664,
+    0.062,
+    0.0635,
+    0.0508,
+    0.052,
+    0.0479,
+    0.0452,
+    0.0403,
+    0.0378
+  ],
+  "elapsed_s": 7821,
+  "passed": {
+    "no_lookahead": true,
+    "padding": true,
+    "learning": true
+  }
+}

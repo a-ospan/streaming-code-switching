@@ -56,8 +56,13 @@ class SwitchPredictor(nn.Module):
         self.register_buffer("sw_weight", weight, persistent=False)
 
     @classmethod
-    def from_pretrained(cls, name: str, **kwargs) -> "SwitchPredictor":
-        return cls(AutoModel.from_pretrained(name, config=causal_config(name)), **kwargs)
+    def from_pretrained(cls, name: str, dtype: torch.dtype | None = None, **kwargs) -> "SwitchPredictor":
+        """Load a pretrained backbone; `dtype` (e.g. torch.bfloat16) loads the weights directly in that
+        precision, which halves peak memory compared with loading in float32 and converting."""
+        backbone = AutoModel.from_pretrained(name, config=causal_config(name), dtype=dtype,
+                                             low_cpu_mem_usage=True)
+        model = cls(backbone, **kwargs)
+        return model.to(dtype) if dtype is not None else model
 
     @classmethod
     def from_config(cls, config, **kwargs) -> "SwitchPredictor":

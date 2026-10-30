@@ -1,0 +1,65 @@
+{
+  "model": "FacebookAI/xlm-roberta-base",
+  "dtype": "torch.float32",
+  "sentences": 16,
+  "strata": [
+    "Arabic-English",
+    "Cantonese-English",
+    "German-French",
+    "Hindi-English (romanized)",
+    "Japanese-English",
+    "Korean-English",
+    "Russian-English",
+    "Spanish-English"
+  ],
+  "lookahead": {
+    "sentences": 16,
+    "max_change_up_to_t": 0.0,
+    "min_change_after_t": 0.17109370231628418
+  },
+  "padding_max_diff": 4.76837158203125e-07,
+  "negative_control_bidirectional": {
+    "sentences": 16,
+    "max_change_up_to_t": 0.200025737285614,
+    "min_change_after_t": 0.19348247349262238
+  },
+  "learning_losses": [
+    2.025,
+    1.2132,
+    0.7496,
+    1.0504,
+    0.478,
+    0.3827,
+    0.4543,
+    0.2661,
+    0.1274,
+    0.1124,
+    0.2602,
+    0.122,
+    0.0604,
+    0.0598,
+    0.0864,
+    0.0746,
+    0.7381,
+    0.0864,
+    0.044,
+    0.0733,
+    0.0399,
+    0.0758,
+    0.0472,
+    0.0524,
+    0.0403,
+    0.1334,
+    0.0306,
+    0.2711,
+    0.0223,
+    0.035
+  ],
+  "elapsed_s": 274,
+  "passed": {
+    "no_lookahead": true,
+    "padding": true,
+    "learning": true,
+    "negative_control_detects_leak": true
+  }
+}
