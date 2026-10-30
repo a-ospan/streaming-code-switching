@@ -62,3 +62,14 @@ def test_batch_without_switches_has_finite_loss(model):
     ids = torch.tensor([[0, 11, 12, 2]])
     out = model(ids, torch.ones_like(ids), torch.tensor([[X, 0, 0, X]]), torch.tensor([[X, X, X, X]]))
     assert torch.isfinite(out.loss) and out.loss_dur.item() == 0.0
+
+
+@pytest.mark.parametrize("arch", list(TINY))
+def test_float16_checkpoint_loads_as_float32(arch, tmp_path):
+    """XGLM is stored in float16 on the Hub; training needs float32 weights (mixed precision rejects fp16)."""
+    from transformers import AutoModel
+    AutoModel.from_config(TINY[arch]).to(torch.float16).save_pretrained(tmp_path)
+    m = SwitchPredictor.from_pretrained(str(tmp_path))
+    assert {p.dtype for p in m.parameters()} == {torch.float32}
+    m16 = SwitchPredictor.from_pretrained(str(tmp_path), dtype=torch.bfloat16)
+    assert {p.dtype for p in m16.parameters()} == {torch.bfloat16}

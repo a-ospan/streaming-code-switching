@@ -56,13 +56,14 @@ class SwitchPredictor(nn.Module):
         self.register_buffer("sw_weight", weight, persistent=False)
 
     @classmethod
-    def from_pretrained(cls, name: str, dtype: torch.dtype | None = None, **kwargs) -> "SwitchPredictor":
-        """Load a pretrained backbone; `dtype` (e.g. torch.bfloat16) loads the weights directly in that
-        precision, which halves peak memory compared with loading in float32 and converting."""
+    def from_pretrained(cls, name: str, dtype: torch.dtype = torch.float32, **kwargs) -> "SwitchPredictor":
+        """Load a pretrained backbone in `dtype`. The default is float32 on purpose: transformers keeps
+        the checkpoint's own precision unless told otherwise, and XGLM is stored in float16, which
+        mixed-precision training rejects ("Attempting to unscale FP16 gradients"). A lower precision
+        (e.g. torch.bfloat16, for inference checks) loads directly and halves peak memory."""
         backbone = AutoModel.from_pretrained(name, config=causal_config(name), dtype=dtype,
                                              low_cpu_mem_usage=True)
-        model = cls(backbone, **kwargs)
-        return model.to(dtype) if dtype is not None else model
+        return cls(backbone, **kwargs).to(dtype)
 
     @classmethod
     def from_config(cls, config, **kwargs) -> "SwitchPredictor":
