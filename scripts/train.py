@@ -6,7 +6,8 @@ Loss: lambda_sw * CE(switch) + lambda_dur * CE(duration, ignore_index=-1).
 Threshold for "switch" is chosen on a sample of TRAIN sentences, never on the evaluated split.
 
 Outputs:
-  results/runs/<run_name>/   config, per-stratum metrics, overall metrics, duration confusion, loss log
+  results/runs/<run_name>/   config, per-stratum metrics, overall metrics, duration confusion, loss log,
+                             predictions.parquet (one row per evaluated position; see predict())
   checkpoints/<run_name>/    model.pt (final weights) and last.pt (resume state), gitignored
 
 Long runs (Colab): --save-every N writes checkpoints/<run_name>/last.pt every N steps. After a
@@ -70,24 +71,36 @@ def load_split(split: str, per_strata: int | None, seed: int) -> pd.DataFrame:
     return df.merge(picked, on=["row_id", "sent_idx"]).reset_index(drop=True)
 
 
+PER_SENTENCE = ("row_id", "sent_idx", "pair", "strata")
+
+
 @torch.no_grad()
 def predict(model, loader, device) -> dict[str, np.ndarray]:
-    """Switch probability and duration prediction at every target position."""
+    """Predictions at every valid target position, keyed by (row_id, sent_idx, word_pos).
+
+    The key identifies a position independently of the tokenizer, so runs with different
+    backbones can be joined on exactly the same positions (weeks 10-11).
+    """
     model.eval()
-    out = {k: [] for k in ("strata", "y_sw", "p_switch", "y_dur", "dur_pred")}
+    out = {k: [] for k in (*PER_SENTENCE, "word_pos", "y_sw", "p_switch", "y_dur", "dur_pred",
+                           "p_dur_0", "p_dur_1", "p_dur_2")}
     for batch in loader:
         res = model(batch["input_ids"].to(device), batch["attention_mask"].to(device))
-        p = res.sw_logits.softmax(-1)[..., 1].cpu()
-        d = res.dur_logits.argmax(-1).cpu()
+        p = res.sw_logits.float().softmax(-1)[..., 1].cpu()
+        pd_ = res.dur_logits.float().softmax(-1).cpu()
         m = batch["sw_labels"] != IGNORE
-        rows = m.nonzero()[:, 0]
-        out["strata"].extend(batch["strata"][i] for i in rows.tolist())
+        rows = m.nonzero()[:, 0].tolist()
+        for k in PER_SENTENCE:
+            out[k].extend(batch[k][i] for i in rows)
+        out["word_pos"].append(batch["word_pos"][m].numpy())
         out["y_sw"].append(batch["sw_labels"][m].numpy())
         out["p_switch"].append(p[m].numpy())
         out["y_dur"].append(batch["dur_labels"][m].numpy())
-        out["dur_pred"].append(d[m].numpy())
+        out["dur_pred"].append(pd_[m].argmax(-1).numpy())
+        for c in range(3):
+            out[f"p_dur_{c}"].append(pd_[..., c][m].numpy())
     model.train()
-    return {k: np.array(v) if k == "strata" else np.concatenate(v) for k, v in out.items()}
+    return {k: np.array(v) if k in PER_SENTENCE else np.concatenate(v) for k, v in out.items()}
 
 
 def main() -> None:
@@ -217,6 +230,8 @@ def main() -> None:
               "pair_sampling_probs": probs.to_dict(), "elapsed_s": round(time.time() - t0)}
     save_run(run_dir, config, table, overall, cm)
     pd.DataFrame(log).to_csv(run_dir / "train_log.csv", index=False)
+    preds = pd.DataFrame(ev).assign(sw_pred=lambda d: (d.p_switch >= threshold).astype(np.int8))
+    preds.to_parquet(run_dir / "predictions.parquet", index=False)  # gitignored (*.parquet); kept on disk / Drive
     if not args.tiny:
         ckpt_dir.mkdir(parents=True, exist_ok=True)
         torch.save(model.state_dict(), ckpt_dir / "model.pt")

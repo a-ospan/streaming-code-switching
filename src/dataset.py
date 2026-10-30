@@ -52,7 +52,8 @@ class SwitchDataset(Dataset):
         e = encode_sentence(r.text, list(r.starts), list(r.ends), list(r.y_sw), list(r.y_dur),
                             self.tokenizer, self.max_length, self.check_prefix)
         return {"input_ids": e.input_ids, "sw_labels": e.sw_labels, "dur_labels": e.dur_labels,
-                "pair": r.pair, "strata": r.strata, "index": i}
+                "pred_index": e.pred_index, "pair": r.pair, "strata": r.strata, "index": i,
+                "row_id": int(r.get("row_id", -1)), "sent_idx": int(r.get("sent_idx", -1))}
 
 
 def make_collate(pad_id: int):
@@ -64,13 +65,19 @@ def make_collate(pad_id: int):
         mask = np.zeros((len(items), n), dtype=np.int64)
         sw = np.full((len(items), n), IGNORE, dtype=np.int64)
         dur = np.full((len(items), n), IGNORE, dtype=np.int64)
+        word = np.full((len(items), n), -1, dtype=np.int64)  # word position t read at this subword, -1 if none
         for b, x in enumerate(items):
             m = len(x["input_ids"])
             ids[b, :m], mask[b, :m] = x["input_ids"], 1
             sw[b, :m], dur[b, :m] = x["sw_labels"], x["dur_labels"]
+            for t, k in enumerate(x.get("pred_index", [])):
+                if k >= 0:
+                    word[b, k] = t
         return {"input_ids": torch.from_numpy(ids), "attention_mask": torch.from_numpy(mask),
                 "sw_labels": torch.from_numpy(sw), "dur_labels": torch.from_numpy(dur),
+                "word_pos": torch.from_numpy(word),
                 "pair": [x["pair"] for x in items], "strata": [x["strata"] for x in items],
+                "row_id": [x.get("row_id", -1) for x in items], "sent_idx": [x.get("sent_idx", -1) for x in items],
                 "index": torch.tensor([x["index"] for x in items])}
 
     return collate
