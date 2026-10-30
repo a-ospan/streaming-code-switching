@@ -210,6 +210,8 @@ def main() -> None:
         if step % args.log_every == 0 or step == args.max_steps:
             row = {"step": step, **{k: acc[k] / acc["n"] for k in ("loss", "loss_sw", "loss_dur")},
                    "elapsed_s": round(time.time() - t0)}
+            if device == "cuda":
+                row["peak_gpu_gb"] = round(torch.cuda.max_memory_allocated() / 1e9, 2)
             log.append(row)
             print(json.dumps(row), flush=True)
             acc = {k: 0.0 for k in acc} | {"n": 0}
