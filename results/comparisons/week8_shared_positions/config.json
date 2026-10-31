@@ -1,0 +1,12 @@
+{
+  "name": "week8_shared_positions",
+  "runs": [
+    "majority_val_seed13",
+    "logreg_val_seed13",
+    "lexical_val_seed13",
+    "xlmr_a0.3_s20000_seed13",
+    "xglm_a0.3_s20000_seed13"
+  ],
+  "n_boot": 1000,
+  "seed": 0
+}

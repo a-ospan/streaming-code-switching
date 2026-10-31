@@ -1,0 +1,6 @@
+group,seeds,macro_sw_f1,macro_sw_f1_ci_lo,macro_sw_f1_ci_hi,macro_sw_f1_seed_sd,macro_dur_macro_f1,macro_dur_macro_f1_ci_lo,macro_dur_macro_f1_ci_hi,macro_dur_macro_f1_seed_sd,sigma_sw_f1,sigma_sw_f1_ci_lo,sigma_sw_f1_ci_hi,macro_sw_pr_auc
+majority_val,1,0.0,0.0,0.0,,0.2028,0.201,0.2047,,0.0,0.0,0.0,0.1178
+logreg_val,1,0.5581,0.5541,0.5619,,0.5309,0.5262,0.5353,,0.0787,0.0757,0.0833,0.5331
+lexical_val,1,0.5908,0.5869,0.5944,,0.5454,0.541,0.5496,,0.0636,0.0609,0.0679,0.5759
+xlmr_a0.3_s20000,1,0.7061,0.7027,0.7095,,0.595,0.5906,0.5992,,0.0644,0.062,0.0678,0.7628
+xglm_a0.3_s20000,1,0.7149,0.7114,0.7183,,0.6024,0.5981,0.6064,,0.0658,0.0634,0.0691,0.773

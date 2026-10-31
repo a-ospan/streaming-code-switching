@@ -3,6 +3,7 @@ huggingface_hub==1.31.0
 pandas==3.0.5
 pyarrow==25.0.1
 scikit-learn==1.9.0
+scipy==1.18.0
 torch==2.14.1
 transformers==5.18.0
 wordfreq==3.1.1

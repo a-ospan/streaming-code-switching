@@ -86,3 +86,14 @@ CATEGORICAL = ["run_bucket", "switches_bucket", "pos_bucket", "script"]
 
 def as_array(rows: list[tuple]) -> np.ndarray:
     return np.asarray(rows, dtype=np.int16).reshape(-1, len(FEATURE_NAMES))
+
+
+def lexical_features(tokens: list[str], t: int) -> tuple[str, str, str]:
+    """Identity of the last 1-2 words at position t (lowercased): word t, word t-1, and the pair.
+
+    Uses tokens 0..t only. The word itself carries what the structural features cannot: some
+    words are much more often followed by a switch than others.
+    """
+    cur = tokens[t].lower()
+    prev = tokens[t - 1].lower() if t > 0 else "<s>"
+    return f"cur={cur}", f"prev={prev}", f"bi={prev}|{cur}"

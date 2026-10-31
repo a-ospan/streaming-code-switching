@@ -38,3 +38,13 @@ def test_hand_checked_values():
     assert f[2] == (0, 2, 0, 2, 1, 0, 0, 0)
     # at "but": English, run 1, one switch so far, position 3 (bucket 3-5)
     assert f[3] == (1, 0, 1, 3, 0, 0, 0, 0)
+
+
+def test_lexical_features_use_only_the_prefix():
+    from src.features import lexical_features
+    toks = ["Yo", "no", "sé", "but", "I"]
+    assert lexical_features(toks, 0) == ("cur=yo", "prev=<s>", "bi=<s>|yo")
+    assert lexical_features(toks, 2) == ("cur=sé", "prev=no", "bi=no|sé")
+    for t in range(len(toks) - 1):
+        changed = toks[: t + 1] + ["XXX"] * (len(toks) - t - 1)
+        assert lexical_features(changed, t) == lexical_features(toks, t), f"lookahead at {t}"
