@@ -111,6 +111,8 @@ def main() -> None:
     ap.add_argument("--alpha", type=float, default=0.3, help="temperature sampling exponent over pairs")
     ap.add_argument("--lambda-sw", type=float, default=1.0)
     ap.add_argument("--lambda-dur", type=float, default=1.0)
+    ap.add_argument("--sw-class-weight", type=float, default=None,
+                    help="loss weight of switch points relative to non-switches (e.g. 3); default unweighted")
     ap.add_argument("--lr", type=float, default=2e-5)
     ap.add_argument("--head-lr", type=float, default=1e-3)
     ap.add_argument("--batch-size", type=int, default=32)
@@ -140,15 +142,17 @@ def main() -> None:
     t0 = time.time()
 
     tok = AutoTokenizer.from_pretrained(args.model)
+    heads = dict(lambda_sw=args.lambda_sw, lambda_dur=args.lambda_dur,
+                 sw_class_weight=[1.0, args.sw_class_weight] if args.sw_class_weight else None)
     if args.tiny:
         cfg = AutoConfig.from_pretrained(args.model)
         small = dict(num_hidden_layers=2, hidden_size=64, num_attention_heads=2, intermediate_size=128) \
             if cfg.model_type != "xglm" else dict(num_layers=2, d_model=64, attention_heads=2, ffn_dim=128)
         for k, v in small.items():
             setattr(cfg, k, v)
-        model = SwitchPredictor.from_config(cfg, lambda_sw=args.lambda_sw, lambda_dur=args.lambda_dur)
+        model = SwitchPredictor.from_config(cfg, **heads)
     else:
-        model = SwitchPredictor.from_pretrained(args.model, lambda_sw=args.lambda_sw, lambda_dur=args.lambda_dur)
+        model = SwitchPredictor.from_pretrained(args.model, **heads)
     model.to(device).train()
 
     train_df = load_split("train", args.train_per_strata, args.seed)

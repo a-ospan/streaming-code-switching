@@ -67,9 +67,30 @@ def test_batch_without_switches_has_finite_loss(model):
 @pytest.mark.parametrize("arch", list(TINY))
 def test_float16_checkpoint_loads_as_float32(arch, tmp_path):
     """XGLM is stored in float16 on the Hub; training needs float32 weights (mixed precision rejects fp16)."""
+    import copy
+
     from transformers import AutoModel
-    AutoModel.from_config(TINY[arch]).to(torch.float16).save_pretrained(tmp_path)
+    # a copy: saving in float16 records that dtype on the config, which would leak into other tests
+    AutoModel.from_config(copy.deepcopy(TINY[arch])).to(torch.float16).save_pretrained(tmp_path)
     m = SwitchPredictor.from_pretrained(str(tmp_path))
     assert {p.dtype for p in m.parameters()} == {torch.float32}
     m16 = SwitchPredictor.from_pretrained(str(tmp_path), dtype=torch.bfloat16)
     assert {p.dtype for p in m16.parameters()} == {torch.bfloat16}
+
+
+def test_switch_class_weight_matches_weighted_cross_entropy():
+    """--sw-class-weight w: switch points count w times as much as non-switches in the switch loss."""
+    torch.manual_seed(0)
+    m = SwitchPredictor.from_config(TINY["xglm"], dropout=0.0, sw_class_weight=[1.0, 3.0]).eval()
+    ids = torch.tensor([[0, 11, 12, 13, 14, 2]])
+    sw = torch.tensor([[X, 0, 1, 0, 0, X]])
+    dur = torch.tensor([[X, X, 1, X, X, X]])
+    out = m(ids, torch.ones_like(ids), sw, dur)
+    logp = out.sw_logits[0, 1:5].log_softmax(-1)
+    y = sw[0, 1:5]
+    w = torch.tensor([1.0, 3.0])[y]
+    expected = -(w * logp[torch.arange(4), y]).sum() / w.sum()
+    assert torch.allclose(out.loss_sw, expected, atol=1e-6)
+    unweighted = SwitchPredictor(m.backbone, dropout=0.0)
+    unweighted.sw_head.load_state_dict(m.sw_head.state_dict())
+    assert not torch.allclose(unweighted(ids, torch.ones_like(ids), sw, dur).loss_sw, out.loss_sw)
