@@ -1,0 +1,11 @@
+group_a,group_b,diff_macro_sw_f1,diff_macro_sw_f1_ci_lo,diff_macro_sw_f1_ci_hi,a_better_sw_f1_in_strata,diff_macro_dur_macro_f1,diff_macro_dur_macro_f1_ci_lo,diff_macro_dur_macro_f1_ci_hi,a_better_dur_macro_f1_in_strata
+majority_test,logreg_test,-0.5592,-0.5634,-0.5551,0,-0.332,-0.3363,-0.3278,0
+majority_test,lexical_test,-0.5928,-0.5969,-0.5889,0,-0.3428,-0.3471,-0.3385,0
+majority_test,xlmr_lamdur0.5_s20000_test,-0.7132,-0.7169,-0.7099,0,-0.396,-0.4004,-0.3919,0
+majority_test,xglm_lamdur0.5_s20000_test,-0.7224,-0.7261,-0.7191,0,-0.402,-0.4063,-0.3978,0
+logreg_test,lexical_test,-0.0336,-0.0349,-0.0323,0,-0.0109,-0.0131,-0.0089,2
+logreg_test,xlmr_lamdur0.5_s20000_test,-0.154,-0.1568,-0.1511,0,-0.0641,-0.0679,-0.0604,0
+logreg_test,xglm_lamdur0.5_s20000_test,-0.1632,-0.1661,-0.1602,0,-0.0701,-0.074,-0.0663,0
+lexical_test,xlmr_lamdur0.5_s20000_test,-0.1204,-0.123,-0.1178,0,-0.0532,-0.0569,-0.0495,0
+lexical_test,xglm_lamdur0.5_s20000_test,-0.1296,-0.1322,-0.1269,0,-0.0592,-0.0631,-0.0552,0
+xlmr_lamdur0.5_s20000_test,xglm_lamdur0.5_s20000_test,-0.0092,-0.0104,-0.0079,0,-0.006,-0.0082,-0.0037,1

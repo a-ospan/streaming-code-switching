@@ -1,0 +1,97 @@
+group_a,group_b,strata,diff_sw_f1,diff_sw_f1_ci_lo,diff_sw_f1_ci_hi,diff_dur_macro_f1,diff_dur_macro_f1_ci_lo,diff_dur_macro_f1_ci_hi
+lexical_test,logreg_test,Arabic-English,0.0029,-0.0006,0.0064,-0.0092,-0.0179,0.0004
+lexical_test,logreg_test,Cantonese-English,0.0388,0.037,0.0406,0.0186,0.0162,0.0213
+lexical_test,logreg_test,Chinese-English,0.0191,0.0144,0.024,-0.0002,-0.0013,0.001
+lexical_test,logreg_test,French-English,0.0581,0.0516,0.0649,0.0002,-0.0104,0.0111
+lexical_test,logreg_test,German-English,0.0159,0.0118,0.02,0.0036,-0.005,0.0128
+lexical_test,logreg_test,German-French,0.0066,0.0042,0.009,0.0011,-0.0087,0.0118
+lexical_test,logreg_test,Hindi-English (Devanagari),0.0932,0.0812,0.1048,0.0068,-0.0052,0.021
+lexical_test,logreg_test,Hindi-English (romanized),0.0697,0.0649,0.0741,0.0112,0.006,0.0159
+lexical_test,logreg_test,Italian-English,0.006,0.0026,0.0095,0.0098,-0.0003,0.0192
+lexical_test,logreg_test,Japanese-English,0.0038,0.001,0.0068,0.0339,0.0224,0.0449
+lexical_test,logreg_test,Korean-English,0.0135,0.0094,0.0173,0.0008,-0.0014,0.0027
+lexical_test,logreg_test,Malay-English,0.051,0.0444,0.0574,0.0406,0.0311,0.0503
+lexical_test,logreg_test,Philippines-English,0.0983,0.0902,0.1061,0.0135,0.0081,0.0188
+lexical_test,logreg_test,Russian-English,0.0094,0.0061,0.0126,0.0023,-0.0028,0.0074
+lexical_test,logreg_test,Spanish-English,0.0135,0.0094,0.018,0.0071,-0.0004,0.0141
+lexical_test,logreg_test,Vietnamese-English,0.0417,0.0354,0.0482,0.0397,0.0283,0.0508
+lexical_test,xlmr_lamdur0.5_s20000_test,Arabic-English,-0.1159,-0.1289,-0.1026,-0.0398,-0.0572,-0.0221
+lexical_test,xlmr_lamdur0.5_s20000_test,Cantonese-English,-0.1546,-0.158,-0.1512,-0.0842,-0.0877,-0.0804
+lexical_test,xlmr_lamdur0.5_s20000_test,Chinese-English,-0.1204,-0.1326,-0.1076,-0.0864,-0.1011,-0.0712
+lexical_test,xlmr_lamdur0.5_s20000_test,French-English,-0.0842,-0.0934,-0.0745,-0.0406,-0.0541,-0.0261
+lexical_test,xlmr_lamdur0.5_s20000_test,German-English,-0.125,-0.1356,-0.1147,-0.0381,-0.0535,-0.0224
+lexical_test,xlmr_lamdur0.5_s20000_test,German-French,-0.082,-0.0926,-0.0711,-0.0681,-0.0868,-0.0496
+lexical_test,xlmr_lamdur0.5_s20000_test,Hindi-English (Devanagari),-0.1187,-0.132,-0.1041,-0.0952,-0.1126,-0.0777
+lexical_test,xlmr_lamdur0.5_s20000_test,Hindi-English (romanized),-0.117,-0.1236,-0.1104,-0.0343,-0.0453,-0.0242
+lexical_test,xlmr_lamdur0.5_s20000_test,Italian-English,-0.1167,-0.129,-0.1058,-0.0416,-0.0589,-0.0246
+lexical_test,xlmr_lamdur0.5_s20000_test,Japanese-English,-0.1832,-0.1952,-0.1707,-0.0795,-0.0971,-0.0605
+lexical_test,xlmr_lamdur0.5_s20000_test,Korean-English,-0.1347,-0.1463,-0.1242,-0.0064,-0.0173,0.0052
+lexical_test,xlmr_lamdur0.5_s20000_test,Malay-English,-0.0826,-0.092,-0.0726,-0.0586,-0.0714,-0.0459
+lexical_test,xlmr_lamdur0.5_s20000_test,Philippines-English,-0.1179,-0.1267,-0.1091,-0.0988,-0.1086,-0.0887
+lexical_test,xlmr_lamdur0.5_s20000_test,Russian-English,-0.1522,-0.1642,-0.1406,-0.0203,-0.0347,-0.0056
+lexical_test,xlmr_lamdur0.5_s20000_test,Spanish-English,-0.1227,-0.133,-0.1114,-0.0242,-0.0379,-0.0119
+lexical_test,xlmr_lamdur0.5_s20000_test,Vietnamese-English,-0.1399,-0.1513,-0.1282,-0.0381,-0.0509,-0.0261
+lexical_test,xglm_lamdur0.5_s20000_test,Arabic-English,-0.1196,-0.1334,-0.1047,-0.0493,-0.0655,-0.0319
+lexical_test,xglm_lamdur0.5_s20000_test,Cantonese-English,-0.1394,-0.1428,-0.1358,-0.0863,-0.0901,-0.0822
+lexical_test,xglm_lamdur0.5_s20000_test,Chinese-English,-0.1089,-0.1216,-0.0964,-0.0917,-0.1091,-0.0756
+lexical_test,xglm_lamdur0.5_s20000_test,French-English,-0.0968,-0.1064,-0.086,-0.0445,-0.0593,-0.0289
+lexical_test,xglm_lamdur0.5_s20000_test,German-English,-0.1351,-0.1469,-0.1242,-0.051,-0.0682,-0.0333
+lexical_test,xglm_lamdur0.5_s20000_test,German-French,-0.0925,-0.1034,-0.0813,-0.0772,-0.0943,-0.0598
+lexical_test,xglm_lamdur0.5_s20000_test,Hindi-English (Devanagari),-0.1249,-0.139,-0.1094,-0.0973,-0.1163,-0.0779
+lexical_test,xglm_lamdur0.5_s20000_test,Hindi-English (romanized),-0.1193,-0.1259,-0.1131,-0.043,-0.0536,-0.0329
+lexical_test,xglm_lamdur0.5_s20000_test,Italian-English,-0.1298,-0.1425,-0.1189,-0.059,-0.0777,-0.0418
+lexical_test,xglm_lamdur0.5_s20000_test,Japanese-English,-0.1715,-0.1837,-0.1587,-0.0755,-0.0945,-0.0568
+lexical_test,xglm_lamdur0.5_s20000_test,Korean-English,-0.1377,-0.1492,-0.1266,-0.0064,-0.0183,0.0062
+lexical_test,xglm_lamdur0.5_s20000_test,Malay-English,-0.0925,-0.1018,-0.0829,-0.0629,-0.0772,-0.049
+lexical_test,xglm_lamdur0.5_s20000_test,Philippines-English,-0.1226,-0.1315,-0.1133,-0.0954,-0.1066,-0.0842
+lexical_test,xglm_lamdur0.5_s20000_test,Russian-English,-0.1659,-0.1773,-0.1543,-0.0261,-0.0411,-0.0112
+lexical_test,xglm_lamdur0.5_s20000_test,Spanish-English,-0.139,-0.1503,-0.1272,-0.0273,-0.0424,-0.0127
+lexical_test,xglm_lamdur0.5_s20000_test,Vietnamese-English,-0.1529,-0.1639,-0.1415,-0.0463,-0.0606,-0.0327
+logreg_test,xlmr_lamdur0.5_s20000_test,Arabic-English,-0.1188,-0.1314,-0.1052,-0.0307,-0.0482,-0.0123
+logreg_test,xlmr_lamdur0.5_s20000_test,Cantonese-English,-0.1934,-0.1972,-0.1898,-0.1029,-0.1065,-0.0992
+logreg_test,xlmr_lamdur0.5_s20000_test,Chinese-English,-0.1395,-0.152,-0.1267,-0.0862,-0.1012,-0.0712
+logreg_test,xlmr_lamdur0.5_s20000_test,French-English,-0.1422,-0.1537,-0.1303,-0.0408,-0.0542,-0.0269
+logreg_test,xlmr_lamdur0.5_s20000_test,German-English,-0.1409,-0.1513,-0.1294,-0.0417,-0.0569,-0.0264
+logreg_test,xlmr_lamdur0.5_s20000_test,German-French,-0.0885,-0.0993,-0.078,-0.0692,-0.0886,-0.0517
+logreg_test,xlmr_lamdur0.5_s20000_test,Hindi-English (Devanagari),-0.2118,-0.2292,-0.1932,-0.102,-0.1203,-0.0847
+logreg_test,xlmr_lamdur0.5_s20000_test,Hindi-English (romanized),-0.1867,-0.1948,-0.1788,-0.0455,-0.0573,-0.035
+logreg_test,xlmr_lamdur0.5_s20000_test,Italian-English,-0.1227,-0.1348,-0.1118,-0.0513,-0.0694,-0.0329
+logreg_test,xlmr_lamdur0.5_s20000_test,Japanese-English,-0.187,-0.1984,-0.175,-0.1134,-0.1315,-0.0939
+logreg_test,xlmr_lamdur0.5_s20000_test,Korean-English,-0.1482,-0.16,-0.1369,-0.0072,-0.0183,0.0047
+logreg_test,xlmr_lamdur0.5_s20000_test,Malay-English,-0.1336,-0.144,-0.1234,-0.0991,-0.1116,-0.0855
+logreg_test,xlmr_lamdur0.5_s20000_test,Philippines-English,-0.2162,-0.2255,-0.2057,-0.1123,-0.1229,-0.1019
+logreg_test,xlmr_lamdur0.5_s20000_test,Russian-English,-0.1616,-0.1737,-0.1493,-0.0227,-0.0369,-0.0078
+logreg_test,xlmr_lamdur0.5_s20000_test,Spanish-English,-0.1362,-0.1477,-0.1248,-0.0312,-0.0454,-0.0187
+logreg_test,xlmr_lamdur0.5_s20000_test,Vietnamese-English,-0.1816,-0.1945,-0.1694,-0.0777,-0.0908,-0.0647
+logreg_test,xglm_lamdur0.5_s20000_test,Arabic-English,-0.1225,-0.1364,-0.1077,-0.0401,-0.0573,-0.0218
+logreg_test,xglm_lamdur0.5_s20000_test,Cantonese-English,-0.1782,-0.1821,-0.1744,-0.105,-0.1088,-0.101
+logreg_test,xglm_lamdur0.5_s20000_test,Chinese-English,-0.128,-0.1414,-0.1148,-0.0915,-0.1088,-0.0755
+logreg_test,xglm_lamdur0.5_s20000_test,French-English,-0.1548,-0.1669,-0.1422,-0.0446,-0.0594,-0.0294
+logreg_test,xglm_lamdur0.5_s20000_test,German-English,-0.1511,-0.1626,-0.139,-0.0546,-0.0701,-0.0392
+logreg_test,xglm_lamdur0.5_s20000_test,German-French,-0.099,-0.1101,-0.0879,-0.0783,-0.0969,-0.06
+logreg_test,xglm_lamdur0.5_s20000_test,Hindi-English (Devanagari),-0.2181,-0.2353,-0.1989,-0.1041,-0.1227,-0.0872
+logreg_test,xglm_lamdur0.5_s20000_test,Hindi-English (romanized),-0.189,-0.1963,-0.1815,-0.0542,-0.0648,-0.0444
+logreg_test,xglm_lamdur0.5_s20000_test,Italian-English,-0.1358,-0.1485,-0.1249,-0.0687,-0.0879,-0.0507
+logreg_test,xglm_lamdur0.5_s20000_test,Japanese-English,-0.1753,-0.1873,-0.1626,-0.1094,-0.1278,-0.0907
+logreg_test,xglm_lamdur0.5_s20000_test,Korean-English,-0.1512,-0.1635,-0.139,-0.0071,-0.019,0.0053
+logreg_test,xglm_lamdur0.5_s20000_test,Malay-English,-0.1435,-0.1537,-0.1336,-0.1035,-0.1166,-0.0891
+logreg_test,xglm_lamdur0.5_s20000_test,Philippines-English,-0.2209,-0.2307,-0.2102,-0.1089,-0.1207,-0.0978
+logreg_test,xglm_lamdur0.5_s20000_test,Russian-English,-0.1753,-0.1871,-0.1633,-0.0285,-0.043,-0.0132
+logreg_test,xglm_lamdur0.5_s20000_test,Spanish-English,-0.1525,-0.1649,-0.1396,-0.0344,-0.051,-0.0201
+logreg_test,xglm_lamdur0.5_s20000_test,Vietnamese-English,-0.1946,-0.2076,-0.1823,-0.086,-0.1013,-0.0712
+xlmr_lamdur0.5_s20000_test,xglm_lamdur0.5_s20000_test,Arabic-English,-0.0038,-0.0097,0.0028,-0.0094,-0.0194,0.0016
+xlmr_lamdur0.5_s20000_test,xglm_lamdur0.5_s20000_test,Cantonese-English,0.0152,0.0132,0.0171,-0.0021,-0.0041,-0.0
+xlmr_lamdur0.5_s20000_test,xglm_lamdur0.5_s20000_test,Chinese-English,0.0115,0.0055,0.0173,-0.0053,-0.0174,0.0071
+xlmr_lamdur0.5_s20000_test,xglm_lamdur0.5_s20000_test,French-English,-0.0126,-0.0179,-0.0079,-0.0038,-0.0127,0.0058
+xlmr_lamdur0.5_s20000_test,xglm_lamdur0.5_s20000_test,German-English,-0.0101,-0.016,-0.0047,-0.0129,-0.0236,-0.003
+xlmr_lamdur0.5_s20000_test,xglm_lamdur0.5_s20000_test,German-French,-0.0105,-0.0159,-0.005,-0.0091,-0.0183,0.001
+xlmr_lamdur0.5_s20000_test,xglm_lamdur0.5_s20000_test,Hindi-English (Devanagari),-0.0062,-0.0129,0.0008,-0.0021,-0.0147,0.0105
+xlmr_lamdur0.5_s20000_test,xglm_lamdur0.5_s20000_test,Hindi-English (romanized),-0.0023,-0.0068,0.0019,-0.0087,-0.0157,-0.0015
+xlmr_lamdur0.5_s20000_test,xglm_lamdur0.5_s20000_test,Italian-English,-0.0131,-0.0181,-0.0082,-0.0174,-0.0278,-0.0066
+xlmr_lamdur0.5_s20000_test,xglm_lamdur0.5_s20000_test,Japanese-English,0.0117,0.0053,0.0187,0.004,-0.0073,0.016
+xlmr_lamdur0.5_s20000_test,xglm_lamdur0.5_s20000_test,Korean-English,-0.003,-0.0073,0.0015,0.0,-0.0072,0.0076
+xlmr_lamdur0.5_s20000_test,xglm_lamdur0.5_s20000_test,Malay-English,-0.0099,-0.0148,-0.0049,-0.0044,-0.0119,0.0033
+xlmr_lamdur0.5_s20000_test,xglm_lamdur0.5_s20000_test,Philippines-English,-0.0047,-0.0093,-0.0002,0.0034,-0.0038,0.0106
+xlmr_lamdur0.5_s20000_test,xglm_lamdur0.5_s20000_test,Russian-English,-0.0137,-0.0194,-0.0079,-0.0058,-0.0152,0.0036
+xlmr_lamdur0.5_s20000_test,xglm_lamdur0.5_s20000_test,Spanish-English,-0.0163,-0.0221,-0.0108,-0.0032,-0.0118,0.0055
+xlmr_lamdur0.5_s20000_test,xglm_lamdur0.5_s20000_test,Vietnamese-English,-0.013,-0.0178,-0.008,-0.0083,-0.0186,0.0027

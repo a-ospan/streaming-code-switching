@@ -1,0 +1,12 @@
+{
+  "source_run": "xlmr_lamdur0.5_s20000_seed13",
+  "eval_split": "val",
+  "model": "FacebookAI/xlm-roberta-base",
+  "seed": 13,
+  "threshold": 0.38392284512519836,
+  "max_length": 128,
+  "fp16": false,
+  "device": "cuda",
+  "eval_sentences": 98028,
+  "elapsed_s": 142
+}
