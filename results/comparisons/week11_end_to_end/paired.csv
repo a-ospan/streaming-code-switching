@@ -1,0 +1,7 @@
+group_a,group_b,diff_macro_sw_f1,diff_macro_sw_f1_ci_lo,diff_macro_sw_f1_ci_hi,a_better_sw_f1_in_strata,diff_macro_dur_macro_f1,diff_macro_dur_macro_f1_ci_lo,diff_macro_dur_macro_f1_ci_hi,a_better_dur_macro_f1_in_strata
+lexical_val,logreg_val,0.0329,0.0315,0.0343,16,0.015,0.0127,0.0172,15
+lexical_val,xlmr_lamdur0.5_s20000,-0.1253,-0.128,-0.1227,0,-0.0528,-0.0564,-0.0493,0
+lexical_val,xglm_lamdur0.5_s20000,-0.1281,-0.131,-0.1254,0,-0.0554,-0.059,-0.0514,0
+logreg_val,xlmr_lamdur0.5_s20000,-0.1582,-0.1612,-0.1556,0,-0.0677,-0.0716,-0.0641,0
+logreg_val,xglm_lamdur0.5_s20000,-0.161,-0.164,-0.1582,0,-0.0704,-0.0741,-0.0666,0
+xlmr_lamdur0.5_s20000,xglm_lamdur0.5_s20000,-0.0028,-0.0043,-0.0016,4,-0.0026,-0.0048,-0.0003,4

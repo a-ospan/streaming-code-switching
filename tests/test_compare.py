@@ -54,9 +54,24 @@ def test_only_shared_positions_and_identical_runs_differ_by_zero(tmp_path):
     pair = res["paired"].iloc[0]
     assert pair.diff_macro_sw_f1 > 0 and pair.diff_macro_sw_f1_ci_lo > 0                # good is clearly better
     assert pair.a_better_sw_f1_in_strata == 2
+    ps = res["paired_strata"]
+    assert len(ps) == 1 * 2                                                             # 1 group pair x 2 strata
+    gb = ps[(ps.group_a == "good") & (ps.group_b == "bad")]
+    assert (gb.diff_sw_f1_ci_lo <= gb.diff_sw_f1).all() and (gb.diff_sw_f1 <= gb.diff_sw_f1_ci_hi).all()
 
     # the same predictions under another group name: the paired difference is exactly 0, interval included
     fake_run(tmp_path, "twin_seed13", lambda d: d.word_pos < 6, flip=0.1, seed=1)
     twin = compare(["good_seed13", "twin_seed13"], n_boot=50, runs_dir=tmp_path)["paired"].iloc[0]
     assert twin.diff_macro_sw_f1 == twin.diff_macro_sw_f1_ci_lo == twin.diff_macro_sw_f1_ci_hi == 0
     assert twin.diff_macro_dur_macro_f1_ci_lo == twin.diff_macro_dur_macro_f1_ci_hi == 0
+
+
+def test_end_to_end_counts_unscored_switches_as_misses(tmp_path):
+    fake_run(tmp_path, "full_seed13", lambda d: d.word_pos < 6, flip=0.0, seed=1)      # perfect, scores all
+    fake_run(tmp_path, "gappy_seed13", lambda d: d.word_pos != 0, flip=0.0, seed=1)    # perfect where it scores
+    shared = compare(["full_seed13", "gappy_seed13"], n_boot=20, runs_dir=tmp_path)["overall"]
+    e2e = compare(["full_seed13", "gappy_seed13"], n_boot=20, runs_dir=tmp_path, end_to_end=True)
+    assert shared.loc["gappy", "macro_sw_f1"] == 1.0                                    # flawless on shared positions
+    assert e2e["overall"].loc["full", "macro_sw_f1"] == 1.0
+    assert e2e["overall"].loc["gappy", "macro_sw_f1"] < 1.0                             # but misses word-0 switches
+    assert (e2e["coverage"].loc["gappy_seed13", "positions"] == 2 * 30 * 2 * 5)         # coverage shows what it scored

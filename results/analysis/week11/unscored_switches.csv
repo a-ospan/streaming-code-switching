@@ -1,0 +1,33 @@
+scored_by,not_scored_by,strata,switch_points,not_scorable,share,recall_of_scorer_on_them
+lexical,xglm,Arabic-English,3210,27,0.0084,0.1481
+lexical,xglm,Cantonese-English,81614,3971,0.0487,0.5596
+lexical,xglm,Chinese-English,4096,187,0.0457,0.3262
+lexical,xglm,French-English,4130,12,0.0029,0.0833
+lexical,xglm,German-English,2908,10,0.0034,0.2
+lexical,xglm,German-French,3198,6,0.0019,0.3333
+lexical,xglm,Hindi-English (Devanagari),3084,14,0.0045,0.2857
+lexical,xglm,Hindi-English (romanized),7922,35,0.0044,0.9429
+lexical,xglm,Italian-English,3346,8,0.0024,0.25
+lexical,xglm,Japanese-English,3777,148,0.0392,0.2973
+lexical,xglm,Korean-English,3498,27,0.0077,0.0741
+lexical,xglm,Malay-English,5508,27,0.0049,0.2593
+lexical,xglm,Philippines-English,8703,31,0.0036,0.6452
+lexical,xglm,Russian-English,3256,9,0.0028,0.0
+lexical,xglm,Spanish-English,4178,13,0.0031,0.0
+lexical,xglm,Vietnamese-English,5208,22,0.0042,0.0909
+xlmr,xglm,Arabic-English,3210,27,0.0084,0.7284
+xlmr,xglm,Cantonese-English,81614,3971,0.0487,0.739
+xlmr,xglm,Chinese-English,4096,187,0.0457,0.6809
+xlmr,xglm,French-English,4130,12,0.0029,0.3333
+xlmr,xglm,German-English,2908,10,0.0034,0.4333
+xlmr,xglm,German-French,3198,6,0.0019,0.5556
+xlmr,xglm,Hindi-English (Devanagari),3084,14,0.0045,0.5238
+xlmr,xglm,Hindi-English (romanized),7922,35,0.0044,0.8286
+xlmr,xglm,Italian-English,3346,8,0.0024,0.5
+xlmr,xglm,Japanese-English,3777,148,0.0392,0.6667
+xlmr,xglm,Korean-English,3498,27,0.0077,0.5432
+xlmr,xglm,Malay-English,5508,27,0.0049,0.3086
+xlmr,xglm,Philippines-English,8703,31,0.0036,0.6237
+xlmr,xglm,Russian-English,3256,9,0.0028,0.3333
+xlmr,xglm,Spanish-English,4178,13,0.0031,0.0769
+xlmr,xglm,Vietnamese-English,5208,22,0.0042,0.2879

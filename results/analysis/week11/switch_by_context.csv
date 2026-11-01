@@ -1,0 +1,481 @@
+model,strata,context,value,positions,switch_points,switch_rate,precision,recall,f1
+lexical,Arabic-English,punct,comma,593,248,0.4182,0.4969,0.9758,0.6585
+lexical,Arabic-English,punct,final,658,607,0.9225,0.9225,1.0,0.9597
+lexical,Arabic-English,punct,none,32583,1385,0.0425,0.1811,0.0166,0.0304
+lexical,Arabic-English,punct,other,1392,943,0.6774,0.6895,0.9915,0.8134
+lexical,Arabic-English,position,0-2,7678,248,0.0323,0.2212,0.2016,0.211
+lexical,Arabic-English,position,11+,9772,478,0.0489,0.613,0.5335,0.5705
+lexical,Arabic-English,position,3-5,7558,988,0.1307,0.7054,0.5405,0.612
+lexical,Arabic-English,position,6-10,10218,1469,0.1438,0.7876,0.659,0.7176
+lexical,Arabic-English,direction,into_L1,644,644,1.0,,0.1366,
+lexical,Arabic-English,direction,into_L2,2539,2539,1.0,,0.677,
+lexical,Cantonese-English,punct,comma,69466,16056,0.2311,0.2702,0.8794,0.4134
+lexical,Cantonese-English,punct,final,19356,14002,0.7234,0.7234,1.0,0.8395
+lexical,Cantonese-English,punct,none,829877,46828,0.0564,0.5162,0.174,0.2603
+lexical,Cantonese-English,punct,other,3949,757,0.1917,0.2406,0.6843,0.356
+lexical,Cantonese-English,position,0-2,138846,6873,0.0495,0.238,0.2469,0.2424
+lexical,Cantonese-English,position,11+,411189,38460,0.0935,0.5111,0.526,0.5184
+lexical,Cantonese-English,position,3-5,143902,10865,0.0755,0.3443,0.3971,0.3689
+lexical,Cantonese-English,position,6-10,228711,21445,0.0938,0.348,0.4919,0.4076
+lexical,Cantonese-English,direction,into_L1,24648,24648,1.0,,0.5996,
+lexical,Cantonese-English,direction,into_L2,52995,52995,1.0,,0.4153,
+lexical,Chinese-English,punct,comma,3994,1586,0.3971,0.4249,0.9571,0.5885
+lexical,Chinese-English,punct,final,1198,1089,0.909,0.909,1.0,0.9523
+lexical,Chinese-English,punct,none,48853,1214,0.0249,0.9048,0.047,0.0893
+lexical,Chinese-English,punct,other,273,20,0.0733,0.0619,0.35,0.1053
+lexical,Chinese-English,position,0-2,4905,103,0.021,0.0725,0.0485,0.0581
+lexical,Chinese-English,position,11+,34810,3068,0.0881,0.6185,0.752,0.6787
+lexical,Chinese-English,position,3-5,5449,159,0.0292,0.1442,0.1887,0.1635
+lexical,Chinese-English,position,6-10,9154,579,0.0633,0.35,0.5682,0.4332
+lexical,Chinese-English,direction,into_L1,653,653,1.0,,0.4181,
+lexical,Chinese-English,direction,into_L2,3256,3256,1.0,,0.7365,
+lexical,French-English,punct,comma,2567,1326,0.5166,0.5236,0.997,0.6866
+lexical,French-English,punct,final,953,874,0.9171,0.9171,1.0,0.9568
+lexical,French-English,punct,none,35909,1878,0.0523,0.8384,0.1906,0.3106
+lexical,French-English,punct,other,83,40,0.4819,0.527,0.975,0.6842
+lexical,French-English,position,0-2,6927,580,0.0837,0.3252,0.2759,0.2985
+lexical,French-English,position,11+,15633,1429,0.0914,0.6645,0.6403,0.6522
+lexical,French-English,position,3-5,6846,559,0.0817,0.6027,0.6297,0.6159
+lexical,French-English,position,6-10,10106,1550,0.1534,0.7641,0.7523,0.7581
+lexical,French-English,direction,into_L1,1072,1072,1.0,,0.4767,
+lexical,French-English,direction,into_L2,3046,3046,1.0,,0.6835,
+lexical,German-English,punct,comma,2409,1100,0.4566,0.4687,0.9927,0.6367
+lexical,German-English,punct,final,768,700,0.9115,0.9115,1.0,0.9537
+lexical,German-English,punct,none,26422,1050,0.0397,0.7826,0.0686,0.1261
+lexical,German-English,punct,other,106,48,0.4528,0.4583,0.9167,0.6111
+lexical,German-English,position,0-2,5491,191,0.0348,0.1027,0.1204,0.1108
+lexical,German-English,position,11+,11149,912,0.0818,0.6038,0.6283,0.6158
+lexical,German-English,position,3-5,5464,481,0.088,0.4527,0.657,0.536
+lexical,German-English,position,6-10,7601,1314,0.1729,0.7039,0.758,0.7299
+lexical,German-English,direction,into_L1,673,673,1.0,,0.3105,
+lexical,German-English,direction,into_L2,2225,2225,1.0,,0.7636,
+lexical,German-French,punct,comma,2962,1196,0.4038,0.4223,0.9858,0.5913
+lexical,German-French,punct,final,945,894,0.946,0.946,1.0,0.9723
+lexical,German-French,punct,none,33920,1055,0.0311,0.0,0.0,0.0
+lexical,German-French,punct,other,154,47,0.3052,0.3106,0.8723,0.4581
+lexical,German-French,position,0-2,6916,120,0.0174,0.0836,0.2,0.1179
+lexical,German-French,position,11+,14122,1150,0.0814,0.5499,0.5557,0.5528
+lexical,German-French,position,3-5,6893,493,0.0715,0.4485,0.6897,0.5436
+lexical,German-French,position,6-10,10050,1429,0.1422,0.6673,0.7775,0.7182
+lexical,German-French,direction,into_L1,734,734,1.0,,0.1676,
+lexical,German-French,direction,into_L2,2458,2458,1.0,,0.81,
+lexical,Hindi-English (Devanagari),punct,comma,859,557,0.6484,0.6484,1.0,0.7867
+lexical,Hindi-English (Devanagari),punct,final,56,39,0.6964,0.6964,1.0,0.8211
+lexical,Hindi-English (Devanagari),punct,none,17468,2126,0.1217,0.4904,0.4704,0.4802
+lexical,Hindi-English (Devanagari),punct,other,388,348,0.8969,0.8992,1.0,0.9469
+lexical,Hindi-English (Devanagari),position,0-2,3450,422,0.1223,0.5272,0.2299,0.3201
+lexical,Hindi-English (Devanagari),position,11+,6729,866,0.1287,0.6367,0.6455,0.6411
+lexical,Hindi-English (Devanagari),position,3-5,3435,654,0.1904,0.5337,0.6529,0.5873
+lexical,Hindi-English (Devanagari),position,6-10,5157,1128,0.2187,0.5822,0.7633,0.6605
+lexical,Hindi-English (Devanagari),direction,into_L1,1162,1162,1.0,,0.7117,
+lexical,Hindi-English (Devanagari),direction,into_L2,1908,1908,1.0,,0.5854,
+lexical,Hindi-English (romanized),punct,comma,1530,1041,0.6804,0.6804,1.0,0.8098
+lexical,Hindi-English (romanized),punct,final,470,391,0.8319,0.8319,1.0,0.9082
+lexical,Hindi-English (romanized),punct,none,22718,6434,0.2832,0.4488,0.799,0.5747
+lexical,Hindi-English (romanized),punct,other,61,21,0.3443,0.3443,1.0,0.5122
+lexical,Hindi-English (romanized),position,0-2,4482,1572,0.3507,0.5558,0.6024,0.5781
+lexical,Hindi-English (romanized),position,11+,9296,1909,0.2054,0.4763,0.8303,0.6053
+lexical,Hindi-English (romanized),position,3-5,4455,1808,0.4058,0.4691,0.9242,0.6223
+lexical,Hindi-English (romanized),position,6-10,6546,2598,0.3969,0.4857,0.9203,0.6358
+lexical,Hindi-English (romanized),direction,into_L1,3470,3470,1.0,,0.8429,
+lexical,Hindi-English (romanized),direction,into_L2,4417,4417,1.0,,0.8307,
+lexical,Italian-English,punct,comma,2520,1254,0.4976,0.5136,0.9809,0.6742
+lexical,Italian-English,punct,final,861,671,0.7793,0.7793,1.0,0.876
+lexical,Italian-English,punct,none,37446,1367,0.0365,0.8,0.0234,0.0455
+lexical,Italian-English,punct,other,120,46,0.3833,0.4239,0.8478,0.5652
+lexical,Italian-English,position,0-2,7244,181,0.025,0.1026,0.1547,0.1233
+lexical,Italian-English,position,11+,16058,1257,0.0783,0.595,0.5831,0.589
+lexical,Italian-English,position,3-5,7195,531,0.0738,0.5422,0.5085,0.5248
+lexical,Italian-English,position,6-10,10450,1369,0.131,0.6794,0.6874,0.6834
+lexical,Italian-English,direction,into_L1,696,696,1.0,,0.2514,
+lexical,Italian-English,direction,into_L2,2642,2642,1.0,,0.6802,
+lexical,Japanese-English,punct,comma,3335,1284,0.385,0.4313,0.9486,0.593
+lexical,Japanese-English,punct,final,1447,1313,0.9074,0.9074,1.0,0.9514
+lexical,Japanese-English,punct,none,43334,980,0.0226,0.8947,0.0173,0.034
+lexical,Japanese-English,punct,other,350,52,0.1486,0.2708,0.75,0.398
+lexical,Japanese-English,position,0-2,5581,232,0.0416,0.1513,0.0991,0.1198
+lexical,Japanese-English,position,11+,27249,2229,0.0818,0.677,0.8237,0.7432
+lexical,Japanese-English,position,3-5,6005,275,0.0458,0.231,0.32,0.2683
+lexical,Japanese-English,position,6-10,9631,893,0.0927,0.5383,0.7167,0.6148
+lexical,Japanese-English,direction,into_L1,615,615,1.0,,0.1138,
+lexical,Japanese-English,direction,into_L2,3014,3014,1.0,,0.8351,
+lexical,Korean-English,punct,comma,1963,1329,0.677,0.7077,0.9985,0.8283
+lexical,Korean-English,punct,final,1163,1067,0.9175,0.9175,1.0,0.957
+lexical,Korean-English,punct,none,29610,1021,0.0345,0.2626,0.0255,0.0464
+lexical,Korean-English,punct,other,135,54,0.4,0.4851,0.9074,0.6323
+lexical,Korean-English,position,0-2,6987,480,0.0687,0.4752,0.1396,0.2158
+lexical,Korean-English,position,11+,9888,393,0.0397,0.4982,0.6921,0.5793
+lexical,Korean-English,position,3-5,6869,1077,0.1568,0.8024,0.7391,0.7695
+lexical,Korean-English,position,6-10,9127,1521,0.1666,0.8557,0.8771,0.8662
+lexical,Korean-English,direction,into_L1,641,641,1.0,,0.1326,
+lexical,Korean-English,direction,into_L2,2830,2830,1.0,,0.8424,
+lexical,Malay-English,punct,comma,2840,1363,0.4799,0.482,0.9993,0.6503
+lexical,Malay-English,punct,final,990,849,0.8576,0.8576,1.0,0.9233
+lexical,Malay-English,punct,none,37492,3211,0.0856,0.4611,0.2267,0.304
+lexical,Malay-English,punct,other,123,58,0.4715,0.4786,0.9655,0.64
+lexical,Malay-English,position,0-2,7737,499,0.0645,0.2095,0.1764,0.1915
+lexical,Malay-English,position,11+,15060,1695,0.1125,0.586,0.4826,0.5293
+lexical,Malay-English,position,3-5,7662,1093,0.1427,0.4651,0.5554,0.5063
+lexical,Malay-English,position,6-10,10986,2194,0.1997,0.6198,0.6755,0.6465
+lexical,Malay-English,direction,into_L1,1820,1820,1.0,,0.5066,
+lexical,Malay-English,direction,into_L2,3661,3661,1.0,,0.5662,
+lexical,Philippines-English,punct,comma,2944,1164,0.3954,0.3968,0.9948,0.5674
+lexical,Philippines-English,punct,final,1162,618,0.5318,0.5318,1.0,0.6944
+lexical,Philippines-English,punct,none,41003,6844,0.1669,0.4165,0.5003,0.4546
+lexical,Philippines-English,punct,other,122,46,0.377,0.4,1.0,0.5714
+lexical,Philippines-English,position,0-2,7651,867,0.1133,0.2905,0.3806,0.3295
+lexical,Philippines-English,position,11+,18422,2912,0.1581,0.46,0.5117,0.4845
+lexical,Philippines-English,position,3-5,7673,1880,0.245,0.434,0.6963,0.5347
+lexical,Philippines-English,position,6-10,11485,3013,0.2623,0.4214,0.7026,0.5268
+lexical,Philippines-English,direction,into_L1,3297,3297,1.0,,0.5808,
+lexical,Philippines-English,direction,into_L2,5375,5375,1.0,,0.6197,
+lexical,Russian-English,punct,comma,3178,1340,0.4216,0.4456,0.9813,0.6129
+lexical,Russian-English,punct,final,682,640,0.9384,0.9384,1.0,0.9682
+lexical,Russian-English,punct,none,30869,1227,0.0397,0.2692,0.0057,0.0112
+lexical,Russian-English,punct,other,248,40,0.1613,0.1614,0.9,0.2738
+lexical,Russian-English,position,0-2,7293,252,0.0346,0.0807,0.2063,0.1161
+lexical,Russian-English,position,11+,10821,683,0.0631,0.5873,0.6501,0.6171
+lexical,Russian-English,position,3-5,7171,793,0.1106,0.4809,0.5561,0.5158
+lexical,Russian-English,position,6-10,9692,1519,0.1567,0.678,0.6985,0.6881
+lexical,Russian-English,direction,into_L1,729,729,1.0,,0.3333,
+lexical,Russian-English,direction,into_L2,2518,2518,1.0,,0.697,
+lexical,Spanish-English,punct,comma,2512,1327,0.5283,0.5364,0.994,0.6968
+lexical,Spanish-English,punct,final,939,825,0.8786,0.8786,1.0,0.9354
+lexical,Spanish-English,punct,none,38809,1946,0.0501,0.5673,0.0498,0.0916
+lexical,Spanish-English,punct,other,113,67,0.5929,0.6632,0.9403,0.7778
+lexical,Spanish-English,position,0-2,7274,333,0.0458,0.0926,0.0901,0.0913
+lexical,Spanish-English,position,11+,17077,1499,0.0878,0.6711,0.6111,0.6397
+lexical,Spanish-English,position,3-5,7224,692,0.0958,0.5627,0.4408,0.4943
+lexical,Spanish-English,position,6-10,10798,1641,0.152,0.7348,0.6417,0.6851
+lexical,Spanish-English,direction,into_L1,1156,1156,1.0,,0.308,
+lexical,Spanish-English,direction,into_L2,3009,3009,1.0,,0.6474,
+lexical,Vietnamese-English,punct,comma,2691,1424,0.5292,0.5337,0.9958,0.6949
+lexical,Vietnamese-English,punct,final,941,799,0.8491,0.8491,1.0,0.9184
+lexical,Vietnamese-English,punct,none,51435,2897,0.0563,0.5641,0.1215,0.1999
+lexical,Vietnamese-English,punct,other,110,66,0.6,0.6327,0.9394,0.7561
+lexical,Vietnamese-English,position,0-2,8140,278,0.0342,0.0958,0.0827,0.0888
+lexical,Vietnamese-English,position,11+,25939,2781,0.1072,0.6624,0.5523,0.6024
+lexical,Vietnamese-English,position,3-5,8131,538,0.0662,0.4872,0.4238,0.4533
+lexical,Vietnamese-English,position,6-10,12967,1589,0.1225,0.6527,0.5312,0.5857
+lexical,Vietnamese-English,direction,into_L1,1558,1558,1.0,,0.3517,
+lexical,Vietnamese-English,direction,into_L2,3628,3628,1.0,,0.5741,
+xlmr,Arabic-English,punct,comma,593,248,0.4182,0.8096,0.9261,0.8639
+xlmr,Arabic-English,punct,final,658,607,0.9225,0.9858,0.994,0.9899
+xlmr,Arabic-English,punct,none,32583,1385,0.0425,0.6421,0.3463,0.45
+xlmr,Arabic-English,punct,other,1392,943,0.6774,0.8106,0.9548,0.8768
+xlmr,Arabic-English,position,0-2,7678,248,0.0323,0.528,0.2661,0.3539
+xlmr,Arabic-English,position,11+,9772,478,0.0489,0.7896,0.6806,0.7311
+xlmr,Arabic-English,position,3-5,7558,988,0.1307,0.8072,0.6879,0.7428
+xlmr,Arabic-English,position,6-10,10218,1469,0.1438,0.8309,0.7774,0.8033
+xlmr,Arabic-English,direction,into_L1,644,644,1.0,,0.6801,
+xlmr,Arabic-English,direction,into_L2,2539,2539,1.0,,0.6991,
+xlmr,Cantonese-English,punct,comma,69466,16056,0.2311,0.6022,0.4732,0.5299
+xlmr,Cantonese-English,punct,final,19356,14002,0.7234,0.8649,0.9567,0.9085
+xlmr,Cantonese-English,punct,none,829877,46828,0.0564,0.6402,0.3883,0.4834
+xlmr,Cantonese-English,punct,other,3949,757,0.1917,0.7562,0.5394,0.6297
+xlmr,Cantonese-English,position,0-2,138846,6873,0.0495,0.6446,0.4033,0.4961
+xlmr,Cantonese-English,position,11+,411189,38460,0.0935,0.7138,0.5916,0.647
+xlmr,Cantonese-English,position,3-5,143902,10865,0.0755,0.6956,0.4182,0.5223
+xlmr,Cantonese-English,position,6-10,228711,21445,0.0938,0.6637,0.4438,0.532
+xlmr,Cantonese-English,direction,into_L1,24648,24648,1.0,,0.8527,
+xlmr,Cantonese-English,direction,into_L2,52995,52995,1.0,,0.3504,
+xlmr,Chinese-English,punct,comma,3994,1586,0.3971,0.6621,0.8279,0.7358
+xlmr,Chinese-English,punct,final,1198,1089,0.909,0.9581,0.9942,0.9758
+xlmr,Chinese-English,punct,none,48853,1214,0.0249,0.6593,0.2949,0.4075
+xlmr,Chinese-English,punct,other,273,20,0.0733,0.561,0.3833,0.4554
+xlmr,Chinese-English,position,0-2,4905,103,0.021,0.6057,0.343,0.438
+xlmr,Chinese-English,position,11+,34810,3068,0.0881,0.7683,0.7668,0.7675
+xlmr,Chinese-English,position,3-5,5449,159,0.0292,0.7238,0.3627,0.4832
+xlmr,Chinese-English,position,6-10,9154,579,0.0633,0.6726,0.5452,0.6022
+xlmr,Chinese-English,direction,into_L1,653,653,1.0,,0.8254,
+xlmr,Chinese-English,direction,into_L2,3256,3256,1.0,,0.6825,
+xlmr,French-English,punct,comma,2567,1326,0.5166,0.7548,0.9301,0.8333
+xlmr,French-English,punct,final,953,874,0.9171,0.9469,0.9859,0.966
+xlmr,French-English,punct,none,35909,1878,0.0523,0.6686,0.3928,0.4949
+xlmr,French-English,punct,other,83,40,0.4819,0.824,0.8583,0.8408
+xlmr,French-English,position,0-2,6927,580,0.0837,0.6858,0.596,0.6378
+xlmr,French-English,position,11+,15633,1429,0.0914,0.8062,0.6804,0.738
+xlmr,French-English,position,3-5,6846,559,0.0817,0.7324,0.6315,0.6782
+xlmr,French-English,position,6-10,10106,1550,0.1534,0.7989,0.7716,0.785
+xlmr,French-English,direction,into_L1,1072,1072,1.0,,0.643,
+xlmr,French-English,direction,into_L2,3046,3046,1.0,,0.7149,
+xlmr,German-English,punct,comma,2409,1100,0.4566,0.7137,0.8855,0.7904
+xlmr,German-English,punct,final,768,700,0.9115,0.9355,0.9943,0.964
+xlmr,German-English,punct,none,26422,1050,0.0397,0.6363,0.2883,0.3968
+xlmr,German-English,punct,other,106,48,0.4528,0.6536,0.6944,0.6734
+xlmr,German-English,position,0-2,5491,191,0.0348,0.5886,0.3595,0.4464
+xlmr,German-English,position,11+,11149,912,0.0818,0.7932,0.6827,0.7338
+xlmr,German-English,position,3-5,5464,481,0.088,0.6748,0.5738,0.6202
+xlmr,German-English,position,6-10,7601,1314,0.1729,0.7841,0.7905,0.7873
+xlmr,German-English,direction,into_L1,673,673,1.0,,0.5201,
+xlmr,German-English,direction,into_L2,2225,2225,1.0,,0.7443,
+xlmr,German-French,punct,comma,2962,1196,0.4038,0.6834,0.874,0.767
+xlmr,German-French,punct,final,945,894,0.946,0.9634,0.9911,0.977
+xlmr,German-French,punct,none,33920,1055,0.0311,0.2876,0.1264,0.1756
+xlmr,German-French,punct,other,154,47,0.3052,0.5216,0.8582,0.6488
+xlmr,German-French,position,0-2,6916,120,0.0174,0.1714,0.2194,0.1924
+xlmr,German-French,position,11+,14122,1150,0.0814,0.7814,0.5565,0.6501
+xlmr,German-French,position,3-5,6893,493,0.0715,0.6078,0.6464,0.6265
+xlmr,German-French,position,6-10,10050,1429,0.1422,0.75,0.7838,0.7665
+xlmr,German-French,direction,into_L1,734,734,1.0,,0.2144,
+xlmr,German-French,direction,into_L2,2458,2458,1.0,,0.7924,
+xlmr,Hindi-English (Devanagari),punct,comma,859,557,0.6484,0.8068,0.9048,0.853
+xlmr,Hindi-English (Devanagari),punct,final,56,39,0.6964,0.7468,0.9829,0.8487
+xlmr,Hindi-English (Devanagari),punct,none,17468,2126,0.1217,0.6533,0.6402,0.6467
+xlmr,Hindi-English (Devanagari),punct,other,388,348,0.8969,0.9524,0.9971,0.9743
+xlmr,Hindi-English (Devanagari),position,0-2,3450,422,0.1223,0.6603,0.436,0.5252
+xlmr,Hindi-English (Devanagari),position,11+,6729,866,0.1287,0.7381,0.8353,0.7837
+xlmr,Hindi-English (Devanagari),position,3-5,3435,654,0.1904,0.7076,0.6524,0.6789
+xlmr,Hindi-English (Devanagari),position,6-10,5157,1128,0.2187,0.7261,0.8124,0.7668
+xlmr,Hindi-English (Devanagari),direction,into_L1,1162,1162,1.0,,0.8855,
+xlmr,Hindi-English (Devanagari),direction,into_L2,1908,1908,1.0,,0.6401,
+xlmr,Hindi-English (romanized),punct,comma,1530,1041,0.6804,0.8374,0.9481,0.8893
+xlmr,Hindi-English (romanized),punct,final,470,391,0.8319,0.9244,0.9898,0.9559
+xlmr,Hindi-English (romanized),punct,none,22718,6434,0.2832,0.6295,0.8001,0.7046
+xlmr,Hindi-English (romanized),punct,other,61,21,0.3443,0.6786,0.9048,0.7755
+xlmr,Hindi-English (romanized),position,0-2,4482,1572,0.3507,0.6249,0.7545,0.6836
+xlmr,Hindi-English (romanized),position,11+,9296,1909,0.2054,0.7117,0.8287,0.7657
+xlmr,Hindi-English (romanized),position,3-5,4455,1808,0.4058,0.624,0.8429,0.7171
+xlmr,Hindi-English (romanized),position,6-10,6546,2598,0.3969,0.6941,0.8657,0.7705
+xlmr,Hindi-English (romanized),direction,into_L1,3470,3470,1.0,,0.8767,
+xlmr,Hindi-English (romanized),direction,into_L2,4417,4417,1.0,,0.7922,
+xlmr,Italian-English,punct,comma,2520,1254,0.4976,0.7258,0.928,0.8145
+xlmr,Italian-English,punct,final,861,671,0.7793,0.8199,0.9791,0.8925
+xlmr,Italian-English,punct,none,37446,1367,0.0365,0.6193,0.3126,0.4155
+xlmr,Italian-English,punct,other,120,46,0.3833,0.6724,0.8478,0.75
+xlmr,Italian-English,position,0-2,7244,181,0.025,0.4317,0.256,0.3214
+xlmr,Italian-English,position,11+,16058,1257,0.0783,0.7456,0.7072,0.7259
+xlmr,Italian-English,position,3-5,7195,531,0.0738,0.6847,0.5888,0.6331
+xlmr,Italian-English,position,6-10,10450,1369,0.131,0.7441,0.7589,0.7514
+xlmr,Italian-English,direction,into_L1,696,696,1.0,,0.5101,
+xlmr,Italian-English,direction,into_L2,2642,2642,1.0,,0.7313,
+xlmr,Japanese-English,punct,comma,3335,1284,0.385,0.7706,0.8094,0.7896
+xlmr,Japanese-English,punct,final,1447,1313,0.9074,0.9583,0.9921,0.9749
+xlmr,Japanese-English,punct,none,43334,980,0.0226,0.7456,0.4993,0.5981
+xlmr,Japanese-English,punct,other,350,52,0.1486,0.8815,0.7628,0.8179
+xlmr,Japanese-English,position,0-2,5581,232,0.0416,0.7856,0.5474,0.6452
+xlmr,Japanese-English,position,11+,27249,2229,0.0818,0.8799,0.8709,0.8754
+xlmr,Japanese-English,position,3-5,6005,275,0.0458,0.6873,0.4448,0.5401
+xlmr,Japanese-English,position,6-10,9631,893,0.0927,0.788,0.7619,0.7747
+xlmr,Japanese-English,direction,into_L1,615,615,1.0,,0.8488,
+xlmr,Japanese-English,direction,into_L2,3014,3014,1.0,,0.7794,
+xlmr,Korean-English,punct,comma,1963,1329,0.677,0.8676,0.9842,0.9222
+xlmr,Korean-English,punct,final,1163,1067,0.9175,0.9548,0.9891,0.9716
+xlmr,Korean-English,punct,none,29610,1021,0.0345,0.7666,0.5083,0.6113
+xlmr,Korean-English,punct,other,135,54,0.4,0.8247,0.9877,0.8989
+xlmr,Korean-English,position,0-2,6987,480,0.0687,0.7723,0.4688,0.5834
+xlmr,Korean-English,position,11+,9888,393,0.0397,0.8348,0.8227,0.8287
+xlmr,Korean-English,position,3-5,6869,1077,0.1568,0.867,0.8815,0.8742
+xlmr,Korean-English,position,6-10,9127,1521,0.1666,0.9096,0.9454,0.9271
+xlmr,Korean-English,direction,into_L1,641,641,1.0,,0.8606,
+xlmr,Korean-English,direction,into_L2,2830,2830,1.0,,0.8424,
+xlmr,Malay-English,punct,comma,2840,1363,0.4799,0.6849,0.8626,0.7635
+xlmr,Malay-English,punct,final,990,849,0.8576,0.9375,0.9654,0.9513
+xlmr,Malay-English,punct,none,37492,3211,0.0856,0.5807,0.3893,0.4661
+xlmr,Malay-English,punct,other,123,58,0.4715,0.7692,0.9195,0.8377
+xlmr,Malay-English,position,0-2,7737,499,0.0645,0.544,0.3427,0.4205
+xlmr,Malay-English,position,11+,15060,1695,0.1125,0.704,0.5953,0.6451
+xlmr,Malay-English,position,3-5,7662,1093,0.1427,0.6308,0.5441,0.5842
+xlmr,Malay-English,position,6-10,10986,2194,0.1997,0.718,0.6946,0.7061
+xlmr,Malay-English,direction,into_L1,1820,1820,1.0,,0.6786,
+xlmr,Malay-English,direction,into_L2,3661,3661,1.0,,0.5637,
+xlmr,Philippines-English,punct,comma,2944,1164,0.3954,0.6334,0.6601,0.6465
+xlmr,Philippines-English,punct,final,1162,618,0.5318,0.8407,0.8797,0.8598
+xlmr,Philippines-English,punct,none,41003,6844,0.1669,0.5642,0.6089,0.5857
+xlmr,Philippines-English,punct,other,122,46,0.377,0.6133,0.8043,0.6959
+xlmr,Philippines-English,position,0-2,7651,867,0.1133,0.5419,0.3629,0.4347
+xlmr,Philippines-English,position,11+,18422,2912,0.1581,0.5866,0.6321,0.6085
+xlmr,Philippines-English,position,3-5,7673,1880,0.245,0.6112,0.6649,0.6369
+xlmr,Philippines-English,position,6-10,11485,3013,0.2623,0.5958,0.7005,0.6439
+xlmr,Philippines-English,direction,into_L1,3297,3297,1.0,,0.681,
+xlmr,Philippines-English,direction,into_L2,5375,5375,1.0,,0.6085,
+xlmr,Russian-English,punct,comma,3178,1340,0.4216,0.7008,0.8826,0.7812
+xlmr,Russian-English,punct,final,682,640,0.9384,0.9851,0.9979,0.9915
+xlmr,Russian-English,punct,none,30869,1227,0.0397,0.5585,0.2556,0.3507
+xlmr,Russian-English,punct,other,248,40,0.1613,0.481,0.6333,0.5468
+xlmr,Russian-English,position,0-2,7293,252,0.0346,0.5216,0.2712,0.3568
+xlmr,Russian-English,position,11+,10821,683,0.0631,0.7957,0.694,0.7414
+xlmr,Russian-English,position,3-5,7171,793,0.1106,0.6748,0.5956,0.6327
+xlmr,Russian-English,position,6-10,9692,1519,0.1567,0.7519,0.7542,0.7531
+xlmr,Russian-English,direction,into_L1,729,729,1.0,,0.6356,
+xlmr,Russian-English,direction,into_L2,2518,2518,1.0,,0.6739,
+xlmr,Spanish-English,punct,comma,2512,1327,0.5283,0.7392,0.8958,0.81
+xlmr,Spanish-English,punct,final,939,825,0.8786,0.9491,0.9794,0.964
+xlmr,Spanish-English,punct,none,38809,1946,0.0501,0.6206,0.3839,0.4743
+xlmr,Spanish-English,punct,other,113,67,0.5929,0.844,0.9154,0.8783
+xlmr,Spanish-English,position,0-2,7274,333,0.0458,0.6355,0.4555,0.5306
+xlmr,Spanish-English,position,11+,17077,1499,0.0878,0.7654,0.6789,0.7195
+xlmr,Spanish-English,position,3-5,7224,692,0.0958,0.7447,0.5776,0.6506
+xlmr,Spanish-English,position,6-10,10798,1641,0.152,0.758,0.7532,0.7556
+xlmr,Spanish-English,direction,into_L1,1156,1156,1.0,,0.6595,
+xlmr,Spanish-English,direction,into_L2,3009,3009,1.0,,0.6789,
+xlmr,Vietnamese-English,punct,comma,2691,1424,0.5292,0.7303,0.9174,0.8132
+xlmr,Vietnamese-English,punct,final,941,799,0.8491,0.9607,0.9691,0.9649
+xlmr,Vietnamese-English,punct,none,51435,2897,0.0563,0.6405,0.4617,0.5366
+xlmr,Vietnamese-English,punct,other,110,66,0.6,0.8829,0.9899,0.9333
+xlmr,Vietnamese-English,position,0-2,8140,278,0.0342,0.6029,0.4424,0.5104
+xlmr,Vietnamese-English,position,11+,25939,2781,0.1072,0.7563,0.7223,0.7389
+xlmr,Vietnamese-English,position,3-5,8131,538,0.0662,0.6787,0.5025,0.5774
+xlmr,Vietnamese-English,position,6-10,12967,1589,0.1225,0.7218,0.6807,0.7006
+xlmr,Vietnamese-English,direction,into_L1,1558,1558,1.0,,0.767,
+xlmr,Vietnamese-English,direction,into_L2,3628,3628,1.0,,0.6308,
+xglm,Arabic-English,punct,comma,593,248,0.4182,0.8307,0.9167,0.8716
+xglm,Arabic-English,punct,final,658,607,0.9225,0.988,0.9973,0.9926
+xglm,Arabic-English,punct,none,32583,1385,0.0425,0.6319,0.4094,0.4969
+xglm,Arabic-English,punct,other,1392,943,0.6774,0.8127,0.9572,0.8791
+xglm,Arabic-English,position,0-2,7678,248,0.0323,0.6011,0.2957,0.3964
+xglm,Arabic-English,position,11+,9772,478,0.0489,0.7808,0.7078,0.7425
+xglm,Arabic-English,position,3-5,7558,988,0.1307,0.7935,0.7311,0.761
+xglm,Arabic-English,position,6-10,10218,1469,0.1438,0.8178,0.7953,0.8064
+xglm,Arabic-English,direction,into_L1,644,644,1.0,,0.7288,
+xglm,Arabic-English,direction,into_L2,2539,2539,1.0,,0.7219,
+xglm,Cantonese-English,punct,comma,69466,16056,0.2311,0.5832,0.5118,0.5451
+xglm,Cantonese-English,punct,final,19356,14002,0.7234,0.8616,0.9604,0.9083
+xglm,Cantonese-English,punct,none,829877,46828,0.0564,0.6498,0.4138,0.5056
+xglm,Cantonese-English,punct,other,3949,757,0.1917,0.7323,0.5746,0.644
+xglm,Cantonese-English,position,0-2,138846,6873,0.0495,0.6989,0.3968,0.5062
+xglm,Cantonese-English,position,11+,411189,38460,0.0935,0.7054,0.6165,0.6579
+xglm,Cantonese-English,position,3-5,143902,10865,0.0755,0.6895,0.4399,0.5371
+xglm,Cantonese-English,position,6-10,228711,21445,0.0938,0.655,0.4785,0.553
+xglm,Cantonese-English,direction,into_L1,24648,24648,1.0,,0.8667,
+xglm,Cantonese-English,direction,into_L2,52995,52995,1.0,,0.3796,
+xglm,Chinese-English,punct,comma,3994,1586,0.3971,0.6657,0.8459,0.7451
+xglm,Chinese-English,punct,final,1198,1089,0.909,0.9612,0.9942,0.9774
+xglm,Chinese-English,punct,none,48853,1214,0.0249,0.6806,0.3182,0.4337
+xglm,Chinese-English,punct,other,273,20,0.0733,0.6765,0.3833,0.4894
+xglm,Chinese-English,position,0-2,4905,103,0.021,0.6467,0.3851,0.4828
+xglm,Chinese-English,position,11+,34810,3068,0.0881,0.7703,0.7817,0.776
+xglm,Chinese-English,position,3-5,5449,159,0.0292,0.75,0.3774,0.5021
+xglm,Chinese-English,position,6-10,9154,579,0.0633,0.6874,0.5533,0.6131
+xglm,Chinese-English,direction,into_L1,653,653,1.0,,0.856,
+xglm,Chinese-English,direction,into_L2,3256,3256,1.0,,0.6939,
+xglm,French-English,punct,comma,2567,1326,0.5166,0.7562,0.9349,0.8361
+xglm,French-English,punct,final,953,874,0.9171,0.9554,0.9874,0.9711
+xglm,French-English,punct,none,35909,1878,0.0523,0.6655,0.4215,0.5161
+xglm,French-English,punct,other,83,40,0.4819,0.7801,0.9167,0.8429
+xglm,French-English,position,0-2,6927,580,0.0837,0.707,0.5879,0.642
+xglm,French-English,position,11+,15633,1429,0.0914,0.8024,0.6989,0.747
+xglm,French-English,position,3-5,6846,559,0.0817,0.737,0.6518,0.6918
+xglm,French-English,position,6-10,10106,1550,0.1534,0.7875,0.7916,0.7896
+xglm,French-English,direction,into_L1,1072,1072,1.0,,0.6701,
+xglm,French-English,direction,into_L2,3046,3046,1.0,,0.7264,
+xglm,German-English,punct,comma,2409,1100,0.4566,0.7161,0.8912,0.7941
+xglm,German-English,punct,final,768,700,0.9115,0.9346,0.9929,0.9628
+xglm,German-English,punct,none,26422,1050,0.0397,0.6311,0.334,0.4368
+xglm,German-English,punct,other,106,48,0.4528,0.6774,0.7292,0.7023
+xglm,German-English,position,0-2,5491,191,0.0348,0.6055,0.3857,0.4712
+xglm,German-English,position,11+,11149,912,0.0818,0.7817,0.7043,0.741
+xglm,German-English,position,3-5,5464,481,0.088,0.6865,0.5918,0.6357
+xglm,German-English,position,6-10,7601,1314,0.1729,0.7785,0.807,0.7925
+xglm,German-English,direction,into_L1,673,673,1.0,,0.5874,
+xglm,German-English,direction,into_L2,2225,2225,1.0,,0.7486,
+xglm,German-French,punct,comma,2962,1196,0.4038,0.6908,0.891,0.7782
+xglm,German-French,punct,final,945,894,0.946,0.9616,0.9884,0.9748
+xglm,German-French,punct,none,33920,1055,0.0311,0.2814,0.1488,0.1947
+xglm,German-French,punct,other,154,47,0.3052,0.4749,0.8723,0.615
+xglm,German-French,position,0-2,6916,120,0.0174,0.2322,0.3083,0.2649
+xglm,German-French,position,11+,14122,1150,0.0814,0.7345,0.5638,0.6379
+xglm,German-French,position,3-5,6893,493,0.0715,0.6097,0.6653,0.6363
+xglm,German-French,position,6-10,10050,1429,0.1422,0.7431,0.7936,0.7675
+xglm,German-French,direction,into_L1,734,734,1.0,,0.2707,
+xglm,German-French,direction,into_L2,2458,2458,1.0,,0.7928,
+xglm,Hindi-English (Devanagari),punct,comma,859,557,0.6484,0.8081,0.9174,0.8593
+xglm,Hindi-English (Devanagari),punct,final,56,39,0.6964,0.7342,0.9915,0.8436
+xglm,Hindi-English (Devanagari),punct,none,17468,2126,0.1217,0.652,0.6714,0.6616
+xglm,Hindi-English (Devanagari),punct,other,388,348,0.8969,0.9539,0.9914,0.9723
+xglm,Hindi-English (Devanagari),position,0-2,3450,422,0.1223,0.6983,0.4589,0.5539
+xglm,Hindi-English (Devanagari),position,11+,6729,866,0.1287,0.7366,0.8495,0.7891
+xglm,Hindi-English (Devanagari),position,3-5,3435,654,0.1904,0.7121,0.6733,0.6922
+xglm,Hindi-English (Devanagari),position,6-10,5157,1128,0.2187,0.71,0.8443,0.7713
+xglm,Hindi-English (Devanagari),direction,into_L1,1162,1162,1.0,,0.9022,
+xglm,Hindi-English (Devanagari),direction,into_L2,1908,1908,1.0,,0.6675,
+xglm,Hindi-English (romanized),punct,comma,1530,1041,0.6804,0.8282,0.9552,0.8871
+xglm,Hindi-English (romanized),punct,final,470,391,0.8319,0.9222,0.9898,0.9548
+xglm,Hindi-English (romanized),punct,none,22718,6434,0.2832,0.6159,0.8254,0.7055
+xglm,Hindi-English (romanized),punct,other,61,21,0.3443,0.7045,0.9841,0.8212
+xglm,Hindi-English (romanized),position,0-2,4482,1572,0.3507,0.6105,0.7962,0.6911
+xglm,Hindi-English (romanized),position,11+,9296,1909,0.2054,0.6977,0.839,0.7619
+xglm,Hindi-English (romanized),position,3-5,4455,1808,0.4058,0.6053,0.8673,0.713
+xglm,Hindi-English (romanized),position,6-10,6546,2598,0.3969,0.687,0.882,0.7724
+xglm,Hindi-English (romanized),direction,into_L1,3470,3470,1.0,,0.892,
+xglm,Hindi-English (romanized),direction,into_L2,4417,4417,1.0,,0.819,
+xglm,Italian-English,punct,comma,2520,1254,0.4976,0.731,0.9277,0.8177
+xglm,Italian-English,punct,final,861,671,0.7793,0.812,0.9826,0.8892
+xglm,Italian-English,punct,none,37446,1367,0.0365,0.6544,0.3338,0.4421
+xglm,Italian-English,punct,other,120,46,0.3833,0.7233,0.8333,0.7744
+xglm,Italian-English,position,0-2,7244,181,0.025,0.5059,0.3149,0.3882
+xglm,Italian-English,position,11+,16058,1257,0.0783,0.7471,0.7083,0.7272
+xglm,Italian-English,position,3-5,7195,531,0.0738,0.7194,0.597,0.6525
+xglm,Italian-English,position,6-10,10450,1369,0.131,0.7475,0.7692,0.7582
+xglm,Italian-English,direction,into_L1,696,696,1.0,,0.5517,
+xglm,Italian-English,direction,into_L2,2642,2642,1.0,,0.7318,
+xglm,Japanese-English,punct,comma,3335,1284,0.385,0.7517,0.8227,0.7856
+xglm,Japanese-English,punct,final,1447,1313,0.9074,0.9589,0.9942,0.9762
+xglm,Japanese-English,punct,none,43334,980,0.0226,0.738,0.5116,0.6043
+xglm,Japanese-English,punct,other,350,52,0.1486,0.7643,0.7692,0.7668
+xglm,Japanese-English,position,0-2,5581,232,0.0416,0.818,0.5359,0.6476
+xglm,Japanese-English,position,11+,27249,2229,0.0818,0.8685,0.8811,0.8748
+xglm,Japanese-English,position,3-5,6005,275,0.0458,0.6895,0.4521,0.5461
+xglm,Japanese-English,position,6-10,9631,893,0.0927,0.7631,0.773,0.768
+xglm,Japanese-English,direction,into_L1,615,615,1.0,,0.8504,
+xglm,Japanese-English,direction,into_L2,3014,3014,1.0,,0.7896,
+xglm,Korean-English,punct,comma,1963,1329,0.677,0.8691,0.986,0.9239
+xglm,Korean-English,punct,final,1163,1067,0.9175,0.9565,0.9888,0.9724
+xglm,Korean-English,punct,none,29610,1021,0.0345,0.7705,0.5207,0.6215
+xglm,Korean-English,punct,other,135,54,0.4,0.838,0.9259,0.8798
+xglm,Korean-English,position,0-2,6987,480,0.0687,0.7631,0.4562,0.5711
+xglm,Korean-English,position,11+,9888,393,0.0397,0.835,0.8372,0.8361
+xglm,Korean-English,position,3-5,6869,1077,0.1568,0.8747,0.8898,0.8822
+xglm,Korean-English,position,6-10,9127,1521,0.1666,0.9097,0.9472,0.9281
+xglm,Korean-English,direction,into_L1,641,641,1.0,,0.87,
+xglm,Korean-English,direction,into_L2,2830,2830,1.0,,0.8443,
+xglm,Malay-English,punct,comma,2840,1363,0.4799,0.6784,0.8755,0.7645
+xglm,Malay-English,punct,final,990,849,0.8576,0.9306,0.9733,0.9514
+xglm,Malay-English,punct,none,37492,3211,0.0856,0.5715,0.408,0.4761
+xglm,Malay-English,punct,other,123,58,0.4715,0.7816,0.9253,0.8474
+xglm,Malay-English,position,0-2,7737,499,0.0645,0.5443,0.3487,0.4251
+xglm,Malay-English,position,11+,15060,1695,0.1125,0.6847,0.6208,0.6512
+xglm,Malay-English,position,3-5,7662,1093,0.1427,0.6291,0.5432,0.583
+xglm,Malay-English,position,6-10,10986,2194,0.1997,0.7081,0.7125,0.7103
+xglm,Malay-English,direction,into_L1,1820,1820,1.0,,0.7064,
+xglm,Malay-English,direction,into_L2,3661,3661,1.0,,0.573,
+xglm,Philippines-English,punct,comma,2944,1164,0.3954,0.611,0.6818,0.6445
+xglm,Philippines-English,punct,final,1162,618,0.5318,0.8306,0.8781,0.8537
+xglm,Philippines-English,punct,none,41003,6844,0.1669,0.5451,0.6438,0.5903
+xglm,Philippines-English,punct,other,122,46,0.377,0.6158,0.9058,0.7331
+xglm,Philippines-English,position,0-2,7651,867,0.1133,0.5091,0.4295,0.4659
+xglm,Philippines-English,position,11+,18422,2912,0.1581,0.5694,0.6615,0.612
+xglm,Philippines-English,position,3-5,7673,1880,0.245,0.5835,0.6913,0.6329
+xglm,Philippines-English,position,6-10,11485,3013,0.2623,0.581,0.7254,0.6452
+xglm,Philippines-English,direction,into_L1,3297,3297,1.0,,0.7175,
+xglm,Philippines-English,direction,into_L2,5375,5375,1.0,,0.636,
+xglm,Russian-English,punct,comma,3178,1340,0.4216,0.7155,0.8958,0.7955
+xglm,Russian-English,punct,final,682,640,0.9384,0.9761,1.0,0.9879
+xglm,Russian-English,punct,none,30869,1227,0.0397,0.5699,0.288,0.3826
+xglm,Russian-English,punct,other,248,40,0.1613,0.6408,0.7583,0.6947
+xglm,Russian-English,position,0-2,7293,252,0.0346,0.5572,0.2963,0.3869
+xglm,Russian-English,position,11+,10821,683,0.0631,0.7868,0.7096,0.7462
+xglm,Russian-English,position,3-5,7171,793,0.1106,0.6988,0.628,0.6615
+xglm,Russian-English,position,6-10,9692,1519,0.1567,0.7586,0.768,0.7633
+xglm,Russian-English,direction,into_L1,729,729,1.0,,0.6539,
+xglm,Russian-English,direction,into_L2,2518,2518,1.0,,0.6939,
+xglm,Spanish-English,punct,comma,2512,1327,0.5283,0.7387,0.902,0.8123
+xglm,Spanish-English,punct,final,939,825,0.8786,0.947,0.9818,0.9641
+xglm,Spanish-English,punct,none,38809,1946,0.0501,0.6131,0.4448,0.5156
+xglm,Spanish-English,punct,other,113,67,0.5929,0.8578,0.9303,0.8926
+xglm,Spanish-English,position,0-2,7274,333,0.0458,0.6405,0.4745,0.5451
+xglm,Spanish-English,position,11+,17077,1499,0.0878,0.755,0.7025,0.7278
+xglm,Spanish-English,position,3-5,7224,692,0.0958,0.7324,0.6224,0.6729
+xglm,Spanish-English,position,6-10,10798,1641,0.152,0.7472,0.7881,0.7671
+xglm,Spanish-English,direction,into_L1,1156,1156,1.0,,0.7059,
+xglm,Spanish-English,direction,into_L2,3009,3009,1.0,,0.7042,
+xglm,Vietnamese-English,punct,comma,2691,1424,0.5292,0.7278,0.9284,0.816
+xglm,Vietnamese-English,punct,final,941,799,0.8491,0.9593,0.9741,0.9667
+xglm,Vietnamese-English,punct,none,51435,2897,0.0563,0.6457,0.4941,0.5598
+xglm,Vietnamese-English,punct,other,110,66,0.6,0.9,1.0,0.9474
+xglm,Vietnamese-English,position,0-2,8140,278,0.0342,0.6327,0.446,0.5232
+xglm,Vietnamese-English,position,11+,25939,2781,0.1072,0.7486,0.7368,0.7427
+xglm,Vietnamese-English,position,3-5,8131,538,0.0662,0.7015,0.5285,0.6028
+xglm,Vietnamese-English,position,6-10,12967,1589,0.1225,0.722,0.7176,0.7198
+xglm,Vietnamese-English,direction,into_L1,1558,1558,1.0,,0.7993,
+xglm,Vietnamese-English,direction,into_L2,3628,3628,1.0,,0.6484,

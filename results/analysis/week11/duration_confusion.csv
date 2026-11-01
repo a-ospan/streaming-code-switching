@@ -1,0 +1,49 @@
+model,strata,true_1-2_pred_1-2,true_1-2_pred_3-6,true_1-2_pred_7+,true_3-6_pred_1-2,true_3-6_pred_3-6,true_3-6_pred_7+,true_7+_pred_1-2,true_7+_pred_3-6,true_7+_pred_7+
+lexical,Arabic-English,905,163,176,412,280,93,358,92,704
+lexical,Cantonese-English,28492,1825,3214,7577,2843,9885,3830,2640,17337
+lexical,Chinese-English,1262,0,74,447,0,195,475,1,1455
+lexical,French-English,1464,156,75,440,277,289,368,145,904
+lexical,German-English,1097,156,35,312,173,114,301,102,608
+lexical,German-French,899,156,42,440,212,195,381,107,760
+lexical,Hindi-English (Devanagari),1686,15,74,608,25,71,277,5,309
+lexical,Hindi-English (romanized),5363,37,23,1650,37,49,399,5,324
+lexical,Italian-English,1080,113,75,406,203,170,398,148,745
+lexical,Japanese-English,1081,18,105,261,49,235,361,58,1461
+lexical,Korean-English,1240,134,40,251,303,144,300,154,905
+lexical,Malay-English,2464,236,52,947,262,152,552,138,678
+lexical,Philippines-English,4807,74,103,1923,81,135,1058,36,455
+lexical,Russian-English,1074,175,36,425,357,80,349,143,608
+lexical,Spanish-English,1362,182,125,449,368,219,393,261,806
+lexical,Vietnamese-English,1978,125,312,502,184,467,379,152,1087
+xlmr,Arabic-English,966,148,129,345,320,120,295,120,738
+xlmr,Cantonese-English,27525,3705,2300,5105,6847,8352,1929,4144,17732
+xlmr,Chinese-English,1112,74,149,305,78,258,232,74,1624
+xlmr,French-English,1437,127,129,339,318,347,240,151,1025
+xlmr,German-English,1077,104,106,231,173,193,165,91,754
+xlmr,German-French,887,120,89,319,251,276,248,108,892
+xlmr,Hindi-English (Devanagari),1585,127,62,449,157,98,144,66,380
+xlmr,Hindi-English (romanized),5180,98,144,1490,123,122,292,32,403
+xlmr,Italian-English,1030,108,128,295,234,248,245,136,909
+xlmr,Japanese-English,1006,35,162,186,88,270,64,59,1756
+xlmr,Korean-English,1162,114,137,204,259,235,141,125,1092
+xlmr,Malay-English,2382,255,115,745,397,218,373,188,806
+xlmr,Philippines-English,4475,319,189,1484,411,243,691,206,651
+xlmr,Russian-English,1013,182,88,332,334,195,227,139,734
+xlmr,Spanish-English,1327,171,170,382,360,293,276,215,968
+xlmr,Vietnamese-English,2009,178,227,490,258,404,334,161,1123
+xglm,Arabic-English,980,153,110,341,323,120,293,128,732
+xglm,Cantonese-English,27813,3462,2255,5122,7000,8182,2067,4184,17555
+xglm,Chinese-English,1117,79,139,295,89,258,231,72,1627
+xglm,French-English,1416,147,131,327,315,363,228,149,1039
+xglm,German-English,1075,117,95,216,187,196,153,114,743
+xglm,German-French,895,112,89,308,264,274,254,106,888
+xglm,Hindi-English (Devanagari),1609,117,48,453,161,89,159,61,370
+xglm,Hindi-English (romanized),5189,122,112,1467,169,98,311,39,376
+xglm,Italian-English,1048,97,122,269,244,265,238,132,920
+xglm,Japanese-English,1021,40,143,187,78,279,71,61,1747
+xglm,Korean-English,1160,121,132,200,267,230,140,139,1079
+xglm,Malay-English,2352,291,108,713,410,237,369,181,817
+xglm,Philippines-English,4443,332,208,1495,411,232,688,221,639
+xglm,Russian-English,1005,187,92,315,347,199,217,146,736
+xglm,Spanish-English,1328,170,169,355,366,314,253,228,978
+xglm,Vietnamese-English,2025,172,216,477,259,416,328,157,1132

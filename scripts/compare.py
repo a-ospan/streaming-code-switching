@@ -4,6 +4,9 @@
    positions where a subword spans two words, mostly in Chinese-character text), so all runs
    are scored only on the positions that EVERY run scored, keyed by (row_id, sent_idx, word_pos).
    The labels must agree on every shared position.
+   --end-to-end instead scores every run on ALL positions of the first run (a baseline, which
+   scores everything): a position a model cannot score counts as "no switch predicted". This is
+   what a streaming system would do, and it charges each tokenizer for the switches it cannot see.
 2. Groups. Runs that differ only by seed (name ending in _seed<N>) form one group; a group's
    score is the mean over its seeds, and the seed standard deviation is reported too.
 3. Bootstrap. 95% intervals come from resampling conversations (row_id, the unit the splits
@@ -79,12 +82,26 @@ def metrics_from_counts(c: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     return f1, per_class.mean(-1)
 
 
-def compare(runs: list[str], n_boot: int = 1000, seed: int = 0, runs_dir: Path = RUNS) -> dict[str, pd.DataFrame]:
+def fill_missing(d: pd.DataFrame, base: pd.DataFrame) -> pd.DataFrame:
+    """End-to-end view: a position the model cannot score counts as 'no switch' (and no duration)."""
+    extra = np.setdiff1d(d.key.to_numpy(), base.key.to_numpy())
+    assert len(extra) == 0, f"{len(extra)} positions are not in the first run: list a run that scores everything first"
+    out = base[["key", "strata", "row_id", "y_sw", "y_dur"]].merge(d[["key", "sw_pred", "p_switch", "dur_pred"]],
+                                                                 on="key", how="left")
+    return out.fillna({"sw_pred": 0, "p_switch": 0.0, "dur_pred": -9}).astype(
+        {"sw_pred": "int8", "dur_pred": "int8", "p_switch": "float32"})
+
+
+def compare(runs: list[str], n_boot: int = 1000, seed: int = 0, runs_dir: Path = RUNS,
+            end_to_end: bool = False) -> dict[str, pd.DataFrame]:
     data = {r: load(r, runs_dir) for r in runs}
+    coverage = pd.DataFrame({r: {"positions": len(d), "switch_points": int((d.y_sw == 1).sum())} for r, d in data.items()}).T
+    if end_to_end:  # score every run on all positions of the first run, unscored ones as misses
+        base = data[runs[0]]
+        data = {r: (d if r == runs[0] else fill_missing(d, base)) for r, d in data.items()}
     shared = data[runs[0]].key.to_numpy()
     for r in runs[1:]:
         shared = np.intersect1d(shared, data[r].key.to_numpy(), assume_unique=True)
-    coverage = pd.DataFrame({r: {"positions": len(d), "switch_points": int((d.y_sw == 1).sum())} for r, d in data.items()}).T
     coverage["shared_positions"] = len(shared)
 
     ref = data[runs[0]]
@@ -163,8 +180,19 @@ def compare(runs: list[str], n_boot: int = 1000, seed: int = 0, runs_dir: Path =
             rec[f"diff_macro_{name}_ci_lo"], rec[f"diff_macro_{name}_ci_hi"] = np.percentile(diff_bt, [lo, hi])
             rec[f"a_better_{name}_in_strata"] = int((s[a]["strata_pt"] > s[b]["strata_pt"]).sum())
         paired.append(rec)
+
+    paired_strata = []  # the same paired differences within each stratum
+    for a, b in combinations(groups, 2):
+        for i, st in enumerate(names):
+            rec = {"group_a": a, "group_b": b, "strata": st}
+            for name, s in (("sw_f1", sw), ("dur_macro_f1", du)):
+                diff_bt = s[a]["strata_bt"][:, i] - s[b]["strata_bt"][:, i]
+                rec[f"diff_{name}"] = s[a]["strata_pt"][i] - s[b]["strata_pt"][i]
+                rec[f"diff_{name}_ci_lo"], rec[f"diff_{name}_ci_hi"] = np.percentile(diff_bt, [lo, hi])
+            paired_strata.append(rec)
     return {"coverage": coverage, "overall": pd.DataFrame(overall).set_index("group"),
-            "per_strata": pd.DataFrame(per_strata), "paired": pd.DataFrame(paired)}
+            "per_strata": pd.DataFrame(per_strata), "paired": pd.DataFrame(paired),
+            "paired_strata": pd.DataFrame(paired_strata)}
 
 
 def main() -> None:
@@ -173,15 +201,17 @@ def main() -> None:
     ap.add_argument("--runs", nargs="+", required=True)
     ap.add_argument("--n-boot", type=int, default=1000)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--end-to-end", action="store_true",
+                    help="score all positions of the first run; positions a model cannot score count as misses")
     args = ap.parse_args()
     out = OUT / args.name
     if out.exists():
         raise SystemExit(f"{out} exists; choose another --name instead of overwriting results")
-    res = compare(args.runs, args.n_boot, args.seed)
+    res = compare(args.runs, args.n_boot, args.seed, end_to_end=args.end_to_end)
     out.mkdir(parents=True)
     (out / "config.json").write_text(json.dumps(vars(args), indent=2))
     for k, df in res.items():
-        df.round(4).to_csv(out / f"{k}.csv", index=k != "per_strata" and k != "paired")
+        df.round(4).to_csv(out / f"{k}.csv", index=k in ("coverage", "overall"))
     pd.set_option("display.width", 200)
     print(res["coverage"].to_string(), "\n")
     cols = ["seeds", "macro_sw_f1", "macro_sw_f1_ci_lo", "macro_sw_f1_ci_hi", "macro_sw_f1_seed_sd", "macro_sw_pr_auc",

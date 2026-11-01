@@ -1,0 +1,5 @@
+group,seeds,macro_sw_f1,macro_sw_f1_ci_lo,macro_sw_f1_ci_hi,macro_sw_f1_seed_sd,macro_dur_macro_f1,macro_dur_macro_f1_ci_lo,macro_dur_macro_f1_ci_hi,macro_dur_macro_f1_seed_sd,sigma_sw_f1,sigma_sw_f1_ci_lo,sigma_sw_f1_ci_hi,macro_sw_pr_auc
+logreg_val,1,0.5581,0.5541,0.5619,,0.5309,0.5262,0.5353,,0.0787,0.0757,0.0833,0.5331
+lexical_val,1,0.5908,0.5869,0.5944,,0.5454,0.541,0.5496,,0.0636,0.0609,0.0679,0.5759
+xlmr_lamdur0.5_s20000,3,0.7132,0.7099,0.7165,0.0005,0.5977,0.5936,0.6015,0.0002,0.0649,0.0625,0.0682,0.7718
+xglm_lamdur0.5_s20000,3,0.7207,0.7175,0.724,0.0005,0.6014,0.5972,0.6052,0.0006,0.0634,0.0612,0.0665,0.7826
