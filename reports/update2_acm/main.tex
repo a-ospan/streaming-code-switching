@@ -1,0 +1,434 @@
+\documentclass[sigconf,nonacm]{acmart}
+\settopmatter{printacmref=false}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\pagestyle{plain}
+
+\usepackage[T2A,T1]{fontenc}
+\usepackage[russian,english]{babel}
+\usepackage{booktabs}
+\usepackage{CJKutf8}
+\newcommand{\zh}[1]{\begin{CJK}{UTF8}{bsmi}#1\end{CJK}}
+
+\begin{document}
+
+\title{Will the Next Word Switch Language? Anticipatory Code-Switch Prediction Across 15 Language Pairs}
+\subtitle{CS 6140 Machine Learning, Project Update 2 (Week 10, Fall 2026)}
+
+\author{Artykzhan Ospan}
+\affiliation{\institution{Northeastern University}\city{Seattle}\state{WA}\country{USA}}
+\author{Mahamane Bachir Sadou}
+\affiliation{\institution{Northeastern University}\city{Seattle}\state{WA}\country{USA}}
+\author{Mukaila Rafiu}
+\affiliation{\institution{Northeastern University}\city{Seattle}\state{WA}\country{USA}}
+
+\begin{abstract}
+We predict code-switching before it happens: at every token of an utterance, using only the prefix, one model
+predicts whether the next token changes language and how long the new segment will last. A single multilingual
+model is trained jointly on all 15 language pairs of the SwitchLingua corpus (974,994 sentences). We make two
+pretrained backbones causal, XLM-R with a causal attention mask and the natively left-to-right XGLM, add two
+prediction heads, tune the multitask loss, and compare them with three baselines under a leak-free streaming
+protocol. On the held-out test split, scored once, XGLM reaches a macro switch F1 of 0.722 [0.719, 0.726]
+and XLM-R 0.713 [0.710, 0.717], against 0.593 for a logistic regression that knows the last two words.
+The transformers win in all 16 evaluation strata; the gain concentrates on switches with no punctuation
+cue. XGLM is slightly better overall, but its tokenizer cannot score 3 to 5\% of the switch points in
+Chinese-character text, where XLM-R wins once those misses are counted.
+Code: \url{https://github.com/a-ospan/streaming-code-switching}.
+\end{abstract}
+
+\maketitle
+
+\section{Problem Description}
+Code-switching (CS), alternating between languages inside one utterance, is common among bilinguals, yet most
+NLP work identifies languages after the whole sentence is seen. Streaming speech recognition, predictive
+keyboards and dialogue agents instead need to \emph{anticipate} a switch. We formulate anticipatory CS
+prediction: given only the prefix $w_1,\dots,w_t$, a causal model predicts (i) $y_{sw}\in\{0,1\}$, whether
+$w_{t+1}$ is in a different language than $w_t$, and (ii) $y_{dur}\in\{$1--2, 3--6, 7+$\}$, the length in
+tokens of the new segment, defined only when $y_{sw}=1$. We use the SwitchLingua text
+corpus~\cite{xie2025switchlingua} and evaluate switch F1 and PR-AUC (switches are rare), duration macro-F1, and
+\emph{universality}: the standard deviation $\sigma$ of switch F1 across language pairs, where lower means more
+consistent. Update~1 built the data pipeline, labels and baselines. This update trains and tunes the
+transformer models, compares them fairly with confidence intervals, analyzes errors per pair, and reports a
+one-time test evaluation.
+
+\textbf{Response to Update~1 feedback.} We were asked whether there is one model per stratum. There is
+\emph{one model for all strata}: each model is trained on sentences from all 15 pairs mixed together
+(Section~\ref{sec:method}) and is never told the pair. Metrics are computed separately for each of the 16
+strata and then averaged with equal weight (the macro average), so a large pair cannot dominate the score, and
+$\sigma$ is the spread of the 16 per-stratum scores.
+
+\section{Background}
+\textbf{Predicting switches.} Solorio and Liu~\cite{solorio2008predict} were the first to learn where a
+speaker may switch, on a 40-minute Spanish--English conversation (about 8k words, 239 switches). They trained
+Naive Bayes and VFI classifiers on lexical, language and POS features of the one or two preceding words, to
+suit real-time use. The best F1 was 0.28 with 96\% negative instances, which shows how hard and imbalanced the
+task is. Calvillo et al.~\cite{calvillo2020surprisal} ask whether the predictability of a word explains
+switching. They built 1,476 code-switched Chinese--English sentences, translated them back into Chinese, and
+tested surprisal and entropy from language models as predictors. Word surprisal, but not entropy, explained
+switching beyond other known predictors. Chan et al.~\cite{chan2026predictability} ask the same question for
+1,010 Cantonese--English switches from 41 bilinguals. They regressed switching on surprisal from
+autoregressive and masked language models. Less predictable words were switched more, consistently across
+bilingual groups. Xie et al.~\cite{xie2025beyond} predict upcoming switches token by token in Chinese--English
+dialogue (ASCEND). They compared windowed RNNs over BERT embeddings with fine-tuned mBERT and XLM-R. mBERT
+reached an AUC of 0.98, but on one language pair only.
+
+\textbf{Language modeling and data for CS.} Pratapa et al.~\cite{pratapa2018synthetic} address the shortage of
+code-mixed training text. They generated synthetic code-mixed sentences that obey the Equivalence Constraint
+theory of where switches may occur. An RNN language model improved in perplexity when this synthetic data was
+sampled appropriately, so linguistic constraints on switch sites carry useful signal. Gonen and
+Goldberg~\cite{gonen2019lm} study language models for English--Spanish CS speech recognition. They proposed a
+ranking-based evaluation, ways to add monolingual data, and a discriminative training objective. Discriminative
+training worked better than standard generative language modeling. Winata et al.~\cite{winata2019synthetic}
+also attack data scarcity. A sequence-to-sequence model with a copy mechanism generates CS sentences from
+parallel monolingual sentences, using little real CS data. Training on the generated text helped CS language
+modeling, but the method needs parallel corpora. Do{\u{g}}ru{\"o}z et al.~\cite{dogruoz2021survey} survey CS
+from linguistic and social perspectives for language technology. They review how CS is described, collected and
+modeled across communities. They conclude that technology must reflect who switches and why, not only the
+surface text.
+
+\textbf{Language identification in CS text.} Burchell et al.~\cite{burchell2024harder} test whether scalable
+language identification can find CS text for corpus building. They recast it as sentence-level multi-label
+tagging and compared three systems on six CS test sets. Exact-match accuracy stayed below 0.16, so no current
+approach is adequate. Sterner~\cite{sterner2024english} builds one word-level tagger that separates English
+from any other language. He merged five CS corpora and fine-tuned XLM-R with a named-entity head. It beat
+pair-specific systems by 2.3 to 4.6 points zero-shot on unseen pairs. Kargaran et
+al.~\cite{kargaran2024masklid} ask why sentence-level identifiers return only the dominant language of a CS
+sentence. Their training-free MaskLID masks words of the dominant language and re-runs the identifier. Detected
+CS rose up to 22-fold, yet one-word insertions were still mostly missed. Iakovenko and
+Hain~\cite{iakovenko2024matrix} identify the matrix language that frames a CS utterance. They implemented
+Matrix Language Frame principles on text and trained audio classifiers on those labels for Mandarin--English and
+Spanish--English. Their best audio systems beat acoustic LID, but agreement between principles was sometimes
+low.
+
+\textbf{Benchmarks for CS.} Aguilar et al.~\cite{aguilar2020lince} built LinCE, a benchmark of 11 corpora over
+4 language pairs and 4 tasks (LID, NER, POS, sentiment), with LSTM, ELMo and mBERT baselines and a public
+leaderboard. It standardizes evaluation, but covers only four pairs. Khanuja et al.~\cite{khanuja2020gluecos}
+built GLUECoS for Hindi--English and Spanish--English, with six tasks including QA and NLI, and compared
+cross-lingual embeddings with multilingual models. Multilingual models won, best when fine-tuned on synthetic
+CS text. Winata et al.~\cite{winata2021multilingual} ask whether multilingual models handle CS. They compared
+them with bilingual embeddings and meta-embeddings on NER and POS for three pairs. Pretrained multilingual
+models did not guarantee good CS representations.
+
+\textbf{Multilingual backbones and tokenizers.} Conneau et al.~\cite{conneau2020xlmr} train XLM-R, a masked
+language model, on more than two terabytes of text in 100 languages. It beat mBERT by 14.6 points on XNLI, most
+for low-resource languages, but it is bidirectional, so streaming use needs a causal mask. Xue et
+al.~\cite{xue2021mt5} pretrain mT5 on 101 languages and balance them with exponent-smoothed sampling. It set
+the state of the art on many multilingual benchmarks; we reuse its sampling for unbalanced pairs. Lin et
+al.~\cite{lin2022xglm} train XGLM, left-to-right multilingual language models, and evaluate few-shot learning.
+Their largest model beat GPT-3 on multilingual reasoning and translation, making XGLM a natural causal backbone.
+Rust et al.~\cite{rust2021tokenizer} ask why multilingual models trail monolingual ones on some languages.
+They replaced the multilingual tokenizer of a model with a monolingual one and compared downstream tasks.
+Performance improved for almost every task and language, so the fit of the tokenizer to a language matters;
+we observe the same effect for Chinese-character text (Section~\ref{sec:coverage}).
+
+\textbf{Our gap.} Prior switch prediction covers one pair at a time, and CS benchmarks label switches after the
+fact. We predict switches and their duration from the prefix alone, with one model for 15 pairs, and measure
+how consistent it is across them.
+
+\section{Dataset}
+\subsection{Corpus}
+SwitchLingua~\cite{xie2025switchlingua} contains 234,172 LLM-generated conversations. The released text has
+\textbf{15 pairs}: 7 non-Latin-script pairs with English (Arabic, Cantonese, Chinese, Hindi, Japanese, Korean,
+Russian), 7 Latin-script pairs with English (French, German, Italian, Malay, Filipino, Spanish, Vietnamese), and
+German--French. We pin version \texttt{6e048d27}. Generation controls are balanced by design (single and
+multi-turn; tag, inter- and intra-sentential CS), and an LLM judge scored each row (mean 8.42 of 10). A
+conversation holds 4.2 sentences on average and a sentence 19.5 tokens (19.0M tokens). The pairs are very
+unbalanced: Cantonese--English is 64\% of all sentences; every other pair has 20k to 30k.
+
+\subsection{Pre-processing and labeling}
+\textbf{Parsing.} The text column is a stringified Python object (lists of sentences, dictionaries, nested lists
+or plain strings). Our parser keeps text fields only, giving 974,994 sentences.
+
+\textbf{Tokenization.} Words are split on whitespace and punctuation; each Chinese character is one token (the
+mBERT convention), because a whole run of characters as one token would leak the future: a run ends only when
+a non-Chinese character arrives. Punctuation is not a token; it stays with the preceding token as context
+typed before the next one.
+
+\textbf{Labels.} The corpus gives only each row's two languages, so every token gets a language in four steps:
+(1) a \emph{script rule} when the script belongs to one language only; (2) for Latin-script pairs, a
+\emph{frequency rule} using \texttt{wordfreq}~\cite{speer2022wordfreq} Zipf frequencies (the language at least
+0.3 higher wins), with our own 1,056-word lexicon for romanized Hindi (56\% of Hindi rows), which is why Hindi is
+reported as two strata (16 in total); (3) a \emph{context rule} giving undecided tokens (numbers, names, words
+frequent in both languages) the language of the nearest decided token, preferring the left; (4) targets:
+$y_{sw}(t)=1$ if token $t+1$ has another language, and $y_{dur}(t)$ is the bin of the run of same-language tokens
+starting at $t+1$. Table~\ref{tab:example} shows the output on one sentence. Labels may use the whole sentence;
+model inputs and baseline features never do. Unit tests check every step on hand-worked sentences.
+
+\begin{table}[t]
+\caption{Labeling output of our code on a Spanish--English sentence: the rule that decided each token and the
+targets. The comma after \emph{2022} is part of the prefix at that token.}
+\label{tab:example}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llccc}
+\toprule
+Token & Rule & Lang. & $y_{sw}$ & $y_{dur}$ \\
+\midrule
+Vi & frequency & es & 0 & -- \\
+a & context (both lists) & es & 0 & -- \\
+Messi & context (unknown name) & es & 0 & -- \\
+en & frequency & es & 0 & -- \\
+2022, & context (number) & es & \textbf{1} & \textbf{3--6} \\
+honestly & frequency & en & 0 & -- \\
+the & frequency & en & 0 & -- \\
+best & frequency & en & 0 & -- \\
+game & frequency & en & 0 & -- \\
+ever & frequency & en & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Splits and label statistics}
+We split 80/10/10 \emph{by conversation}, stratified by stratum with a fixed seed, and keep conversations that
+share a sentence in one split (Table~\ref{tab:splits}). The test split was not used until the final evaluation
+(Section~\ref{sec:test}). Switches are rare: 5 to 13\% of positions in most strata, up to 31\% for romanized
+Hindi. Figure~\ref{fig:dur} shows the duration mix.
+
+\begin{table}[t]
+\caption{Fixed splits, by conversation and stratified by stratum.}
+\label{tab:splits}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Split & Conversations & Sentences & Target positions \\
+\midrule
+Train (80\%) & 187,329 & 778,867 & 14.4M \\
+Validation (10\%) & 23,418 & 98,046 & 1.82M \\
+Test (10\%) & 23,422 & 98,081 & 1.81M \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{figures/duration_mix.pdf}
+\Description{Stacked horizontal bars per stratum showing the share of switch points whose new segment lasts 1-2, 3-6 or 7+ tokens.}
+\caption{Duration class of the segment after a switch, per stratum. Hindi and Filipino are dominated by short
+insertions; Chinese and Japanese segments, counted in characters, are often 7+.}
+\label{fig:dur}
+\end{figure}
+
+\section{Methodology}
+\label{sec:method}
+\subsection{One causal model with two heads}
+A pretrained multilingual transformer encodes the sentence and two linear heads read the hidden state of the
+last subword of the prefix: a switch head (2 classes) and a duration head (3 classes). The loss is
+$L=\lambda_{sw}\,\mathrm{CE}(y_{sw})+\lambda_{dur}\,\mathrm{CE}(y_{dur})$, where positions without a target
+(the last token; duration at non-switches) are ignored. \textbf{One model is trained for all 15 pairs}: shared
+weights let low-resource pairs borrow from the others, and they make $\sigma$ a measure of how universal a
+single predictor is.
+
+\textbf{Backbones.} XLM-R base~\cite{conneau2020xlmr} (278M parameters) is bidirectional, so we turn on a causal
+attention mask: position $i$ attends only to positions $\le i$. XGLM-564M~\cite{lin2022xglm} is left-to-right
+by design. With a causal model one forward pass yields a prediction at every prefix, equivalent to feeding
+growing prefixes one at a time.
+
+\textbf{Checks.} Before training we verified causality on the real pretrained weights: replacing every token
+after a prediction point left all outputs up to that point unchanged (maximum change 0.0 for both models),
+while XLM-R without the mask changed them by up to 0.20, which shows the check detects a leak. Batched and
+single-sentence outputs agree, and a few optimizer steps lower the loss.
+
+\textbf{Streaming alignment.} Words are encoded with each model's subword tokenizer. The prediction for word $t$
+is read at the last subword that ends before word $t+1$. If a subword spans the boundary, or if the prefix alone
+tokenizes differently, the position is skipped, since otherwise characters of word $t+1$ would leak. This loses
+positions in Chinese-character text (Section~\ref{sec:coverage}), so models are compared on shared positions.
+
+\textbf{Training.} 20,000 steps, effective batch 32 sentences, AdamW with learning rate $2\times10^{-5}$ for the
+backbone and $10^{-3}$ for the heads, 6\% warmup then linear decay, mixed precision, at most 128 subwords. Pairs
+are drawn with probability proportional to $n_p^{0.3}$, as in mT5~\cite{xue2021mt5}, which lowers Cantonese
+from 64\% to 16\% of training samples. The switch threshold is the one that maximizes F1 on 8,000
+\emph{training} sentences (500 per stratum), never on the evaluated split. Each model is trained with three seeds
+(13, 14, 15) on Colab GPUs (about 70 minutes for XLM-R on an L4, 100 minutes for XGLM on an A100).
+
+\subsection{Baselines}
+\textbf{Majority class} predicts no switch and the most frequent duration. \textbf{Logistic regression} uses
+prefix-only features: current language, length of the current run, switches so far, position, punctuation
+typed after the token, script, stratum and stratum $\times$ current language; language tags are rebuilt from
+the prefix only, since the context rule may look right. \textbf{Lexical logistic regression} adds the identity
+of the last two words (word $t$, word $t-1$ and the pair, 54k indicator features seen at least 5 times), to test
+whether the transformers merely memorize words that precede switches. Each baseline is one model for all
+strata, with a binary switch model and a multinomial duration model trained on 3,000 sentences per stratum.
+
+\subsection{Evaluation protocol}
+\textbf{Shared positions.} Each tokenizer skips different positions, so all models are scored on the 1.50M
+test positions that every model scores, keyed by (sentence, word index). \textbf{End to end.} A streaming
+system cannot predict at a skipped position, so we also score every position and count a skipped one as ``no
+switch''. \textbf{Uncertainty.} 95\% intervals come from 1,000 bootstrap resamples of \emph{conversations}
+within each stratum (the unit the splits were made by), and paired differences use the same resamples. Seed
+variation is reported separately. \textbf{Test.} All choices were made on validation; the test split was then
+scored once with saved weights and training thresholds. Re-scoring one run on validation first reproduced its
+saved metrics exactly.
+
+\section{Result Analysis}
+\subsection{Loss tuning (validation)}
+We tuned the loss on short 5,000-step XLM-R runs, changing one setting at a time (Table~\ref{tab:tune}). Two
+seeds of the reference differ by 0.004 switch F1, our noise level. Lowering the duration weight to
+$\lambda_{dur}=0.5$ (C) improved switch F1 in all 16 strata without hurting duration, while raising it (B)
+hurt switching: with equal weights the duration loss is about four times the switch loss and dominates the
+shared encoder. Weighting switch points $\times3$ (D) matched C, so tuning the threshold already handles the
+class imbalance. Equal sampling over pairs (E) helped switching slightly but cost duration, and combining it
+with C (F) gained only 0.004, within noise. We chose C.
+
+\begin{table}[t]
+\caption{Loss tuning: XLM-R, 5,000 steps, validation, macro over 16 strata. Each run changes one setting from A.}
+\label{tab:tune}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrr}
+\toprule
+Run & Change & Sw.\ F1 & PR-AUC & Dur.\ F1 \\
+\midrule
+A & reference (seed 13) & 0.681 & 0.727 & 0.573 \\
+A2 & reference (seed 14) & 0.685 & 0.733 & 0.574 \\
+B & $\lambda_{dur}=2$ & 0.675 & 0.720 & 0.576 \\
+\textbf{C} & $\lambda_{dur}=0.5$ & \textbf{0.690} & 0.739 & 0.576 \\
+D & switch class weight 3 & 0.689 & 0.738 & 0.577 \\
+E & equal sampling ($\alpha=0$) & 0.687 & 0.734 & 0.568 \\
+F & C and E & 0.694 & 0.745 & 0.568 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Main results (test)}
+\label{sec:test}
+Table~\ref{tab:main} gives the test results; all differences below are paired, with 95\% intervals. Both
+transformers beat the lexical baseline by 0.12 to 0.13 switch F1 and the plain logistic regression by 0.15 to
+0.16, in all 16 strata. Knowing the actual words helps the baseline (+0.034), but far less than the
+transformers' contextual representations do. XGLM beats XLM-R by $+0.009$ [0.008, 0.010] in switch F1 and
+$+0.006$ [0.004, 0.008] in duration macro-F1; it finds more switches (recall 0.714 vs 0.693) at similar
+precision (0.736 vs 0.738). The three seeds differ by at most 0.001, and every number is within 0.003 of its
+validation value, so the tuning on validation did not overfit.
+
+\begin{table}[t]
+\caption{Test results on the 1.50M positions all models score (macro over 16 strata; 95\% conversation-bootstrap
+intervals; transformers: mean of 3 seeds). $\sigma$: std.\ of switch F1 across strata.}
+\label{tab:main}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccc}
+\toprule
+Model & Switch F1 & PR-AUC & $\sigma$ & Duration F1 \\
+\midrule
+Majority & 0.000 & 0.118 & n/a & 0.202 \\
+Logistic reg. & 0.559 {\scriptsize[.555, .563]} & 0.534 & 0.080 & 0.534 \\
+Lexical log.\ reg. & 0.593 {\scriptsize[.589, .597]} & 0.577 & 0.064 & 0.545 \\
+XLM-R (causal) & 0.713 {\scriptsize[.710, .717]} & 0.773 & 0.064 & 0.598 \\
+XGLM & \textbf{0.722} {\scriptsize[.719, .726]} & \textbf{0.783} & \textbf{0.063} & \textbf{0.604} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{figures/pair_f1_test.pdf}
+\Description{Dot plot of test switch F1 with 95 percent intervals for 16 strata and four models. The two transformers are far to the right of both logistic regressions in every stratum; Korean is highest (about 0.85) and Cantonese lowest (about 0.60).}
+\caption{Test switch F1 per stratum with 95\% intervals (shared positions).}
+\label{fig:pairs}
+\end{figure}
+
+\subsection{Consistency across pairs}
+Figure~\ref{fig:pairs} shows switch F1 per stratum. The ranking is stable across models: Korean (0.85) and
+Japanese (0.81) are easiest, Malay (0.63), Filipino (0.61) and Cantonese (0.60) hardest. Over the lexical
+baseline, XGLM gains between $+0.09$ (German--French, Malay) and $+0.18$ (Japanese), including the weakest
+pairs (Cantonese $+0.16$, Filipino $+0.12$). $\sigma$ falls from 0.080 for the logistic regression to 0.063,
+about the same as the lexical baseline (0.064): the transformers raise all pairs rather than closing the gaps.
+On shared positions XGLM is significantly better than XLM-R in 11 strata and worse in none; the largest gains
+are in Spanish ($+0.017$), Russian ($+0.014$) and Cantonese ($+0.013$).
+
+\subsection{Tokenizer coverage}
+\label{sec:coverage}
+XLM-R scores 85\% of all test positions and XGLM 88\%; the skipped ones are mostly character positions inside
+one subword in Chinese-character text. XLM-R loses 7 of 147,616 test switch points (sentences cut at 128
+subwords), but XGLM cannot score 4.7\% of Cantonese, 3.8\% of Chinese and 3.2\% of Japanese switch points,
+because its tokenizer merges a character with the following word. These are easy switches: on validation
+XLM-R found 67 to 74\% of them. Counting them as misses (end to end), XGLM's lead shrinks to $+0.005$ [0.004,
+0.006] and \textbf{XLM-R becomes significantly better in Cantonese ($-0.015$), Chinese ($-0.011$) and Japanese
+($-0.012$)}, while XGLM stays better in 9 strata (Table~\ref{tab:pairs}). As Rust et
+al.~\cite{rust2021tokenizer} found for other tasks, the tokenizer can matter as much as the model: neither
+backbone is best everywhere.
+
+\begin{table}[t]
+\caption{Test switch F1 per stratum (shared positions) and the paired XGLM $-$ XLM-R difference on shared
+positions and end to end (unscorable positions count as misses). Bold: the 95\% interval excludes 0.}
+\label{tab:pairs}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrr}
+\toprule
+ & & & & \multicolumn{2}{c}{XGLM $-$ XLM-R} \\
+\cmidrule(lr){5-6}
+Stratum & Lexical & XLM-R & XGLM & Shared & End to end \\
+\midrule
+Korean & 0.716 & 0.845 & 0.851 & \textbf{+0.006} & +0.003 \\
+Japanese & 0.633 & 0.812 & 0.814 & +0.002 & \textbf{-0.012} \\
+Arabic & 0.657 & 0.767 & 0.774 & +0.006 & +0.004 \\
+French & 0.660 & 0.744 & 0.757 & \textbf{+0.013} & \textbf{+0.013} \\
+Hindi (romanized) & 0.620 & 0.736 & 0.739 & +0.003 & +0.002 \\
+German & 0.598 & 0.721 & 0.732 & \textbf{+0.011} & \textbf{+0.010} \\
+Spanish & 0.588 & 0.710 & 0.727 & \textbf{+0.017} & \textbf{+0.016} \\
+Chinese & 0.608 & 0.721 & 0.727 & \textbf{+0.006} & \textbf{-0.011} \\
+Italian & 0.595 & 0.710 & 0.723 & \textbf{+0.013} & \textbf{+0.013} \\
+Vietnamese & 0.570 & 0.709 & 0.722 & \textbf{+0.013} & \textbf{+0.013} \\
+Hindi (Devanagari) & 0.598 & 0.716 & 0.722 & +0.006 & +0.006 \\
+German--French & 0.626 & 0.706 & 0.717 & \textbf{+0.011} & \textbf{+0.011} \\
+Russian & 0.541 & 0.690 & 0.705 & \textbf{+0.014} & \textbf{+0.014} \\
+Malay & 0.544 & 0.625 & 0.635 & \textbf{+0.010} & \textbf{+0.010} \\
+Filipino & 0.493 & 0.610 & 0.614 & +0.004 & \textbf{+0.005} \\
+Cantonese & 0.441 & 0.590 & 0.603 & \textbf{+0.013} & \textbf{-0.015} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{figures/switch_by_context.pdf}
+\Description{Grouped bars of switch F1 for the lexical baseline, XLM-R and XGLM. By punctuation: none about 0.19, 0.49, 0.51; comma about 0.66, 0.79, 0.79; sentence end about 0.91, 0.95, 0.95. By position: words 0-2 about 0.20, 0.47, 0.50, rising to about 0.74 for the transformers at positions 6-10.}
+\caption{Switch F1 by what is typed after word $t$ and by its position (validation, macro over strata).}
+\label{fig:context}
+\end{figure}
+
+\subsection{Where switches are hard}
+Figure~\ref{fig:context} splits the errors (validation). After a sentence end, 85\% of positions are switches
+and every model reaches F1 $\ge0.91$; after a comma, 48\%. With no punctuation only 7\% are switches, and here
+the lexical baseline collapses to 0.19 F1 while the transformers reach 0.49 to 0.51: \textbf{most of their
+gain is on mid-clause switches with no visible cue}. This explains the pair ranking: about 70\% of Korean and
+Japanese switches follow punctuation, against 18 to 40\% in Cantonese, Filipino and romanized Hindi, where English
+words are inserted mid-clause (\zh{呢個}IG update\zh{好正}). The first three words of a sentence are also hard
+(F1 about 0.5 against 0.74 later), since little context exists. Switches \emph{back} to the first language are
+found far better by the transformers (recall 0.73 for XGLM vs 0.39 for the lexical baseline), whereas switches
+into the second language (English, or French for German--French) are found about equally often (0.70 vs
+0.69): the baseline mostly learns which words lead into English.
+
+\subsection{Duration}
+Short (1--2) and long (7+) segments are recognized well, but 3--6 remains hard (Table~\ref{tab:dur}). Its
+errors split almost evenly between 1--2 and 7+, so the models know a switch is coming but not whether it will be
+a phrase or a clause, which the prefix rarely reveals. The weakest strata for 3--6 are romanized Hindi (10\%),
+Chinese and Japanese (14\%), where segments are dominated by one-word insertions or long character runs.
+
+\begin{table}[t]
+\caption{Duration recall per class (validation, macro over strata; transformers pooled over 3 seeds).}
+\label{tab:dur}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Model & 1--2 & 3--6 & 7+ \\
+\midrule
+Lexical log.\ reg. & 87.2\% & 20.7\% & 59.3\% \\
+XLM-R (causal) & 83.9\% & 27.1\% & 69.3\% \\
+XGLM & 84.1\% & 28.0\% & 68.9\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Limitations}
+Labels come from rules, not human annotation; a planned hand validation of the language tags was deferred.
+Names in the other script count as switches. The corpus is LLM-generated, so switching may be more regular than
+in natural speech. XGLM is twice the size of XLM-R, so its lead does not isolate the effect of being causal by
+design.
+
+\section{Final Stage Plan}
+Week 12: consistency across pairs, testing whether the per-pair gaps follow measurable properties (punctuation
+share, switch rate, script, tokenizer coverage). Week 13: qualitative error analysis on sampled sentences, a hand
+check of a label sample, and a streaming demo that shows the switch probability updating word by word. Week
+14: the final paper and presentation. Models and settings stay frozen, since the test split has been used.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\end{document}

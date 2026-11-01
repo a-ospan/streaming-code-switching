@@ -276,3 +276,10 @@ reports/update1_acm/*.bbl
 reports/update1_acm/*.blg
 reports/update1_acm/*.out
 reports/update1_acm/main.pdf
+reports/update2_acm/*.aux
+reports/update2_acm/*.log
+reports/update2_acm/*.bbl
+reports/update2_acm/*.blg
+reports/update2_acm/*.out
+reports/update2_acm/main.pdf
+reports/update2_acm/figures/*.png
