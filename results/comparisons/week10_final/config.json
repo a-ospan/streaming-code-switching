@@ -1,0 +1,16 @@
+{
+  "name": "week10_final",
+  "runs": [
+    "majority_val_seed13",
+    "logreg_val_seed13",
+    "lexical_val_seed13",
+    "xlmr_lamdur0.5_s20000_seed13",
+    "xlmr_lamdur0.5_s20000_seed14",
+    "xlmr_lamdur0.5_s20000_seed15",
+    "xglm_lamdur0.5_s20000_seed13",
+    "xglm_lamdur0.5_s20000_seed14",
+    "xglm_lamdur0.5_s20000_seed15"
+  ],
+  "n_boot": 1000,
+  "seed": 0
+}

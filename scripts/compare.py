@@ -49,6 +49,8 @@ def load(run: str, runs_dir: Path = RUNS) -> pd.DataFrame:
     cols = ["row_id", "sent_idx", "word_pos", "strata", "y_sw", "sw_pred", "p_switch", "y_dur", "dur_pred"]
     d = pd.read_parquet(runs_dir / run / "predictions.parquet", columns=cols)
     d["key"] = position_key(d)
+    d["strata"] = d.strata.astype("category")  # 16 names repeated ~1.8M times: keep them compact
+    d = d.astype({"y_sw": "int8", "sw_pred": "int8", "y_dur": "int8", "dur_pred": "int8", "p_switch": "float32"})
     return d.drop(columns=["sent_idx", "word_pos"]).sort_values("key", ignore_index=True)
 
 
