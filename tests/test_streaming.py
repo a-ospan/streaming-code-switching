@@ -44,6 +44,7 @@ def test_labels_land_on_last_subword_of_each_prefix(tok):
     ("Yo no sé, but I think so", ["es", "es", "es", "en", "en", "en", "en"]),
     ("呢個IG update好正", ["yue", "yue", "en", "en", "yue", "yue"]),
     ("भारत के institutes को improvement चाहिए", ["hi", "hi", "en", "hi", "en", "hi"]),
+    ("Oh no, 風雨突襲", ["en", "en", "yue", "yue", "yue", "yue"]),
 ])
 def test_no_lookahead_in_inputs(tok, text, langs):
     """Changing everything after word t must not change the inputs up to its prediction point."""
@@ -51,9 +52,12 @@ def test_no_lookahead_in_inputs(tok, text, langs):
     for t, k in enumerate(e.pred_index):
         if k < 0:
             continue
-        altered = text[: toks[t + 1].start] + "zzz qqq 完全不同"
-        alt_toks, alt = encode(altered, ["x"] * len(tokenize(altered)), tok)
-        assert alt.input_ids[: k + 1] == e.input_ids[: k + 1], f"leak at word {t} ({toks[t].text})"
+        # two different futures: Latin first, and a Chinese character first (a lone "▁" piece
+        # appears only before the latter in XGLM, so this covers the recovered positions)
+        for future in ("zzz qqq 完全不同", "完全不同 zzz"):
+            altered = text[: toks[t + 1].start] + future
+            alt_toks, alt = encode(altered, ["x"] * len(tokenize(altered)), tok)
+            assert alt.input_ids[: k + 1] == e.input_ids[: k + 1], f"leak at word {t} ({toks[t].text})"
 
 
 def test_truncation_is_counted(tok):
@@ -69,3 +73,13 @@ def test_unknown_characters_count_as_content(tok):
     toks, e = encode(text, ["yue"] * 5 + ["en"], tok)
     assert e.invalid["truncated"] == 0
     assert e.pred_index[4] >= 0 and e.sw_labels[e.pred_index[4]] == 1  # switch before "news" is kept
+
+
+def test_lone_space_piece_before_chinese_is_not_a_lost_position(tok):
+    """XGLM places a lone "▁" on the space before 風; the switch after "no," must still be scored, read at ","."""
+    text = "Oh no, 風雨突襲"
+    toks, e = encode(text, ["en", "en", "yue", "yue", "yue", "yue"], tok)
+    k = e.pred_index[1]
+    assert k >= 0, f"switch point after 'no,' was dropped: {e.invalid}"
+    assert tok.convert_ids_to_tokens(e.input_ids[k]) == ","
+    assert e.sw_labels[k] == 1

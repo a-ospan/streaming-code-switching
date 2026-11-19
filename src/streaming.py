@@ -17,6 +17,10 @@ prefix alone would produce. Two cases break this and are marked IGNORE (counted,
 - retokenized: no subword crosses the boundary, but the tokenizer split the prefix
   differently because it saw the following characters.
 Either case would let information from t+1 leak into the prediction at t.
+
+One case is recovered rather than dropped: a lone "▁" piece that a tokenizer (XGLM) places on
+the space before a word that cannot join it. The prediction is then read at the subword before
+that piece, where the input still equals the prefix tokenized on its own.
 """
 
 from __future__ import annotations
@@ -77,10 +81,16 @@ def encode_sentence(
             invalid["truncated" if truncated else "straddle"] += 1
             continue
         if check_prefix:
+            # Read at the last subword of the prefix tokenized on its own. Usually that is k. Some
+            # tokenizers (XGLM) also emit a lone "▁" placed on the space before a word that cannot join
+            # it (a Chinese or Arabic word, for example); that piece is not part of the prefix alone and
+            # would hint at the next word, so the prediction is read at the subword before it instead.
             prefix_ids = tokenizer(text[: bounds[t]].rstrip(), add_special_tokens=False)["input_ids"]
-            if prefix_ids != ids[n_lead : k + 1]:
+            j = n_lead + len(prefix_ids) - 1
+            if j > k or ids[n_lead : j + 1] != prefix_ids or offsets[j][1] < ends[t]:
                 invalid["retokenized"] += 1
                 continue
+            k = j
         pred[t] = k
         sw[k] = y_sw[t]
         dur[k] = y_dur[t]

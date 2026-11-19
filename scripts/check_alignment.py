@@ -7,8 +7,8 @@ For a sample of sentences per stratum, report:
 - unk_rate: share of subwords that are the unknown token (vocabulary gaps);
 - subwords_per_word: tokenizer fertility.
 
-Run: python -m scripts.check_alignment [--per-strata 300] [--seed 13]
-Output: results/alignment/<model>.csv
+Run: python -m scripts.check_alignment [--per-strata 300] [--seed 13] [--out-dir DIR]
+Output: results/alignment/<model>.csv (or DIR/<model>.csv)
 """
 
 from __future__ import annotations
@@ -35,6 +35,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--per-strata", type=int, default=300)
     ap.add_argument("--seed", type=int, default=13)
+    ap.add_argument("--out-dir", type=Path, default=OUT_DIR, help="where to write the CSVs")
     args = ap.parse_args()
 
     keys = pd.read_parquet(PROCESSED, columns=["row_id", "sent_idx", "strata"],
@@ -44,7 +45,7 @@ def main() -> None:
                                                  "y_dur", "n_tokens"],
                              filters=[("row_id", "in", sorted(set(picked.row_id)))])
     sample = sample.merge(picked[["row_id", "sent_idx"]], on=["row_id", "sent_idx"])
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    args.out_dir.mkdir(parents=True, exist_ok=True)
 
     for name in MODELS:
         tok = AutoTokenizer.from_pretrained(name)
@@ -71,7 +72,7 @@ def main() -> None:
             "unk_rate": res.unk / res.subwords,
             "subwords_per_word": res.subwords / res.words,
         })
-        path = OUT_DIR / f"{name.split('/')[-1]}.csv"
+        path = args.out_dir / f"{name.split('/')[-1]}.csv"
         out.round(4).to_csv(path)
         print(f"== {name} -> {path}")
         print(out.round(3).to_string())
