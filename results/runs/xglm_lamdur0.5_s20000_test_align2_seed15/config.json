@@ -1,0 +1,13 @@
+{
+  "source_run": "xglm_lamdur0.5_s20000_seed15",
+  "eval_split": "test",
+  "tag": "_align2",
+  "model": "facebook/xglm-564M",
+  "seed": 15,
+  "threshold": 0.36104172468185425,
+  "max_length": 128,
+  "fp16": false,
+  "device": "cuda",
+  "eval_sentences": 98079,
+  "elapsed_s": 452
+}

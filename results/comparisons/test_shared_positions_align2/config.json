@@ -1,0 +1,17 @@
+{
+  "name": "test_shared_positions_align2",
+  "runs": [
+    "majority_test_seed13",
+    "logreg_test_seed13",
+    "lexical_test_seed13",
+    "xlmr_lamdur0.5_s20000_test_seed13",
+    "xlmr_lamdur0.5_s20000_test_seed14",
+    "xlmr_lamdur0.5_s20000_test_seed15",
+    "xglm_lamdur0.5_s20000_test_align2_seed13",
+    "xglm_lamdur0.5_s20000_test_align2_seed14",
+    "xglm_lamdur0.5_s20000_test_align2_seed15"
+  ],
+  "n_boot": 1000,
+  "seed": 0,
+  "end_to_end": false
+}
