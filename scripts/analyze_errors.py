@@ -15,8 +15,15 @@ model pooled (their counts summed; the seeds differ by at most 0.001 F1):
    tokenization), per stratum, with how often the model that can score them gets them right.
 4. switch_f1_by_pair.png / .pdf: switch F1 per pair with 95% intervals (from a compare.py output).
 
-Run: python -m scripts.analyze_errors [--comparison week11_pairs]
-Output: results/analysis/week11/
+Run: python -m scripts.analyze_errors [--comparison week11_pairs] [--out-name week11] [--xglm-tag _align2]
+                                      [--extended-punct]
+Output: results/analysis/<out-name>/
+
+--xglm-tag selects re-scored XGLM runs (e.g. _align2, after the week 12 alignment fix).
+--extended-punct also counts the Arabic comma, semicolon and question mark and the Devanagari danda
+as comma-like or sentence-final. src/features.py does not include them (the frozen baselines were
+trained with it), so without this flag they fall into "other" (Arabic: 28% of switches, Devanagari
+Hindi: 11%). The defaults reproduce the week 11 results.
 """
 
 from __future__ import annotations
@@ -29,22 +36,34 @@ import numpy as np
 import pandas as pd
 
 from scripts.compare import load, position_key
-from src.features import punct_after
+from src.features import COMMA, FINAL
 from src.labels import IGNORE
 
 ROOT = Path(__file__).resolve().parents[1]
 PROCESSED = ROOT / "data" / "processed" / "sentences"
-OUT = ROOT / "results" / "analysis" / "week11"
-GROUPS = {  # label -> runs (seeds pooled)
-    "lexical": ["lexical_val_seed13"],
-    "xlmr": [f"xlmr_lamdur0.5_s20000_seed{s}" for s in (13, 14, 15)],
-    "xglm": [f"xglm_lamdur0.5_s20000_seed{s}" for s in (13, 14, 15)],
-}
+ANALYSIS = ROOT / "results" / "analysis"
+EXTRA_COMMA = set("،؛")          # Arabic comma, Arabic semicolon
+EXTRA_FINAL = set("؟।॥")   # Arabic question mark, Devanagari danda and double danda
+
+
+def groups(xglm_tag: str = "") -> dict[str, list[str]]:
+    """Model label -> validation runs (seeds pooled)."""
+    xglm = [f"xglm_lamdur0.5_s20000_val{xglm_tag}_seed{s}" if xglm_tag else f"xglm_lamdur0.5_s20000_seed{s}"
+            for s in (13, 14, 15)]
+    return {"lexical": ["lexical_val_seed13"], "xlmr": [f"xlmr_lamdur0.5_s20000_seed{s}" for s in (13, 14, 15)],
+            "xglm": xglm}
+
+
+def punct_class(text: str, end: int, next_start: int, extended: bool = False) -> str:
+    """What was typed between word t and word t+1: none, comma, final or other."""
+    gap = set(text[end:next_start]) - {" ", "\t", "\n"}
+    comma, final = COMMA | (EXTRA_COMMA if extended else set()), FINAL | (EXTRA_FINAL if extended else set())
+    return "final" if gap & final else "comma" if gap & comma else "other" if gap else "none"
 DUR = ["1-2", "3-6", "7+"]
 POS_EDGES = [(0, 2, "0-2"), (3, 5, "3-5"), (6, 10, "6-10"), (11, 10**6, "11+")]
 
 
-def contexts(split: str = "val") -> pd.DataFrame:
+def contexts(split: str = "val", extended: bool = False) -> pd.DataFrame:
     """Context of every target position, keyed like the predictions; read one data file at a time."""
     parts = []
     for part in sorted(PROCESSED.glob("part-*.parquet")):
@@ -55,8 +74,7 @@ def contexts(split: str = "val") -> pd.DataFrame:
             for t, y in enumerate(r.y_sw):
                 if y == IGNORE:
                     continue
-                comma, final, other = punct_after(r.text, r.ends[t], r.starts[t + 1])
-                punct = "final" if final else "comma" if comma else "other" if other else "none"
+                punct = punct_class(r.text, r.ends[t], r.starts[t + 1], extended)
                 pos = next(name for lo, hi, name in POS_EDGES if lo <= t <= hi)
                 direction = ("into_L2" if r.langs[t + 1] == r.second_language else "into_L1") if y == 1 else ""
                 rows.append((r.row_id, r.sent_idx, t, punct, pos, direction))
@@ -76,10 +94,14 @@ def prf(tp, fp, fn):
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--comparison", default="week11_pairs", help="compare.py output used for the figure")
+    ap.add_argument("--out-name", default="week11", help="folder under results/analysis/")
+    ap.add_argument("--xglm-tag", default="", help="re-scored XGLM runs, e.g. _align2")
+    ap.add_argument("--extended-punct", action="store_true", help="count Arabic and Devanagari marks")
     args = ap.parse_args()
+    OUT = ANALYSIS / args.out_name
     OUT.mkdir(parents=True, exist_ok=True)
 
-    preds = {g: [load(r) for r in runs] for g, runs in GROUPS.items()}
+    preds = {g: [load(r) for r in runs] for g, runs in groups(args.xglm_tag).items()}
     all_keys = {g: d[0].key.to_numpy() for g, d in preds.items()}
     shared = None
     for k in all_keys.values():
@@ -102,7 +124,7 @@ def main() -> None:
                                  "recall_of_scorer_on_them": hit / len(grp)})
     pd.DataFrame(unscored).round(4).to_csv(OUT / "unscored_switches.csv", index=False)
 
-    ctx = contexts()
+    ctx = contexts(extended=args.extended_punct)
     ctx = ctx[ctx.key.isin(shared)].set_index("key").sort_index()
     dur_rows, cm_rows, ctx_rows = [], [], []
     for g, runs in preds.items():
@@ -150,12 +172,13 @@ def main() -> None:
     import matplotlib.pyplot as plt
 
     ps = pd.read_csv(ROOT / "results" / "comparisons" / args.comparison / "per_strata.csv")
+    xglm_group = f"xglm_lamdur0.5_s20000_val{args.xglm_tag}" if args.xglm_tag else "xglm_lamdur0.5_s20000"
     labels = {"logreg_val": "Logistic regression", "lexical_val": "Lexical logistic regression",
-              "xlmr_lamdur0.5_s20000": "XLM-R (causal mask)", "xglm_lamdur0.5_s20000": "XGLM"}
+              "xlmr_lamdur0.5_s20000": "XLM-R (causal mask)", xglm_group: "XGLM"}
     colors = {"logreg_val": "#9aa5b1", "lexical_val": "#5f6c7b", "xlmr_lamdur0.5_s20000": "#2a7ab9",
-              "xglm_lamdur0.5_s20000": "#d9622b"}
+              xglm_group: "#d9622b"}
     ps = ps[ps.group.isin(labels)]
-    order = ps[ps.group == "xglm_lamdur0.5_s20000"].sort_values("sw_f1").strata.tolist()
+    order = ps[ps.group == xglm_group].sort_values("sw_f1").strata.tolist()
     fig, ax = plt.subplots(figsize=(7.5, 7))
     for i, (g, lab) in enumerate(labels.items()):
         t = ps[ps.group == g].set_index("strata").loc[order]

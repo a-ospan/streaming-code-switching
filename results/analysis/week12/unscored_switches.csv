@@ -1,0 +1,3 @@
+scored_by,not_scored_by,strata,switch_points,not_scorable,share,recall_of_scorer_on_them
+lexical,xglm,Chinese-English,4096,2,0.0005,0.0
+xlmr,xglm,Chinese-English,4096,2,0.0005,0.5
