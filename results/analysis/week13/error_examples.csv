@@ -1,0 +1,145 @@
+type,strata,prefix_seen,next_unseen,true_switch,true_duration,p_switch_xglm,p_switch_lexical,name_like
+duration: 1-2 called 3-6,Cantonese-English,你有冇聽講Samsung 最新的Galaxy A56同,A36已,1,1-2,0.727,0.072,True
+duration: 1-2 called 3-6,Cantonese-English,1月24日公開售票，你可以try your luck,嗰日,1,1-2,0.482,0.064,False
+duration: 1-2 called 3-6,Philippines-English,"Pagdating sa international issues, I believe",na we should,1,1-2,0.46,0.043,False
+duration: 1-2 called 3-6,Philippines-English,Ang pinsala sa mga power distribution infrastructure,ng electric cooperatives,1,1-2,0.911,0.106,False
+duration: 1-2 called 3-6,Hindi-English (romanized),Preventive measures follow,"karne se, many",1,1-2,0.495,0.218,False
+duration: 1-2 called 3-6,Hindi-English (romanized),Agle saal Mahindra apni naye electric SUVs launch,"karega, cool move",1,1-2,0.935,0.316,False
+duration: 1-2 called 3-6,Spanish-English,"Las decisiones financieras deben ser tomadas con mucha responsabilidad, ya que un error puede costar mucho,",trust me,1,1-2,0.914,0.406,False
+duration: 1-2 called 3-6,Spanish-English,¡No puedo esperar a ver el estreno de ',Wicked' la próxima,1,1-2,0.596,0.467,True
+duration: 1-2 called 3-6,Korean-English,그는 또한 Ursula von der Leyen의 두 번째 임기에서 key priorities,로 포함되었습니다,1,1-2,0.94,0.064,False
+duration: 1-2 called 3-6,Korean-English,"요즘 엔터테인먼트 뉴스를 보면, Diddy",의 lawsuit 소식이,1,1-2,0.799,0.177,False
+duration: 1-2 called 3-6,Arabic-English,تحسينات Gemini Live,تبدو رائعة، right,1,1-2,0.41,0.054,False
+duration: 1-2 called 3-6,Arabic-English,كنت أتابع أخبار Google أمس، وقد لاحظت أن الشركة تتخذ قرارات صعبة جدًا lately,بشأن الموظفين,1,1-2,0.42,0.084,False
+duration: 1-2 called 7+,Cantonese-English,如果你係一個technology enthusiast，,呢次Pixel,1,1-2,0.946,0.704,False
+duration: 1-2 called 7+,Cantonese-English,係呀，嘅今年重點係Android 16,同埋AI,1,1-2,0.426,0.203,False
+duration: 1-2 called 7+,Philippines-English,Nabasa niya sa balita kahapon ang tungkol sa pagbabawal sa pag-label ng,"imported rice, pero",1,1-2,0.396,0.274,False
+duration: 1-2 called 7+,Philippines-English,Sinabi ng mga eksperto na bihira lang ang pagkakataon na maging stable ang brine sa ibabaw ng Mars.,It makes Mang,1,1-2,0.599,0.876,False
+duration: 1-2 called 7+,Hindi-English (romanized),"Jab main chhota tha,",science ka subject,1,1-2,0.404,0.721,False
+duration: 1-2 called 7+,Hindi-English (romanized),Dani Olmo,aur Pau Victor,1,1-2,0.357,0.202,False
+duration: 1-2 called 7+,Spanish-English,"Siempre he pensado que Lonzo tiene mucho potencial, especialmente cuando está healthy y puede contribuir en ambos lados de la cancha. Espero que esta extensión le dé más confianza para volver más fuerte,",you know,1,1-2,0.806,0.438,False
+duration: 1-2 called 7+,Spanish-English,"Maggie Lowenstein seguirá trabajando para que sus pacientes accedan a los medicamentos que necesitan,",you know,1,1-2,0.805,0.397,False
+duration: 1-2 called 7+,Korean-English,"새로운 영화가 나왔다고 해서 친구들이랑 얘기했는데,",so exciting,1,1-2,0.786,0.455,False
+duration: 1-2 called 7+,Korean-English,"Fans도 frustration을 느끼고 있지만,",hope를 잃지,1,1-2,0.626,0.538,False
+duration: 1-2 called 7+,Arabic-English,"أظن أن الحكومة الآن تواجه صعوبات,",right,1,1-2,0.942,0.492,False
+duration: 1-2 called 7+,Arabic-English,في الأخبار، الولايات المتحدة نفذت غارات جوية على الحوثيين في اليمن مستهدفة مخازن الأسلحة تحت الأرض.,Wow,1,1-2,0.983,0.848,False
+duration: 3-6 called 1-2,Cantonese-English,這款 SSD 型號叫做,AM9C,1,3-6,0.644,0.025,True
+duration: 3-6 called 1-2,Cantonese-English,整個事件反映咗好多現代政治嘅複雜性，唔知下次會點發展呢，,fingers crossed for,1,3-6,0.929,0.221,False
+duration: 3-6 called 1-2,Philippines-English,"Ang galing ni Anthony Edwards sa court, talagang makikita mo ang improvement niya with every game na parang",he's leveling up,1,3-6,0.568,0.148,False
+duration: 3-6 called 1-2,Philippines-English,Inaabangan ko talaga ang magiging resulta ng Juice-UVS observations sa hydrogen atoms,sa ibang planeta,1,3-6,0.779,0.201,False
+duration: 3-6 called 1-2,Hindi-English (romanized),Mere bhai ne mujhe bataya ki wireless power banks are super convenient. Tumhe cables ke saath struggle,nahi karna padta,1,3-6,0.913,0.441,False
+duration: 3-6 called 1-2,Hindi-English (romanized),Zyada garmi ki wajah se uske chehre par wrinkles,jaldi aa gaye,1,3-6,0.82,0.517,False
+duration: 3-6 called 1-2,Spanish-English,"A veces es difícil seguir el ritmo de los cambios tecnológicos,",don't you think,1,3-6,0.882,0.491,False
+duration: 3-6 called 1-2,Spanish-English,"Después del partido, todos estaban muy emocionados con la victoria,",especially Bennett Andersen,1,3-6,0.91,0.511,False
+duration: 3-6 called 1-2,Korean-English,"이런 점에서 애플 TV가 확실히 차별화되는 것 같아요,",don't you think,1,3-6,0.965,0.588,False
+duration: 3-6 called 1-2,Korean-English,"그래도 주목할 만한 뉴스는 꼭 챙기려고 했어요,",just in case,1,3-6,0.991,0.549,False
+duration: 3-6 called 1-2,Arabic-English,المهم إنهم يتكلموا مع بعض عن ال boundaries and respect each other's needs,علشان البيت يفضل,1,3-6,0.467,0.021,False
+duration: 3-6 called 1-2,Arabic-English,العالم بيتغير بسرعة،,especially with all,1,3-6,0.925,0.383,False
+duration: 3-6 called 7+,Cantonese-English,去日本旅行的時候，我試過用嗰啲免治馬桶，之後竟然感染咗念珠菌。,It was quite,1,3-6,0.966,0.627,False
+duration: 3-6 called 7+,Cantonese-English,根據Barclays嘅分析，呢個reduction,可能係,1,3-6,0.568,0.299,False
+duration: 3-6 called 7+,Philippines-English,"Si Ryo Hirakawa ay magiging reserve driver ng Haas next year, which is a big opportunity for him. Alam niya na makakatulong ito sa kanyang karera,",especially after his,1,3-6,0.522,0.588,False
+duration: 3-6 called 7+,Philippines-English,Nagplano si Anna ng movie night kasama ang barkada niya kagabi.,They all agreed,1,3-6,0.978,0.86,False
+duration: 3-6 called 7+,Hindi-English (romanized),Windows Search,bhi ab zyada,1,3-6,0.467,0.216,False
+duration: 3-6 called 7+,Hindi-English (romanized),"Woh aksar apne dost ko batata tha ki regular exercise, balanced diet aur positive lifestyle changes se cardiovascular blockage ka risk kam ho sakta hai,",as mentioned in,1,3-6,0.896,0.703,False
+duration: 3-6 called 7+,Spanish-English,"Durante la elección presidencial, los ciudadanos sintieron mucha incertidumbre por el futuro,",especially regarding climate,1,3-6,0.83,0.351,False
+duration: 3-6 called 7+,Spanish-English,"Me gusta investigar sobre superfoods y, honestly,",creo que la,1,3-6,0.743,0.561,False
+duration: 3-6 called 7+,Korean-English,Mountaintop Studios,가 폐쇄된다는 게,1,3-6,0.822,0.042,False
+duration: 3-6 called 7+,Korean-English,이번 학기에 새로운 수업을 들을 거예요.,I’m excited to,1,3-6,0.989,0.844,False
+duration: 3-6 called 7+,Arabic-English,أنا كنت دائماً أحب التعلم الذاتي،,and I found,1,3-6,0.788,0.405,False
+duration: 3-6 called 7+,Arabic-English,الأوضاع صعبة جدًا في غزة الآن.,The news is,1,3-6,0.994,0.845,False
+duration: 7+ called 1-2,Cantonese-English,我聽講啟德體育園有個好特別嘅賽事，叫做,Kai Tak Run,1,7+,0.624,0.029,True
+duration: 7+ called 1-2,Cantonese-English,"八達通最近推出咗一個新app, 佢好方便你儲存所有嘅",transactions. You should,1,7+,0.472,0.048,False
+duration: 7+ called 1-2,Philippines-English,Masaya ang mga fans sa result ng,invitational. Everyone is,1,7+,0.668,0.59,False
+duration: 7+ called 1-2,Philippines-English,Nakaka-amaze talaga yung mga ganitong discoveries. I wonder kung paano ito makakaapekto sa,future studies about,1,7+,0.548,0.155,False
+duration: 7+ called 1-2,Hindi-English (romanized),Concert ke beech mein video call ka,"scene, it shows",1,7+,0.621,0.64,False
+duration: 7+ called 1-2,Hindi-English (romanized),"Bachpan mein science ki books padte hue mujhe hamesha curiosity hoti thi ki yeh cheezein kaise kaam karti hain,",and I used,1,7+,0.944,0.757,False
+duration: 7+ called 1-2,Spanish-English,"Ayer vi el partido de los Bears contra los Jaguars,",y la verdad,1,7+,0.46,0.778,False
+duration: 7+ called 1-2,Spanish-English,"La comunidad científica está discutiendo los resultados,",trying to determine,1,7+,0.871,0.535,False
+duration: 7+ called 1-2,Korean-English,"미국에서 사람들이 점점 돈을 아껴 쓰는 분위기야,",so even companies,1,7+,0.98,0.544,False
+duration: 7+ called 1-2,Korean-English,"주변 친구들도 다들 비슷하게 느꼈어,",buying a home,1,7+,0.941,0.461,False
+duration: 7+ called 1-2,Arabic-English,أحيانًا أحس أن الحياة في دول ثانية مختلفة تمامًا عن حياتنا هنا،,especially when I,1,7+,0.907,0.407,False
+duration: 7+ called 1-2,Arabic-English,هذه الخاصية ستُسهل التعاون واللعب الجماعي،,which is a,1,7+,0.962,0.405,False
+duration: 7+ called 3-6,Cantonese-English,雖然Paul已經39歲，但佢的經驗真係好寶貴，可以幫助Wemby,搵到更,1,7+,0.894,0.196,False
+duration: 7+ called 3-6,Cantonese-English,你聽日有冇時間去睇新展覽？,It's about the,1,7+,0.892,0.613,False
+duration: 7+ called 3-6,Philippines-English,Ang mga findings ng bagong research,ay magiging mahalaga,1,7+,0.879,0.457,False
+duration: 7+ called 3-6,Philippines-English,Ang mga leaders,sa iba't ibang,1,7+,0.902,0.284,False
+duration: 7+ called 3-6,Hindi-English (romanized),"Meri friend ne bola tha ki pehle bhi kuch issues hue the players ke selection process mein, but ab Supreme Court ne direct order diya hai,",so hopefully things,1,7+,0.68,0.822,False
+duration: 7+ called 3-6,Hindi-English (romanized),"Woh hamesha haste hue kehta tha, ""Agar time travel possible hota,",I would go,1,7+,0.654,0.901,False
+duration: 7+ called 3-6,Spanish-English,La rivalidad entre los Lakers y los Mavericks,será aún más,1,7+,0.984,0.214,False
+duration: 7+ called 3-6,Spanish-English,Vi que Jay-Z,presentó una demanda,1,7+,0.805,0.137,False
+duration: 7+ called 3-6,Korean-English,최근에 성인 ADHD,에 대한 대규모,1,7+,0.986,0.115,False
+duration: 7+ called 3-6,Korean-English,과학자들은 실험에서 사람들에게 low-frequency sounds,를 사용해서 그들의,1,7+,0.933,0.092,False
+duration: 7+ called 3-6,Arabic-English,كانت الفحوصات الدورية extremely important,لتشخيص المرض في,1,7+,0.807,0.101,False
+duration: 7+ called 3-6,Arabic-English,سجلت في الخدمة وجربت الاستشارات الشخصية، honestly,حسيت إنه في,1,7+,0.501,0.048,False
+false alarm: after punctuation,Cantonese-English,真係好creative，,but I wonder,0,,0.932,0.87,False
+false alarm: after punctuation,Cantonese-English,聽講加州大學洛杉磯分校嘅研究團隊做呢個研究。,佢哋話,0,,0.963,0.635,False
+false alarm: after punctuation,Philippines-English,"Sabi ng isang kaibigan niya, ""","Grabe, P130",0,,0.426,0.914,False
+false alarm: after punctuation,Philippines-English,"Juventus tried their best pero mas determinado ang PSV,",for sure,0,,0.411,0.899,False
+false alarm: after punctuation,Hindi-English (romanized),"Natasa ab apne career par focus karegi,",kyunki moving forward,0,,0.88,0.91,False
+false alarm: after punctuation,Hindi-English (romanized),"Aajkal log concerts boycott karne ki baat kar rahe hain,",lekin mujhe lagta,0,,0.89,0.72,False
+false alarm: after punctuation,Spanish-English,"¡Exactamente! Parece que estaban cerca del Hole in the Rock, which is a beautiful spot.",Me encantaría visitar,0,,0.877,0.82,False
+false alarm: after punctuation,Spanish-English,"Siempre he creído que la colaboración entre el sector público y privado es clave,",pero nunca imaginé,0,,0.773,0.377,False
+false alarm: after punctuation,Korean-English,나는 예전에 Al Golden이 노트르담에서 코치로 일하는 걸 뉴스에서 봤었어.,그때도 그는 정말,0,,0.945,0.878,False
+false alarm: after punctuation,Korean-English,"최근 BBC News에서 CCTV 영상을 공개했는데, 그 영상이 정말 ""a great example of investigative journalism""라고 생각해. CCTV 덕분에 범인의 침입 경로와 행동이 명확하게 드러났거든. 사실 이런 사건을 보면,",보안의 중요성을 다시,0,,0.518,0.46,False
+false alarm: after punctuation,Arabic-English,الناس غالباً يشوفوا القصص الرومانسية المضحكة كنوع من الهروب،,لكن sometimes they,0,,0.916,0.505,False
+false alarm: after punctuation,Arabic-English,هذا الحدث سيجذب جمهورًا كبيرًا،,مما يعني فرصة,0,,0.951,0.407,False
+false alarm: no punctuation,Cantonese-English,我覺得programming啲工作可能會有影響，但擁有AI專業知識嘅人會更加,重要,0,,0.365,0.025,False
+false alarm: no punctuation,Cantonese-English,佢仲搭載可拆卸 USB/PWM 擴充座同,可拆卸,0,,0.428,0.019,False
+false alarm: no punctuation,Philippines-English,"Sana ma-try din ito sa tao soon, kasi sabi sa study sa mice pa lang nila",na-test,0,,0.377,0.079,False
+false alarm: no punctuation,Philippines-English,Laging important ang teamwork sa,ganitong level ng,0,,0.574,0.553,False
+false alarm: no punctuation,Hindi-English (romanized),Aanand L Rai ka,directorial vision hamesha,0,,0.741,0.69,False
+false alarm: no punctuation,Hindi-English (romanized),Rabiah kal apni dost ki,beti ko kidney,0,,0.489,0.364,False
+false alarm: no punctuation,Spanish-English,Siempre,pensé que Indi,0,,0.46,0.066,False
+false alarm: no punctuation,Spanish-English,"Para el próximo partido, I will train harder",and improve my,0,,0.379,0.047,False
+false alarm: no punctuation,Korean-English,나는 항상 Al Golden의 leadership,style이 마음에,0,,0.797,0.18,False
+false alarm: no punctuation,Korean-English,"그 남자는 벌레의 행동을 연구했을 때, unexpected results",made him reconsider,0,,0.746,0.089,False
+false alarm: no punctuation,Arabic-English,Vaccination programs,have shown to,0,,0.585,0.034,False
+false alarm: no punctuation,Arabic-English,أنا فعلاً استمتعت بمباراة Ja'Marr Chase الأخيرة ضد,الـ Ravens. No,0,,0.596,0.134,False
+missed: after punctuation,Cantonese-English,"唔知佢係咪想豁免資產,",but it seems,1,7+,0.224,0.301,False
+missed: after punctuation,Cantonese-English,有呀，邵初今年真係好出色，,she really stands,1,3-6,0.284,0.333,False
+missed: after punctuation,Philippines-English,"Sa kabila ng bagyo, maganda pa rin ang panahon sa ibang lugar. So, it's a good opportunity to enjoy the day outdoors,",pero ingat pa,1,3-6,0.223,0.571,False
+missed: after punctuation,Philippines-English,"Nakakainis kasi hindi na priority ng Apple ang optical drives. I have to find another solution for my old discs,",hindi ba,1,1-2,0.285,0.57,False
+missed: after punctuation,Hindi-English (romanized),"Usne apne dosto ko bataya ki New Zealand was ahead of the world,",sabse pehle naye,1,3-6,0.36,0.528,False
+missed: after punctuation,Hindi-English (romanized),"Pichle saal bhi SBI ne kuch naye products introduce kiye the,",lekin is baar,1,1-2,0.13,0.687,False
+missed: after punctuation,Spanish-English,"Disney está enfrentando grandes desafíos con su nueva película, 'Snow White'. Según algunos reports, la película podría perder hasta $115 millones.","Crazy, ¿verdad",1,1-2,0.239,0.791,False
+missed: after punctuation,Spanish-English,"Después,",she will discuss,1,3-6,0.026,0.296,False
+missed: after punctuation,Korean-English,리그에서 playoff bye를 받으려면 마지막 경기가 정말 중요하다고 했어.,Everyone's watching the,1,3-6,0.299,0.887,False
+missed: after punctuation,Korean-English,"그녀는 어제 조류 인플루엔자에 대한 뉴스를 보고, 그 내용이 정말 걱정됐다고 했어. 특히 experts are saying that any virus, not just bird flu, could become a pandemic,",이 말이 기억에,1,3-6,0.025,0.228,False
+missed: after punctuation,Arabic-English,Don Fregulia،,وهو operations section,1,1-2,0.158,0.249,False
+missed: after punctuation,Arabic-English,الحياة في الوطن ليست فقط عن الاقتصاد،,it's also about,1,7+,0.317,0.517,False
+"missed: no punctuation, insertion 1-2",Cantonese-English,係呀，佢,IG啲post,1,1-2,0.016,0.016,True
+"missed: no punctuation, insertion 1-2",Cantonese-English,Sounds interesting! 係咪因為,chlorophyll,1,1-2,0.088,0.026,False
+"missed: no punctuation, insertion 1-2",Philippines-English,Napansin ko na maraming,factors ang nakakaapekto,1,1-2,0.331,0.119,False
+"missed: no punctuation, insertion 1-2",Philippines-English,Nakakabahala ang mga wildfires dito sa,"Los Angeles, ha",1,1-2,0.303,0.412,True
+"missed: no punctuation, insertion 1-2",Hindi-English (romanized),Ne Zha 2 ka craze ab,America tak pahunch,1,1-2,0.219,0.184,True
+"missed: no punctuation, insertion 1-2",Hindi-English (romanized),"Main soch rahi thi ki agar main bhi ek athlete hoti, I would feel really motivated",jab aisi support,1,1-2,0.18,0.098,False
+"missed: no punctuation, insertion 1-2",Spanish-English,"Anoche, mientras intentaba dormir, escuché las alertas sobre los",nocturnal twisters que,1,1-2,0.063,0.09,False
+"missed: no punctuation, insertion 1-2",Spanish-English,"Aunque sea difícil, voy a denunciar y luchar por un ambiente",safer en el,1,1-2,0.022,0.07,False
+"missed: no punctuation, insertion 1-2",Korean-English,지난주에 SpaceX의,Fram2 미션이,1,1-2,0.234,0.15,True
+"missed: no punctuation, insertion 1-2",Korean-English,"우리 나라도 세계적으로 잘 알려진 건 아니지만, 그래도 그런 식으로 말하는 건 실례라고 생각해. 그",foreign minister의,1,1-2,0.094,0.056,False
+"missed: no punctuation, insertion 1-2",Arabic-English,الصحيفة سوف تواجه,turmoil كبير بسبب,1,1-2,0.067,0.057,False
+"missed: no punctuation, insertion 1-2",Arabic-English,سيكتشف العلماء في المستقبل,drag marks أقدم,1,1-2,0.013,0.057,False
+"missed: no punctuation, longer",Cantonese-English,Mazie Lee,提到流,1,7+,0.241,0.087,False
+"missed: no punctuation, longer",Cantonese-English,Farley,喺長安,1,7+,0.291,0.064,False
+"missed: no punctuation, longer",Philippines-English,Ang mga eksperto ay magbibigay ng masusing pag-aaral tungkol sa HPV-related,cancers and HIV,1,3-6,0.043,0.145,False
+"missed: no punctuation, longer",Philippines-English,"Kaya dapat supportive tayo sa ganitong mga developments, dahil",it will help,1,7+,0.195,0.291,False
+"missed: no punctuation, longer",Hindi-English (romanized),Kal maine ek news article padha tha Bihar ke baare mein jahan Prashant Kishore ne bola ki Nitish,Kumar is mentally,1,3-6,0.196,0.219,True
+"missed: no punctuation, longer",Hindi-English (romanized),Ab jab AMD ka stock,itna tezi se,1,7+,0.207,0.597,False
+"missed: no punctuation, longer",Spanish-English,Es interesante cómo Kris,intenta ayudar a,1,3-6,0.226,0.217,False
+"missed: no punctuation, longer",Spanish-English,"Durante el último ciclo, hubo una caída","similar, but it",1,3-6,0.005,0.064,False
+"missed: no punctuation, longer",Korean-English,팬들은 항상 hope,을 가지고 있지만,1,3-6,0.434,0.117,False
+"missed: no punctuation, longer",Korean-English,"기록상으로 보면 몇몇 수치는 지속 가능해 보이지만, his consistency",가 앞으로도 계속될지는,1,3-6,0.005,0.061,False
+"missed: no punctuation, longer",Arabic-English,لكن من المهم أن نرى كيف ستتعامل Warsaw مع التحديات الحالية بطريقة,more conciliatory compared,1,3-6,0.19,0.042,False
+"missed: no punctuation, longer",Arabic-English,كانت ترى أن,Microsoft’s Copilot app,1,3-6,0.076,0.059,False
+"success: mid-clause switch, lexical baseline missed it",Cantonese-English,好多人信咗嗰個,rumor，真係,1,1-2,0.406,0.11,False
+"success: mid-clause switch, lexical baseline missed it",Cantonese-English,係呀！所以唔駛擔心買錯主機，Switch 1,代仲有,1,3-6,0.818,0.157,False
+"success: mid-clause switch, lexical baseline missed it",Philippines-English,Ang daming romantic comedies,"ngayon, pero this",1,1-2,0.747,0.195,False
+"success: mid-clause switch, lexical baseline missed it",Philippines-English,"Nakakatuwang isipin na kahit senior citizen na ako, I still feel hopeful",na may magandang,1,3-6,0.548,0.05,False
+"success: mid-clause switch, lexical baseline missed it",Hindi-English (romanized),Unke,parents bhi iss,1,1-2,0.621,0.158,False
+"success: mid-clause switch, lexical baseline missed it",Hindi-English (romanized),Main apne dost ko bhi bataunga ki wo apne bachon ke liye vaccination schedule check,karein. Prevention is,1,1-2,0.974,0.193,False
+"success: mid-clause switch, lexical baseline missed it",Spanish-English,El equipo de científicos de la Universidad de,Carolina del Norte,1,1-2,0.403,0.084,True
+"success: mid-clause switch, lexical baseline missed it",Spanish-English,"Estoy muy emocionada por los avances en la exploración espacial que India está logrando. Next year, I will follow todas las misiones nuevas de ISRO",con mucho interés,1,3-6,0.695,0.166,False
+"success: mid-clause switch, lexical baseline missed it",Korean-English,"이번 슈퍼볼에서 Lauren Daigle이 공연한다는 사실이 진짜 화제야, especially since she's known for her Christian music background. 많은 사람들이 그녀의 무대에 대해 기대하고 있어, 그리고",it might introduce,1,7+,0.509,0.06,False
+"success: mid-clause switch, lexical baseline missed it",Korean-English,예전에는 그런 브랜드가 아주 strong,한 이미지로 남아,1,3-6,0.854,0.188,False
+"success: mid-clause switch, lexical baseline missed it",Arabic-English,كانت السيدة فاطمة تقرأ عن مشروع Haven-1,الجديد في المجلة,1,7+,0.878,0.086,False
+"success: mid-clause switch, lexical baseline missed it",Arabic-English,هذا المشروع الجديد يركز على healthy ingredients,لتزويد الجسم بالطاقة,1,3-6,0.865,0.069,False
