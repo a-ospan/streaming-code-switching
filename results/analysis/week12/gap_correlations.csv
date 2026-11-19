@@ -1,0 +1,11 @@
+property,f1_of,spearman_rho,p_value
+switch_rate,f1_xglm,-0.0529,0.8456
+switch_rate,f1_lexical,0.0735,0.7867
+punct_share,f1_xglm,0.4794,0.0602
+punct_share,f1_lexical,0.4882,0.055
+insertion_share,f1_xglm,-0.3,0.2589
+insertion_share,f1_lexical,-0.2029,0.451
+return_share,f1_xglm,-0.5735,0.0202
+return_share,f1_lexical,-0.4735,0.0639
+mixed_script,f1_xglm,0.369,0.1596
+mixed_script,f1_lexical,0.1776,0.5104
