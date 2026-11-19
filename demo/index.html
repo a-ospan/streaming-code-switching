@@ -1,0 +1,302 @@
+<title>Switch Forecast</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/* Layout: one working panel. Sentence stage on top, the model's forecast for the current word beside it,
+   the probability trace across the sentence underneath. Language colors carry the switch. */
+:root {
+  --bg: #f6f7f9; --panel: #ffffff; --ink: #18202b; --ink-2: #4b5563; --muted: #6b7280; --line: #dfe3ea;
+  --lang-a: #1f6fb2; --lang-a-soft: #e3eef8; --lang-b: #b4570d; --lang-b-soft: #fbeadb;
+  --gauge: #18202b; --threshold: #9b1c55; --good: #157347; --good-soft: #e2f3ea; --bad: #b42318; --bad-soft: #fbe5e3;
+  --hidden: #eef0f4; --hidden-line: #c9ced8;
+  --display: "Space Grotesk", "IBM Plex Sans", system-ui, sans-serif;
+  --text: "IBM Plex Sans", system-ui, "Segoe UI", "Noto Sans", "Noto Sans CJK SC", "Noto Sans Arabic", "Noto Sans Devanagari", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #11161d; --panel: #18202a; --ink: #e8ecf2; --ink-2: #b6bfcc; --muted: #8b95a3; --line: #2b3542;
+  --lang-a: #6eb3ea; --lang-a-soft: #17324a; --lang-b: #f0a05c; --lang-b-soft: #46290f;
+  --gauge: #e8ecf2; --threshold: #f27aae; --good: #58c48b; --good-soft: #143a27; --bad: #f2867c; --bad-soft: #451c18;
+  --hidden: #222b36; --hidden-line: #3b4757; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #11161d; --panel: #18202a; --ink: #e8ecf2; --ink-2: #b6bfcc; --muted: #8b95a3; --line: #2b3542;
+  --lang-a: #6eb3ea; --lang-a-soft: #17324a; --lang-b: #f0a05c; --lang-b-soft: #46290f;
+  --gauge: #e8ecf2; --threshold: #f27aae; --good: #58c48b; --good-soft: #143a27; --bad: #f2867c; --bad-soft: #451c18;
+  --hidden: #222b36; --hidden-line: #3b4757; color-scheme: dark }
+
+body { background: var(--bg); color: var(--ink); font-family: var(--text); font-size: 15px; line-height: 1.5; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-block: 28px 40px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 18px; }
+header { display: grid; gap: 6px; }
+h1 { font-family: var(--display); font-weight: 600; font-size: clamp(26px, 4vw, 34px); margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
+.lede { color: var(--ink-2); margin: 0; max-width: 68ch; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px; min-width: 0; }
+.label { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+
+.pick { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: end; }
+.pick .field { display: grid; gap: 4px; min-width: 0; }
+select { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+  padding: 7px 10px; max-width: 100%; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-left: auto; font-size: 13px; color: var(--ink-2); }
+.swatch { display: inline-flex; align-items: center; gap: 6px; }
+.swatch i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+
+.main { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 18px; }
+@media (max-width: 760px) { .main { grid-template-columns: minmax(0, 1fr); } }
+
+.sentence { font-size: clamp(20px, 2.6vw, 26px); line-height: 2.1; margin: 10px 0 0; overflow-wrap: anywhere; }
+.w { border-radius: 5px; padding: 1px 2px; transition: background-color .25s, color .25s; }
+.w.a { color: var(--lang-a); }
+.w.b { color: var(--lang-b); }
+.w.cur { box-shadow: inset 0 -3px 0 currentColor; }
+.w.a.cur { background: var(--lang-a-soft); }
+.w.b.cur { background: var(--lang-b-soft); }
+.w.hid { color: transparent; background: repeating-linear-gradient(135deg, var(--hidden), var(--hidden) 6px, transparent 6px, transparent 9px);
+  outline: 1px dashed var(--hidden-line); outline-offset: -2px; user-select: none; }
+.mark { font-family: var(--mono); font-size: 0.55em; vertical-align: super; margin-inline: 1px; padding: 0 3px; border-radius: 4px; }
+.mark.ok { color: var(--good); background: var(--good-soft); }
+.mark.no { color: var(--bad); background: var(--bad-soft); }
+
+.controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+button { font: inherit; font-weight: 500; border-radius: 8px; padding: 8px 14px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--panel); color: var(--ink); }
+button.primary { background: var(--ink); color: var(--panel); border-color: var(--ink); }
+button:disabled { opacity: .45; cursor: default; }
+button:focus-visible, select:focus-visible { outline: 2px solid var(--lang-a); outline-offset: 2px; }
+.hint { font-size: 12px; color: var(--muted); margin-top: 8px; }
+
+.forecast { display: grid; gap: 14px; align-content: start; }
+.at { font-size: 14px; color: var(--ink-2); }
+.at b { color: var(--ink); font-weight: 600; }
+.gauge { position: relative; height: 18px; border-radius: 9px; background: var(--hidden); overflow: hidden; }
+.gauge .fill { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--gauge); border-radius: 9px; transition: width .35s; }
+.gauge-wrap { position: relative; }
+.tick { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--threshold); }
+.scale { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 4px; }
+.pnum { font-family: var(--mono); font-size: 28px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.chip { display: inline-block; font-size: 13px; font-weight: 600; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line); }
+.chip.sw { background: var(--ink); color: var(--panel); border-color: var(--ink); }
+.dur { display: grid; gap: 6px; }
+.dur-row { display: grid; grid-template-columns: 44px 1fr 46px; align-items: center; gap: 8px; font-size: 13px; }
+.dur-bar { height: 10px; background: var(--hidden); border-radius: 5px; overflow: hidden; }
+.dur-bar span { display: block; height: 100%; background: var(--ink-2); border-radius: 5px; transition: width .35s; }
+.dur-row.top .dur-bar span { background: var(--ink); }
+.dur-row .v { font-family: var(--mono); font-size: 12px; text-align: right; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.outcome { border-radius: 8px; padding: 10px 12px; font-size: 14px; }
+.outcome.ok { background: var(--good-soft); color: var(--good); }
+.outcome.no { background: var(--bad-soft); color: var(--bad); }
+.outcome.none { background: var(--hidden); color: var(--ink-2); }
+.score { font-size: 13px; color: var(--ink-2); }
+
+.trace-wrap { overflow-x: auto; overflow-y: hidden; }
+.trace { display: flex; align-items: flex-end; gap: 3px; height: 120px; position: relative; padding-top: 6px; min-width: 100%; width: max-content; }
+.trace .col { width: 22px; display: grid; justify-items: center; align-items: end; height: 100%; grid-template-rows: 1fr auto; }
+.trace .bar { width: 14px; border-radius: 3px 3px 0 0; background: var(--ink-2); align-self: end; }
+.trace .col.sw .bar { background: var(--threshold); }
+.trace .col.future .bar { background: var(--hidden); }
+.trace .col.cur .bar { outline: 2px solid var(--ink); outline-offset: 1px; }
+.trace .tag { font-family: var(--mono); font-size: 10px; color: var(--muted); height: 14px; }
+.trace .thr { position: absolute; left: 0; right: 0; border-top: 1px dashed var(--threshold); pointer-events: none; }
+.foot { font-size: 12.5px; color: var(--muted); display: grid; gap: 4px; max-width: 90ch; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="label">CS 6140 · Team 10 · anticipatory code-switch prediction</div>
+    <h1>Will the next word switch language?</h1>
+    <p class="lede">Step through a real sentence as if it were being typed. At every word, XGLM sees only the words so far
+      and forecasts whether the next one will be in the other language, and for how long. Then the next word is revealed.</p>
+  </header>
+
+  <section class="panel pick" aria-label="Choose a sentence">
+    <div class="field">
+      <label class="label" for="pair">Language pair</label>
+      <select id="pair"></select>
+    </div>
+    <div class="field">
+      <label class="label" for="which">Sentence</label>
+      <select id="which"></select>
+    </div>
+    <div class="legend" aria-label="Colors">
+      <span class="swatch"><i style="background: var(--lang-a)"></i><span id="lgA">First language</span></span>
+      <span class="swatch"><i style="background: var(--lang-b)"></i><span id="lgB">Second language</span></span>
+      <span class="swatch"><i style="background: var(--hidden); outline: 1px dashed var(--hidden-line)"></i>Not typed yet</span>
+    </div>
+  </section>
+
+  <div class="main">
+    <section class="panel" aria-label="Sentence">
+      <div class="label">The sentence so far</div>
+      <p class="sentence" id="sentence" dir="auto"></p>
+      <div class="controls">
+        <button id="back">Back</button>
+        <button id="next" class="primary">Type next word</button>
+        <button id="play">Play</button>
+        <button id="all">Reveal all</button>
+        <button id="reset">Start over</button>
+      </div>
+      <div class="hint">Keyboard: → or Space for the next word, ← to go back.</div>
+    </section>
+
+    <section class="panel forecast" aria-live="polite" aria-label="Forecast">
+      <div class="label">XGLM's forecast after the current word</div>
+      <div class="at" id="at"></div>
+      <div>
+        <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+          <span class="pnum" id="pnum">0.00</span>
+          <span class="chip" id="chip">No switch</span>
+        </div>
+        <div class="gauge-wrap" style="margin-top: 8px;">
+          <div class="gauge" aria-hidden="true"><div class="fill" id="fill"></div></div>
+          <div class="tick" id="tick" title="decision threshold"></div>
+        </div>
+        <div class="scale"><span>0</span><span id="thrlabel">threshold</span><span>1</span></div>
+      </div>
+      <div class="dur" id="durbox">
+        <div class="label">If it switches, the new segment lasts</div>
+        <div id="dur"></div>
+      </div>
+      <div class="outcome none" id="outcome">Press “Type next word” to reveal it.</div>
+      <div class="score" id="score"></div>
+    </section>
+  </div>
+
+  <section class="panel" aria-label="Switch probability at every word">
+    <div class="label">Switch probability at every word (dashed line: threshold; tinted bars: a switch really followed)</div>
+    <div class="trace-wrap"><div class="trace" id="trace"></div></div>
+  </section>
+
+  <div class="foot">
+    <div id="meta">Loading sentences…</div>
+    <div>Real validation sentences from SwitchLingua, two per language pair: one where XGLM gets every switch decision right and one with
+      at least one mistake. Probabilities are the mean of 3 training seeds; the decision is their majority vote. Predictions were computed
+      in advance; the model only ever saw the words before each forecast.</div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const PAIR_NAMES = (s) => s.replace("Philippines", "Filipino");
+  let data = null, sent = null, k = 1, timer = null;
+
+  function stop() { if (timer) { clearInterval(timer); timer = null; $("play").textContent = "Play"; } }
+
+  function build() {
+    const pairs = [...new Set(data.sentences.map((s) => s.strata))];
+    $("pair").innerHTML = pairs.map((p) => `<option value="${p}">${PAIR_NAMES(p)}</option>`).join("");
+    $("pair").value = pairs.includes("Spanish-English") ? "Spanish-English" : pairs[0];
+    fillWhich();
+    const t = data.threshold;
+    $("tick").style.left = `calc(${t * 100}% - 1px)`;
+    $("thrlabel").textContent = `threshold ${t.toFixed(2)}`;
+    $("meta").textContent = `${data.model}, ${data.split} split. Decision threshold about ${t.toFixed(2)} (mean of the seeds' thresholds, chosen on training data).`;
+  }
+
+  function fillWhich() {
+    const list = data.sentences.filter((s) => s.strata === $("pair").value);
+    $("which").innerHTML = list.map((s, i) => `<option value="${i}">${s.label}</option>`).join("");
+    pick();
+  }
+
+  function pick() {
+    stop();
+    const list = data.sentences.filter((s) => s.strata === $("pair").value);
+    sent = list[+$("which").value || 0];
+    $("lgA").textContent = sent.l1;
+    $("lgB").textContent = sent.l2;
+    k = 1;
+    render();
+  }
+
+  function render() {
+    const W = sent.words, n = W.length, cur = k - 1;
+    // sentence
+    $("sentence").innerHTML = W.map((w, i) => {
+      const cls = ["w", w.lang === "L1" ? "a" : "b"];
+      if (i >= k) cls.push("hid");
+      if (i === cur) cls.push("cur");
+      let mark = "";
+      // mark only the decisions that matter: real switches (caught or missed) and false alarms
+      if (i < cur && w.pred !== undefined && (w.y_sw === 1 || w.pred === 1)) {
+        const right = w.pred === w.y_sw;
+        const tip = w.y_sw === 1 ? (right ? "switch forecast" : "switch missed") : "false alarm";
+        mark = `<span class="mark ${right ? "ok" : "no"}" title="${tip}">${right ? "✓" : "✗"}</span>`;
+      }
+      return `<span class="${cls.join(" ")}">${escapeHtml(w.text.trimEnd())}</span>${mark}${/\s$/.test(w.text) ? " " : ""}`;
+    }).join("");
+
+    // forecast at the current word
+    const w = W[cur];
+    $("at").innerHTML = cur < n - 1 ? `After <b>${escapeHtml(w.text.trim())}</b> (word ${cur + 1} of ${n})` : `Last word: nothing left to forecast.`;
+    const p = cur < n - 1 && w.p !== undefined ? w.p : null;
+    $("pnum").textContent = p === null ? "–" : p.toFixed(2);
+    $("fill").style.width = p === null ? "0" : `${p * 100}%`;
+    const sw = p !== null && w.pred === 1;
+    $("chip").textContent = p === null ? "No forecast" : sw ? "Switch expected" : "No switch expected";
+    $("chip").className = "chip" + (sw ? " sw" : "");
+    if (p !== null && w.p_dur) {
+      const top = w.p_dur.indexOf(Math.max(...w.p_dur));
+      $("dur").innerHTML = data.duration_classes.map((c, j) =>
+        `<div class="dur-row${j === top ? " top" : ""}"><span>${c}</span><div class="dur-bar"><span style="width:${w.p_dur[j] * 100}%"></span></div><span class="v">${w.p_dur[j].toFixed(2)}</span></div>`).join("");
+      $("durbox").style.opacity = sw ? 1 : 0.5;
+    } else { $("dur").innerHTML = ""; }
+
+    // outcome of the previous forecast
+    const prev = W[cur - 1];
+    if (cur === 0 || !prev || prev.pred === undefined) {
+      $("outcome").className = "outcome none";
+      $("outcome").textContent = cur === 0 ? "Press “Type next word” to reveal it." : "No forecast was made at the previous word.";
+    } else {
+      const happened = prev.y_sw === 1, right = prev.pred === prev.y_sw;
+      const what = happened ? `The language switched at “${W[cur].text.trim()}”` : `No switch at “${W[cur].text.trim()}”`;
+      const dur = happened && prev.y_dur ? ` The new segment lasts ${prev.y_dur} words.` : "";
+      $("outcome").className = "outcome " + (right ? "ok" : "no");
+      $("outcome").textContent = `${what}: the forecast was ${right ? "right" : "wrong"} (p ${prev.p.toFixed(2)}).${dur}`;
+    }
+    let done = 0, ok = 0;
+    for (let i = 0; i < cur; i++) if (W[i].pred !== undefined) { done++; if (W[i].pred === W[i].y_sw) ok++; }
+    $("score").textContent = done ? `Forecasts checked so far: ${ok} of ${done} right.` : "";
+
+    // probability trace
+    const t = data.threshold;
+    $("trace").innerHTML = `<div class="thr" style="bottom: ${14 + t * 100}px"></div>` + W.slice(0, n - 1).map((x, i) => {
+      const seen = i <= cur, h = x.p === undefined ? 0 : x.p;
+      const cls = ["col", seen ? "" : "future", seen && i < cur && x.y_sw === 1 ? "sw" : "", i === cur ? "cur" : ""].join(" ");
+      return `<div class="${cls}" title="${escapeHtml(x.text.trim())}: p ${x.p === undefined ? "n/a" : x.p.toFixed(2)}"><div class="bar" style="height:${seen ? Math.max(2, h * 100) : 4}px"></div><div class="tag">${i + 1}</div></div>`;
+    }).join("");
+
+    $("back").disabled = k <= 1;
+    $("next").disabled = k >= n;
+    $("all").disabled = k >= n;
+  }
+
+  function escapeHtml(s) { return s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]); }
+  function next() { if (sent && k < sent.words.length) { k++; render(); } else stop(); }
+  function back() { stop(); if (k > 1) { k--; render(); } }
+
+  $("pair").addEventListener("change", fillWhich);
+  $("which").addEventListener("change", pick);
+  $("next").addEventListener("click", () => { stop(); next(); });
+  $("back").addEventListener("click", back);
+  $("reset").addEventListener("click", () => { stop(); k = 1; render(); });
+  $("all").addEventListener("click", () => { stop(); k = sent.words.length; render(); });
+  $("play").addEventListener("click", () => {
+    if (timer) { stop(); return; }
+    if (k >= sent.words.length) { k = 1; render(); }
+    $("play").textContent = "Pause";
+    timer = setInterval(next, 1100);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.target.tagName === "SELECT") return;
+    if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); stop(); next(); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); back(); }
+  });
+
+  fetch("demo_sentences.json").then((r) => r.json()).then((d) => { data = d; build(); })
+    .catch(() => { $("meta").textContent = "The sentence data could not be loaded."; });
+})();
+</script>

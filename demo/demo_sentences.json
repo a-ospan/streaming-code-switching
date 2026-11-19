@@ -1,0 +1,6167 @@
+{
+ "model": "XGLM-564M (mean of 3 seeds, majority decision)",
+ "split": "validation",
+ "threshold": 0.36,
+ "duration_classes": [
+  "1-2",
+  "3-6",
+  "7+"
+ ],
+ "sentences": [
+  {
+   "strata": "Arabic-English",
+   "label": "all switches right",
+   "l1": "Arabic",
+   "l2": "English",
+   "words": [
+    {
+     "text": "ما ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.003,
+     "pred": 0,
+     "p_dur": [
+      0.949,
+      0.039,
+      0.012
+     ]
+    },
+    {
+     "text": "أظن ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.005,
+     "pred": 0,
+     "p_dur": [
+      0.743,
+      0.104,
+      0.154
+     ]
+    },
+    {
+     "text": "إنه ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.015,
+     "pred": 0,
+     "p_dur": [
+      0.572,
+      0.212,
+      0.216
+     ]
+    },
+    {
+     "text": "كل ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.006,
+     "pred": 0,
+     "p_dur": [
+      0.878,
+      0.074,
+      0.048
+     ]
+    },
+    {
+     "text": "الناس ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.011,
+     "pred": 0,
+     "p_dur": [
+      0.387,
+      0.329,
+      0.285
+     ]
+    },
+    {
+     "text": "بيهتموا ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.007,
+     "pred": 0,
+     "p_dur": [
+      0.348,
+      0.346,
+      0.306
+     ]
+    },
+    {
+     "text": "بهالتغييرات، ",
+     "lang": "L1",
+     "y_sw": 1,
+     "y_dur": "3-6",
+     "p": 0.932,
+     "pred": 1,
+     "p_dur": [
+      0.57,
+      0.23,
+      0.2
+     ]
+    },
+    {
+     "text": "but ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.011,
+     "pred": 0,
+     "p_dur": [
+      0.193,
+      0.474,
+      0.332
+     ]
+    },
+    {
+     "text": "for ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.002,
+     "pred": 0,
+     "p_dur": [
+      0.491,
+      0.296,
+      0.214
+     ]
+    },
+    {
+     "text": "me ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.089,
+     "pred": 0,
+     "p_dur": [
+      0.098,
+      0.499,
+      0.403
+     ]
+    },
+    {
+     "text": "it's ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.001,
+     "pred": 0,
+     "p_dur": [
+      0.431,
+      0.45,
+      0.119
+     ]
+    },
+    {
+     "text": "important.",
+     "lang": "L2",
+     "y_sw": -1,
+     "y_dur": null
+    }
+   ]
+  },
+  {
+   "strata": "Arabic-English",
+   "label": "with a mistake",
+   "l1": "Arabic",
+   "l2": "English",
+   "words": [
+    {
+     "text": "كانت ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.013,
+     "pred": 0,
+     "p_dur": [
+      0.86,
+      0.094,
+      0.046
+     ]
+    },
+    {
+     "text": "تشعر ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.005,
+     "pred": 0,
+     "p_dur": [
+      0.443,
+      0.192,
+      0.366
+     ]
+    },
+    {
+     "text": "أحيانًا ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.006,
+     "pred": 0,
+     "p_dur": [
+      0.433,
+      0.215,
+      0.352
+     ]
+    },
+    {
+     "text": "بأن ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.048,
+     "pred": 0,
+     "p_dur": [
+      0.7,
+      0.2,
+      0.101
+     ]
+    },
+    {
+     "text": "الكون ",
+     "lang": "L1",
+     "y_sw": 1,
+     "y_dur": "3-6",
+     "p": 0.03,
+     "pred": 0,
+     "p_dur": [
+      0.439,
+      0.349,
+      0.213
+     ]
+    },
+    {
+     "text": "vast ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.51,
+     "pred": 1,
+     "p_dur": [
+      0.246,
+      0.585,
+      0.17
+     ]
+    },
+    {
+     "text": "and ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.003,
+     "pred": 0,
+     "p_dur": [
+      0.398,
+      0.383,
+      0.219
+     ]
+    },
+    {
+     "text": "mysterious ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.633,
+     "pred": 1,
+     "p_dur": [
+      0.267,
+      0.616,
+      0.117
+     ]
+    },
+    {
+     "text": "beyond ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.004,
+     "pred": 0,
+     "p_dur": [
+      0.539,
+      0.373,
+      0.088
+     ]
+    },
+    {
+     "text": "comprehension, ",
+     "lang": "L2",
+     "y_sw": 1,
+     "y_dur": "3-6",
+     "p": 0.557,
+     "pred": 1,
+     "p_dur": [
+      0.145,
+      0.574,
+      0.281
+     ]
+    },
+    {
+     "text": "مما ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.003,
+     "pred": 0,
+     "p_dur": [
+      0.763,
+      0.143,
+      0.094
+     ]
+    },
+    {
+     "text": "جعلها ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.04,
+     "pred": 0,
+     "p_dur": [
+      0.685,
+      0.204,
+      0.11
+     ]
+    },
+    {
+     "text": "تتساءل ",
+     "lang": "L1",
+     "y_sw": 1,
+     "y_dur": "7+",
+     "p": 0.132,
+     "pred": 0,
+     "p_dur": [
+      0.097,
+      0.486,
+      0.417
+     ]
+    },
+    {
+     "text": "about ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.024,
+     "pred": 0,
+     "p_dur": [
+      0.167,
+      0.569,
+      0.264
+     ]
+    },
+    {
+     "text": "the ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.003,
+     "pred": 0,
+     "p_dur": [
+      0.665,
+      0.282,
+      0.053
+     ]
+    },
+    {
+     "text": "terrifying ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.003,
+     "pred": 0,
+     "p_dur": [
+      0.66,
+      0.301,
+      0.04
+     ]
+    },
+    {
+     "text": "aspects ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.104,
+     "pred": 0,
+     "p_dur": [
+      0.5,
+      0.468,
+      0.032
+     ]
+    },
+    {
+     "text": "of ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.007,
+     "pred": 0,
+     "p_dur": [
+      0.664,
+      0.29,
+      0.046
+     ]
+    },
+    {
+     "text": "cosmic ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.002,
+     "pred": 0,
+     "p_dur": [
+      0.839,
+      0.144,
+      0.017
+     ]
+    },
+    {
+     "text": "exploration.",
+     "lang": "L2",
+     "y_sw": -1,
+     "y_dur": null
+    }
+   ]
+  },
+  {
+   "strata": "Cantonese-English",
+   "label": "all switches right",
+   "l1": "Cantonese",
+   "l2": "English",
+   "words": [
+    {
+     "text": "呢",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.0,
+     "pred": 0,
+     "p_dur": [
+      0.964,
+      0.028,
+      0.008
+     ]
+    },
+    {
+     "text": "隻",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.138,
+     "pred": 0,
+     "p_dur": [
+      0.871,
+      0.11,
+      0.019
+     ]
+    },
+    {
+     "text": "錶",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.004,
+     "pred": 0,
+     "p_dur": [
+      0.528,
+      0.207,
+      0.266
+     ]
+    },
+    {
+     "text": "唔",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.001,
+     "pred": 0,
+     "p_dur": [
+      0.745,
+      0.175,
+      0.081
+     ]
+    },
+    {
+     "text": "只",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.005,
+     "pred": 0,
+     "p_dur": [
+      0.76,
+      0.164,
+      0.075
+     ]
+    },
+    {
+     "text": "係",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.05,
+     "pred": 0,
+     "p_dur": [
+      0.787,
+      0.164,
+      0.049
+     ]
+    },
+    {
+     "text": "好",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.05,
+     "pred": 0,
+     "p_dur": [
+      0.782,
+      0.137,
+      0.08
+     ]
+    },
+    {
+     "text": "睇，",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.133,
+     "pred": 0,
+     "p_dur": [
+      0.1,
+      0.275,
+      0.625
+     ]
+    },
+    {
+     "text": "亦",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.003,
+     "pred": 0,
+     "p_dur": [
+      0.758,
+      0.173,
+      0.069
+     ]
+    },
+    {
+     "text": "都",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.02,
+     "pred": 0,
+     "p_dur": [
+      0.682,
+      0.245,
+      0.073
+     ]
+    },
+    {
+     "text": "好",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.131,
+     "pred": 0,
+     "p_dur": [
+      0.782,
+      0.16,
+      0.058
+     ]
+    },
+    {
+     "text": "實",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.003,
+     "pred": 0,
+     "p_dur": [
+      0.877,
+      0.08,
+      0.043
+     ]
+    },
+    {
+     "text": "用。 ",
+     "lang": "L1",
+     "y_sw": 1,
+     "y_dur": "7+",
+     "p": 0.948,
+     "pred": 1,
+     "p_dur": [
+      0.017,
+      0.322,
+      0.661
+     ]
+    },
+    {
+     "text": "You ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.0,
+     "pred": 0,
+     "p_dur": [
+      0.412,
+      0.198,
+      0.39
+     ]
+    },
+    {
+     "text": "can ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.0,
+     "pred": 0,
+     "p_dur": [
+      0.306,
+      0.17,
+      0.524
+     ]
+    },
+    {
+     "text": "track ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.001,
+     "pred": 0,
+     "p_dur": [
+      0.206,
+      0.362,
+      0.432
+     ]
+    },
+    {
+     "text": "your ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.001,
+     "pred": 0,
+     "p_dur": [
+      0.725,
+      0.16,
+      0.115
+     ]
+    },
+    {
+     "text": "health ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.001,
+     "pred": 0,
+     "p_dur": [
+      0.157,
+      0.527,
+      0.316
+     ]
+    },
+    {
+     "text": "metrics ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.003,
+     "pred": 0,
+     "p_dur": [
+      0.171,
+      0.569,
+      0.261
+     ]
+    },
+    {
+     "text": "with ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.001,
+     "pred": 0,
+     "p_dur": [
+      0.845,
+      0.112,
+      0.043
+     ]
+    },
+    {
+     "text": "ease.",
+     "lang": "L2",
+     "y_sw": -1,
+     "y_dur": null
+    }
+   ]
+  },
+  {
+   "strata": "Cantonese-English",
+   "label": "with a mistake",
+   "l1": "Cantonese",
+   "l2": "English",
+   "words": [
+    {
+     "text": "唔",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.0,
+     "pred": 0,
+     "p_dur": [
+      0.967,
+      0.021,
+      0.012
+     ]
+    },
+    {
+     "text": "算",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.02,
+     "pred": 0,
+     "p_dur": [
+      0.926,
+      0.055,
+      0.02
+     ]
+    },
+    {
+     "text": "太",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.027,
+     "pred": 0,
+     "p_dur": [
+      0.943,
+      0.035,
+      0.023
+     ]
+    },
+    {
+     "text": "貴",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.001,
+     "pred": 0,
+     "p_dur": [
+      0.959,
+      0.031,
+      0.01
+     ]
+    },
+    {
+     "text": "啦，",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.12,
+     "pred": 0,
+     "p_dur": [
+      0.377,
+      0.328,
+      0.296
+     ]
+    },
+    {
+     "text": "兩",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.008,
+     "pred": 0,
+     "p_dur": [
+      0.968,
+      0.027,
+      0.005
+     ]
+    },
+    {
+     "text": "日",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.01,
+     "pred": 0,
+     "p_dur": [
+      0.873,
+      0.102,
+      0.026
+     ]
+    },
+    {
+     "text": "券",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.002,
+     "pred": 0,
+     "p_dur": [
+      0.665,
+      0.259,
+      0.076
+     ]
+    },
+    {
+     "text": "只",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.002,
+     "pred": 0,
+     "p_dur": [
+      0.724,
+      0.225,
+      0.051
+     ]
+    },
+    {
+     "text": "係",
+     "lang": "L1",
+     "y_sw": 1,
+     "y_dur": "1-2",
+     "p": 0.043,
+     "pred": 0,
+     "p_dur": [
+      0.647,
+      0.286,
+      0.067
+     ]
+    },
+    {
+     "text": "HK$",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.041,
+     "pred": 0,
+     "p_dur": [
+      0.429,
+      0.349,
+      0.221
+     ]
+    },
+    {
+     "text": "150，",
+     "lang": "L2",
+     "y_sw": 1,
+     "y_dur": "3-6",
+     "p": 0.558,
+     "pred": 1,
+     "p_dur": [
+      0.111,
+      0.593,
+      0.296
+     ]
+    },
+    {
+     "text": "係",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.058,
+     "pred": 0,
+     "p_dur": [
+      0.767,
+      0.207,
+      0.027
+     ]
+    },
+    {
+     "text": "咪",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.024,
+     "pred": 0,
+     "p_dur": [
+      0.806,
+      0.151,
+      0.043
+     ]
+    },
+    {
+     "text": "好",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.169,
+     "pred": 0,
+     "p_dur": [
+      0.954,
+      0.03,
+      0.016
+     ]
+    },
+    {
+     "text": "抵？",
+     "lang": "L1",
+     "y_sw": -1,
+     "y_dur": null
+    }
+   ]
+  },
+  {
+   "strata": "Chinese-English",
+   "label": "all switches right",
+   "l1": "Chinese",
+   "l2": "English",
+   "words": [
+    {
+     "text": "菲",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.001,
+     "pred": 0,
+     "p_dur": [
+      0.957,
+      0.029,
+      0.014
+     ]
+    },
+    {
+     "text": "西",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.002,
+     "pred": 0,
+     "p_dur": [
+      0.855,
+      0.057,
+      0.088
+     ]
+    },
+    {
+     "text": "凯",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.009,
+     "pred": 0,
+     "p_dur": [
+      0.689,
+      0.109,
+      0.202
+     ]
+    },
+    {
+     "text": "拉",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.005,
+     "pred": 0,
+     "p_dur": [
+      0.663,
+      0.098,
+      0.239
+     ]
+    },
+    {
+     "text": "总",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.001,
+     "pred": 0,
+     "p_dur": [
+      0.957,
+      0.021,
+      0.022
+     ]
+    },
+    {
+     "text": "主",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.002,
+     "pred": 0,
+     "p_dur": [
+      0.942,
+      0.026,
+      0.032
+     ]
+    },
+    {
+     "text": "教",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.0,
+     "pred": 0,
+     "p_dur": [
+      0.916,
+      0.051,
+      0.033
+     ]
+    },
+    {
+     "text": "为",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.019,
+     "pred": 0,
+     "p_dur": [
+      0.924,
+      0.063,
+      0.013
+     ]
+    },
+    {
+     "text": "教",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.0,
+     "pred": 0,
+     "p_dur": [
+      0.857,
+      0.102,
+      0.041
+     ]
+    },
+    {
+     "text": "宗",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.02,
+     "pred": 0,
+     "p_dur": [
+      0.903,
+      0.057,
+      0.041
+     ]
+    },
+    {
+     "text": "祈",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.0,
+     "pred": 0,
+     "p_dur": [
+      0.769,
+      0.162,
+      0.069
+     ]
+    },
+    {
+     "text": "祷，",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.187,
+     "pred": 0,
+     "p_dur": [
+      0.087,
+      0.241,
+      0.672
+     ]
+    },
+    {
+     "text": "好",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.011,
+     "pred": 0,
+     "p_dur": [
+      0.853,
+      0.081,
+      0.066
+     ]
+    },
+    {
+     "text": "感",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.001,
+     "pred": 0,
+     "p_dur": [
+      0.778,
+      0.154,
+      0.068
+     ]
+    },
+    {
+     "text": "人，",
+     "lang": "L1",
+     "y_sw": 1,
+     "y_dur": "1-2",
+     "p": 0.857,
+     "pred": 1,
+     "p_dur": [
+      0.855,
+      0.134,
+      0.011
+     ]
+    },
+    {
+     "text": "you ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.0,
+     "pred": 0,
+     "p_dur": [
+      0.466,
+      0.271,
+      0.263
+     ]
+    },
+    {
+     "text": "know?",
+     "lang": "L2",
+     "y_sw": -1,
+     "y_dur": null
+    }
+   ]
+  },
+  {
+   "strata": "Chinese-English",
+   "label": "with a mistake",
+   "l1": "Chinese",
+   "l2": "English",
+   "words": [
+    {
+     "text": "76",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.022,
+     "pred": 0,
+     "p_dur": [
+      0.598,
+      0.227,
+      0.175
+     ]
+    },
+    {
+     "text": "人 ",
+     "lang": "L1",
+     "y_sw": 1,
+     "y_dur": "7+",
+     "p": 0.003,
+     "pred": 0,
+     "p_dur": [
+      0.896,
+      0.076,
+      0.028
+     ]
+    },
+    {
+     "text": "management ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.728,
+     "pred": 1,
+     "p_dur": [
+      0.247,
+      0.412,
+      0.341
+     ]
+    },
+    {
+     "text": "believes ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.385,
+     "pred": 0,
+     "p_dur": [
+      0.176,
+      0.377,
+      0.447
+     ]
+    },
+    {
+     "text": "that ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.099,
+     "pred": 0,
+     "p_dur": [
+      0.193,
+      0.267,
+      0.539
+     ]
+    },
+    {
+     "text": "changing ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.006,
+     "pred": 0,
+     "p_dur": [
+      0.667,
+      0.192,
+      0.141
+     ]
+    },
+    {
+     "text": "the ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.003,
+     "pred": 0,
+     "p_dur": [
+      0.898,
+      0.069,
+      0.032
+     ]
+    },
+    {
+     "text": "lineup ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.013,
+     "pred": 0,
+     "p_dur": [
+      0.166,
+      0.354,
+      0.48
+     ]
+    },
+    {
+     "text": "will ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.003,
+     "pred": 0,
+     "p_dur": [
+      0.433,
+      0.301,
+      0.266
+     ]
+    },
+    {
+     "text": "help ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.008,
+     "pred": 0,
+     "p_dur": [
+      0.438,
+      0.386,
+      0.176
+     ]
+    },
+    {
+     "text": "them ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.007,
+     "pred": 0,
+     "p_dur": [
+      0.262,
+      0.547,
+      0.191
+     ]
+    },
+    {
+     "text": "regain ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.001,
+     "pred": 0,
+     "p_dur": [
+      0.837,
+      0.149,
+      0.014
+     ]
+    },
+    {
+     "text": "competitiveness ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.025,
+     "pred": 0,
+     "p_dur": [
+      0.235,
+      0.628,
+      0.137
+     ]
+    },
+    {
+     "text": "in ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.004,
+     "pred": 0,
+     "p_dur": [
+      0.939,
+      0.054,
+      0.006
+     ]
+    },
+    {
+     "text": "the ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.002,
+     "pred": 0,
+     "p_dur": [
+      0.98,
+      0.017,
+      0.003
+     ]
+    },
+    {
+     "text": "league.",
+     "lang": "L2",
+     "y_sw": -1,
+     "y_dur": null
+    }
+   ]
+  },
+  {
+   "strata": "French-English",
+   "label": "all switches right",
+   "l1": "French",
+   "l2": "English",
+   "words": [
+    {
+     "text": "Le ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.05,
+     "pred": 0,
+     "p_dur": [
+      0.937,
+      0.049,
+      0.014
+     ]
+    },
+    {
+     "text": "PSG ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.317,
+     "pred": 0,
+     "p_dur": [
+      0.978,
+      0.013,
+      0.009
+     ]
+    },
+    {
+     "text": "est ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.012,
+     "pred": 0,
+     "p_dur": [
+      0.76,
+      0.128,
+      0.113
+     ]
+    },
+    {
+     "text": "qualifié ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.003,
+     "pred": 0,
+     "p_dur": [
+      0.671,
+      0.244,
+      0.085
+     ]
+    },
+    {
+     "text": "pour ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.002,
+     "pred": 0,
+     "p_dur": [
+      0.6,
+      0.309,
+      0.092
+     ]
+    },
+    {
+     "text": "les ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.031,
+     "pred": 0,
+     "p_dur": [
+      0.684,
+      0.137,
+      0.179
+     ]
+    },
+    {
+     "text": "quarts ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.006,
+     "pred": 0,
+     "p_dur": [
+      0.592,
+      0.236,
+      0.172
+     ]
+    },
+    {
+     "text": "de ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.017,
+     "pred": 0,
+     "p_dur": [
+      0.844,
+      0.053,
+      0.103
+     ]
+    },
+    {
+     "text": "finale ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.011,
+     "pred": 0,
+     "p_dur": [
+      0.46,
+      0.32,
+      0.22
+     ]
+    },
+    {
+     "text": "de ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.044,
+     "pred": 0,
+     "p_dur": [
+      0.268,
+      0.196,
+      0.536
+     ]
+    },
+    {
+     "text": "la ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.177,
+     "pred": 0,
+     "p_dur": [
+      0.221,
+      0.128,
+      0.651
+     ]
+    },
+    {
+     "text": "Coupe ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.049,
+     "pred": 0,
+     "p_dur": [
+      0.743,
+      0.081,
+      0.177
+     ]
+    },
+    {
+     "text": "de ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.014,
+     "pred": 0,
+     "p_dur": [
+      0.484,
+      0.059,
+      0.456
+     ]
+    },
+    {
+     "text": "France. ",
+     "lang": "L1",
+     "y_sw": 1,
+     "y_dur": "3-6",
+     "p": 0.955,
+     "pred": 1,
+     "p_dur": [
+      0.036,
+      0.164,
+      0.801
+     ]
+    },
+    {
+     "text": "It's ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.0,
+     "pred": 0,
+     "p_dur": [
+      0.894,
+      0.054,
+      0.052
+     ]
+    },
+    {
+     "text": "a ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.003,
+     "pred": 0,
+     "p_dur": [
+      0.892,
+      0.06,
+      0.048
+     ]
+    },
+    {
+     "text": "great ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.003,
+     "pred": 0,
+     "p_dur": [
+      0.933,
+      0.034,
+      0.033
+     ]
+    },
+    {
+     "text": "achievement ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.025,
+     "pred": 0,
+     "p_dur": [
+      0.288,
+      0.4,
+      0.313
+     ]
+    },
+    {
+     "text": "for ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.033,
+     "pred": 0,
+     "p_dur": [
+      0.826,
+      0.099,
+      0.075
+     ]
+    },
+    {
+     "text": "them.",
+     "lang": "L2",
+     "y_sw": -1,
+     "y_dur": null
+    }
+   ]
+  },
+  {
+   "strata": "French-English",
+   "label": "with a mistake",
+   "l1": "French",
+   "l2": "English",
+   "words": [
+    {
+     "text": "Steven ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.05,
+     "pred": 0,
+     "p_dur": [
+      0.263,
+      0.233,
+      0.503
+     ]
+    },
+    {
+     "text": "Soderbergh ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.607,
+     "pred": 1,
+     "p_dur": [
+      0.145,
+      0.368,
+      0.486
+     ]
+    },
+    {
+     "text": "a ",
+     "lang": "L2",
+     "y_sw": 1,
+     "y_dur": "7+",
+     "p": 0.91,
+     "pred": 1,
+     "p_dur": [
+      0.034,
+      0.398,
+      0.568
+     ]
+    },
+    {
+     "text": "encore ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.04,
+     "pred": 0,
+     "p_dur": [
+      0.392,
+      0.462,
+      0.146
+     ]
+    },
+    {
+     "text": "une ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.028,
+     "pred": 0,
+     "p_dur": [
+      0.827,
+      0.131,
+      0.042
+     ]
+    },
+    {
+     "text": "fois ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.037,
+     "pred": 0,
+     "p_dur": [
+      0.612,
+      0.319,
+      0.07
+     ]
+    },
+    {
+     "text": "prouvé ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.001,
+     "pred": 0,
+     "p_dur": [
+      0.212,
+      0.514,
+      0.274
+     ]
+    },
+    {
+     "text": "qu'il ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.114,
+     "pred": 0,
+     "p_dur": [
+      0.892,
+      0.089,
+      0.02
+     ]
+    },
+    {
+     "text": "est ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.029,
+     "pred": 0,
+     "p_dur": [
+      0.476,
+      0.361,
+      0.163
+     ]
+    },
+    {
+     "text": "un ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.038,
+     "pred": 0,
+     "p_dur": [
+      0.768,
+      0.149,
+      0.084
+     ]
+    },
+    {
+     "text": "maître ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.023,
+     "pred": 0,
+     "p_dur": [
+      0.613,
+      0.271,
+      0.116
+     ]
+    },
+    {
+     "text": "du ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.11,
+     "pred": 0,
+     "p_dur": [
+      0.69,
+      0.203,
+      0.108
+     ]
+    },
+    {
+     "text": "suspense. ",
+     "lang": "L1",
+     "y_sw": 1,
+     "y_dur": "3-6",
+     "p": 0.933,
+     "pred": 1,
+     "p_dur": [
+      0.058,
+      0.19,
+      0.752
+     ]
+    },
+    {
+     "text": "His ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.005,
+     "pred": 0,
+     "p_dur": [
+      0.918,
+      0.045,
+      0.037
+     ]
+    },
+    {
+     "text": "direction ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.046,
+     "pred": 0,
+     "p_dur": [
+      0.26,
+      0.373,
+      0.367
+     ]
+    },
+    {
+     "text": "in ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.04,
+     "pred": 0,
+     "p_dur": [
+      0.874,
+      0.084,
+      0.042
+     ]
+    },
+    {
+     "text": "this ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.004,
+     "pred": 0,
+     "p_dur": [
+      0.938,
+      0.037,
+      0.025
+     ]
+    },
+    {
+     "text": "movie ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.017,
+     "pred": 0,
+     "p_dur": [
+      0.195,
+      0.373,
+      0.431
+     ]
+    },
+    {
+     "text": "is ",
+     "lang": "L2",
+     "y_sw": 1,
+     "y_dur": "1-2",
+     "p": 0.004,
+     "pred": 0,
+     "p_dur": [
+      0.717,
+      0.205,
+      0.078
+     ]
+    },
+    {
+     "text": "impeccable.",
+     "lang": "L1",
+     "y_sw": -1,
+     "y_dur": null
+    }
+   ]
+  },
+  {
+   "strata": "German-English",
+   "label": "all switches right",
+   "l1": "German",
+   "l2": "English",
+   "words": [
+    {
+     "text": "So ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.053,
+     "pred": 0,
+     "p_dur": [
+      0.227,
+      0.299,
+      0.474
+     ]
+    },
+    {
+     "text": "schockierend, ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.152,
+     "pred": 0,
+     "p_dur": [
+      0.803,
+      0.104,
+      0.093
+     ]
+    },
+    {
+     "text": "wie ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.011,
+     "pred": 0,
+     "p_dur": [
+      0.841,
+      0.077,
+      0.082
+     ]
+    },
+    {
+     "text": "manche ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.015,
+     "pred": 0,
+     "p_dur": [
+      0.918,
+      0.052,
+      0.03
+     ]
+    },
+    {
+     "text": "Menschen ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.007,
+     "pred": 0,
+     "p_dur": [
+      0.604,
+      0.264,
+      0.132
+     ]
+    },
+    {
+     "text": "handeln ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.017,
+     "pred": 0,
+     "p_dur": [
+      0.222,
+      0.582,
+      0.196
+     ]
+    },
+    {
+     "text": "können, ",
+     "lang": "L1",
+     "y_sw": 1,
+     "y_dur": "1-2",
+     "p": 0.684,
+     "pred": 1,
+     "p_dur": [
+      0.601,
+      0.254,
+      0.146
+     ]
+    },
+    {
+     "text": "right?",
+     "lang": "L2",
+     "y_sw": -1,
+     "y_dur": null
+    }
+   ]
+  },
+  {
+   "strata": "German-English",
+   "label": "with a mistake",
+   "l1": "German",
+   "l2": "English",
+   "words": [
+    {
+     "text": "Obwohl ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.037,
+     "pred": 0,
+     "p_dur": [
+      0.914,
+      0.054,
+      0.033
+     ]
+    },
+    {
+     "text": "Disorazol ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.147,
+     "pred": 0,
+     "p_dur": [
+      0.119,
+      0.307,
+      0.574
+     ]
+    },
+    {
+     "text": "Z",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.085,
+     "pred": 0,
+     "p_dur": [
+      0.198,
+      0.363,
+      0.439
+     ]
+    },
+    {
+     "text": "1 ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.228,
+     "pred": 0,
+     "p_dur": [
+      0.118,
+      0.325,
+      0.556
+     ]
+    },
+    {
+     "text": "eine ",
+     "lang": "L1",
+     "y_sw": 1,
+     "y_dur": "1-2",
+     "p": 0.032,
+     "pred": 0,
+     "p_dur": [
+      0.902,
+      0.073,
+      0.025
+     ]
+    },
+    {
+     "text": "aggressive ",
+     "lang": "L2",
+     "y_sw": 1,
+     "y_dur": "7+",
+     "p": 0.22,
+     "pred": 0,
+     "p_dur": [
+      0.47,
+      0.319,
+      0.211
+     ]
+    },
+    {
+     "text": "Substanz ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.013,
+     "pred": 0,
+     "p_dur": [
+      0.876,
+      0.059,
+      0.065
+     ]
+    },
+    {
+     "text": "ist, ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.285,
+     "pred": 0,
+     "p_dur": [
+      0.062,
+      0.265,
+      0.673
+     ]
+    },
+    {
+     "text": "könnte ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.027,
+     "pred": 0,
+     "p_dur": [
+      0.249,
+      0.253,
+      0.498
+     ]
+    },
+    {
+     "text": "es ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.029,
+     "pred": 0,
+     "p_dur": [
+      0.369,
+      0.371,
+      0.26
+     ]
+    },
+    {
+     "text": "in ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.017,
+     "pred": 0,
+     "p_dur": [
+      0.778,
+      0.153,
+      0.069
+     ]
+    },
+    {
+     "text": "der ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.032,
+     "pred": 0,
+     "p_dur": [
+      0.91,
+      0.063,
+      0.027
+     ]
+    },
+    {
+     "text": "Zukunft ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.03,
+     "pred": 0,
+     "p_dur": [
+      0.683,
+      0.242,
+      0.075
+     ]
+    },
+    {
+     "text": "eine ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.05,
+     "pred": 0,
+     "p_dur": [
+      0.92,
+      0.067,
+      0.013
+     ]
+    },
+    {
+     "text": "wichtige ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.064,
+     "pred": 0,
+     "p_dur": [
+      0.924,
+      0.056,
+      0.021
+     ]
+    },
+    {
+     "text": "Rolle ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.002,
+     "pred": 0,
+     "p_dur": [
+      0.941,
+      0.044,
+      0.015
+     ]
+    },
+    {
+     "text": "in ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.032,
+     "pred": 0,
+     "p_dur": [
+      0.889,
+      0.09,
+      0.02
+     ]
+    },
+    {
+     "text": "der ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.046,
+     "pred": 0,
+     "p_dur": [
+      0.936,
+      0.05,
+      0.014
+     ]
+    },
+    {
+     "text": "Krebstherapie ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.006,
+     "pred": 0,
+     "p_dur": [
+      0.983,
+      0.012,
+      0.005
+     ]
+    },
+    {
+     "text": "spielen.",
+     "lang": "L1",
+     "y_sw": -1,
+     "y_dur": null
+    }
+   ]
+  },
+  {
+   "strata": "German-French",
+   "label": "all switches right",
+   "l1": "German",
+   "l2": "French",
+   "words": [
+    {
+     "text": "Das ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.062,
+     "pred": 0,
+     "p_dur": [
+      0.97,
+      0.026,
+      0.004
+     ]
+    },
+    {
+     "text": "ist ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.036,
+     "pred": 0,
+     "p_dur": [
+      0.715,
+      0.185,
+      0.1
+     ]
+    },
+    {
+     "text": "ein ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.059,
+     "pred": 0,
+     "p_dur": [
+      0.842,
+      0.107,
+      0.051
+     ]
+    },
+    {
+     "text": "spannender ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.05,
+     "pred": 0,
+     "p_dur": [
+      0.826,
+      0.094,
+      0.08
+     ]
+    },
+    {
+     "text": "Artikel ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.018,
+     "pred": 0,
+     "p_dur": [
+      0.603,
+      0.233,
+      0.164
+     ]
+    },
+    {
+     "text": "über ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.028,
+     "pred": 0,
+     "p_dur": [
+      0.819,
+      0.123,
+      0.058
+     ]
+    },
+    {
+     "text": "IQ-Test, ",
+     "lang": "L1",
+     "y_sw": 1,
+     "y_dur": "1-2",
+     "p": 0.562,
+     "pred": 1,
+     "p_dur": [
+      0.681,
+      0.2,
+      0.119
+     ]
+    },
+    {
+     "text": "vous ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.006,
+     "pred": 0,
+     "p_dur": [
+      0.843,
+      0.14,
+      0.017
+     ]
+    },
+    {
+     "text": "savez ?",
+     "lang": "L2",
+     "y_sw": -1,
+     "y_dur": null
+    }
+   ]
+  },
+  {
+   "strata": "German-French",
+   "label": "with a mistake",
+   "l1": "German",
+   "l2": "French",
+   "words": [
+    {
+     "text": "Meine ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.015,
+     "pred": 0,
+     "p_dur": [
+      0.971,
+      0.021,
+      0.008
+     ]
+    },
+    {
+     "text": "Tochter ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.003,
+     "pred": 0,
+     "p_dur": [
+      0.671,
+      0.147,
+      0.182
+     ]
+    },
+    {
+     "text": "hat ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.003,
+     "pred": 0,
+     "p_dur": [
+      0.568,
+      0.218,
+      0.214
+     ]
+    },
+    {
+     "text": "solche ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.027,
+     "pred": 0,
+     "p_dur": [
+      0.935,
+      0.045,
+      0.021
+     ]
+    },
+    {
+     "text": "Events ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.643,
+     "pred": 1,
+     "p_dur": [
+      0.482,
+      0.35,
+      0.168
+     ]
+    },
+    {
+     "text": "immer ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.004,
+     "pred": 0,
+     "p_dur": [
+      0.888,
+      0.08,
+      0.031
+     ]
+    },
+    {
+     "text": "geliebt, ",
+     "lang": "L1",
+     "y_sw": 1,
+     "y_dur": "3-6",
+     "p": 0.803,
+     "pred": 1,
+     "p_dur": [
+      0.699,
+      0.172,
+      0.129
+     ]
+    },
+    {
+     "text": "tu ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.003,
+     "pred": 0,
+     "p_dur": [
+      0.822,
+      0.136,
+      0.042
+     ]
+    },
+    {
+     "text": "te ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.007,
+     "pred": 0,
+     "p_dur": [
+      0.873,
+      0.091,
+      0.035
+     ]
+    },
+    {
+     "text": "rappelles?",
+     "lang": "L2",
+     "y_sw": -1,
+     "y_dur": null
+    }
+   ]
+  },
+  {
+   "strata": "Hindi-English (Devanagari)",
+   "label": "all switches right",
+   "l1": "Hindi",
+   "l2": "English",
+   "words": [
+    {
+     "text": "बहुत ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.078,
+     "pred": 0,
+     "p_dur": [
+      0.993,
+      0.005,
+      0.001
+     ]
+    },
+    {
+     "text": "सारे ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.302,
+     "pred": 0,
+     "p_dur": [
+      0.97,
+      0.027,
+      0.003
+     ]
+    },
+    {
+     "text": "लोग ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.14,
+     "pred": 0,
+     "p_dur": [
+      0.94,
+      0.054,
+      0.006
+     ]
+    },
+    {
+     "text": "इस ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.157,
+     "pred": 0,
+     "p_dur": [
+      0.901,
+      0.092,
+      0.007
+     ]
+    },
+    {
+     "text": "मामले ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.002,
+     "pred": 0,
+     "p_dur": [
+      0.93,
+      0.061,
+      0.009
+     ]
+    },
+    {
+     "text": "पर ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.036,
+     "pred": 0,
+     "p_dur": [
+      0.979,
+      0.019,
+      0.002
+     ]
+    },
+    {
+     "text": "अपनी ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.077,
+     "pred": 0,
+     "p_dur": [
+      0.969,
+      0.026,
+      0.005
+     ]
+    },
+    {
+     "text": "राय ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.002,
+     "pred": 0,
+     "p_dur": [
+      0.976,
+      0.018,
+      0.005
+     ]
+    },
+    {
+     "text": "दे ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.002,
+     "pred": 0,
+     "p_dur": [
+      0.717,
+      0.167,
+      0.115
+     ]
+    },
+    {
+     "text": "रहे ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.0,
+     "pred": 0,
+     "p_dur": [
+      0.426,
+      0.258,
+      0.316
+     ]
+    },
+    {
+     "text": "हैं, ",
+     "lang": "L1",
+     "y_sw": 1,
+     "y_dur": "1-2",
+     "p": 0.961,
+     "pred": 1,
+     "p_dur": [
+      0.805,
+      0.112,
+      0.083
+     ]
+    },
+    {
+     "text": "obviously!",
+     "lang": "L2",
+     "y_sw": -1,
+     "y_dur": null
+    }
+   ]
+  },
+  {
+   "strata": "Hindi-English (Devanagari)",
+   "label": "with a mistake",
+   "l1": "Hindi",
+   "l2": "English",
+   "words": [
+    {
+     "text": "launch ",
+     "lang": "L2",
+     "y_sw": 1,
+     "y_dur": "3-6",
+     "p": 0.664,
+     "pred": 1,
+     "p_dur": [
+      0.506,
+      0.423,
+      0.071
+     ]
+    },
+    {
+     "text": "के ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.067,
+     "pred": 0,
+     "p_dur": [
+      0.93,
+      0.061,
+      0.009
+     ]
+    },
+    {
+     "text": "बाद ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.25,
+     "pred": 0,
+     "p_dur": [
+      0.912,
+      0.079,
+      0.009
+     ]
+    },
+    {
+     "text": "उन्होंने ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.302,
+     "pred": 0,
+     "p_dur": [
+      0.858,
+      0.131,
+      0.011
+     ]
+    },
+    {
+     "text": "कहा, \"",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.719,
+     "pred": 1,
+     "p_dur": [
+      0.225,
+      0.317,
+      0.459
+     ]
+    },
+    {
+     "text": "देखो, ",
+     "lang": "L1",
+     "y_sw": 1,
+     "y_dur": "1-2",
+     "p": 0.467,
+     "pred": 1,
+     "p_dur": [
+      0.599,
+      0.241,
+      0.16
+     ]
+    },
+    {
+     "text": "technology ",
+     "lang": "L2",
+     "y_sw": 1,
+     "y_dur": "1-2",
+     "p": 0.692,
+     "pred": 1,
+     "p_dur": [
+      0.557,
+      0.363,
+      0.08
+     ]
+    },
+    {
+     "text": "के ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.118,
+     "pred": 0,
+     "p_dur": [
+      0.938,
+      0.055,
+      0.007
+     ]
+    },
+    {
+     "text": "ये ",
+     "lang": "L1",
+     "y_sw": 1,
+     "y_dur": "1-2",
+     "p": 0.397,
+     "pred": 1,
+     "p_dur": [
+      0.955,
+      0.04,
+      0.005
+     ]
+    },
+    {
+     "text": "advancements ",
+     "lang": "L2",
+     "y_sw": 1,
+     "y_dur": "1-2",
+     "p": 0.878,
+     "pred": 1,
+     "p_dur": [
+      0.654,
+      0.321,
+      0.025
+     ]
+    },
+    {
+     "text": "हमें ",
+     "lang": "L1",
+     "y_sw": 1,
+     "y_dur": "1-2",
+     "p": 0.52,
+     "pred": 1,
+     "p_dur": [
+      0.969,
+      0.029,
+      0.001
+     ]
+    },
+    {
+     "text": "inspire ",
+     "lang": "L2",
+     "y_sw": 1,
+     "y_dur": "1-2",
+     "p": 0.99,
+     "pred": 1,
+     "p_dur": [
+      0.678,
+      0.309,
+      0.013
+     ]
+    },
+    {
+     "text": "करते ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.003,
+     "pred": 0,
+     "p_dur": [
+      0.862,
+      0.119,
+      0.019
+     ]
+    },
+    {
+     "text": "हैं ",
+     "lang": "L1",
+     "y_sw": 1,
+     "y_dur": "7+",
+     "p": 0.154,
+     "pred": 0,
+     "p_dur": [
+      0.218,
+      0.665,
+      0.117
+     ]
+    },
+    {
+     "text": "to ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.008,
+     "pred": 0,
+     "p_dur": [
+      0.717,
+      0.231,
+      0.052
+     ]
+    },
+    {
+     "text": "keep ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.003,
+     "pred": 0,
+     "p_dur": [
+      0.841,
+      0.143,
+      0.016
+     ]
+    },
+    {
+     "text": "learning, ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.206,
+     "pred": 0,
+     "p_dur": [
+      0.421,
+      0.509,
+      0.07
+     ]
+    },
+    {
+     "text": "no ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.005,
+     "pred": 0,
+     "p_dur": [
+      0.805,
+      0.181,
+      0.014
+     ]
+    },
+    {
+     "text": "matter ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.008,
+     "pred": 0,
+     "p_dur": [
+      0.754,
+      0.231,
+      0.015
+     ]
+    },
+    {
+     "text": "our ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.005,
+     "pred": 0,
+     "p_dur": [
+      0.975,
+      0.022,
+      0.003
+     ]
+    },
+    {
+     "text": "age.\"",
+     "lang": "L2",
+     "y_sw": -1,
+     "y_dur": null
+    }
+   ]
+  },
+  {
+   "strata": "Hindi-English (romanized)",
+   "label": "all switches right",
+   "l1": "Hindi",
+   "l2": "English",
+   "words": [
+    {
+     "text": "Doctor ",
+     "lang": "L2",
+     "y_sw": 1,
+     "y_dur": "3-6",
+     "p": 0.839,
+     "pred": 1,
+     "p_dur": [
+      0.379,
+      0.509,
+      0.111
+     ]
+    },
+    {
+     "text": "ne ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.284,
+     "pred": 0,
+     "p_dur": [
+      0.915,
+      0.081,
+      0.004
+     ]
+    },
+    {
+     "text": "mujhe ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.195,
+     "pred": 0,
+     "p_dur": [
+      0.948,
+      0.049,
+      0.004
+     ]
+    },
+    {
+     "text": "samjhaya ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.037,
+     "pred": 0,
+     "p_dur": [
+      0.732,
+      0.205,
+      0.063
+     ]
+    },
+    {
+     "text": "tha, ",
+     "lang": "L1",
+     "y_sw": 1,
+     "y_dur": "3-6",
+     "p": 0.786,
+     "pred": 1,
+     "p_dur": [
+      0.634,
+      0.177,
+      0.189
+     ]
+    },
+    {
+     "text": "by ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.002,
+     "pred": 0,
+     "p_dur": [
+      0.875,
+      0.099,
+      0.027
+     ]
+    },
+    {
+     "text": "the ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.005,
+     "pred": 0,
+     "p_dur": [
+      0.906,
+      0.07,
+      0.024
+     ]
+    },
+    {
+     "text": "way.",
+     "lang": "L2",
+     "y_sw": -1,
+     "y_dur": null
+    }
+   ]
+  },
+  {
+   "strata": "Hindi-English (romanized)",
+   "label": "with a mistake",
+   "l1": "Hindi",
+   "l2": "English",
+   "words": [
+    {
+     "text": "Yeh ",
+     "lang": "L1",
+     "y_sw": 1,
+     "y_dur": "1-2",
+     "p": 0.679,
+     "pred": 1,
+     "p_dur": [
+      0.851,
+      0.138,
+      0.011
+     ]
+    },
+    {
+     "text": "situation ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.746,
+     "pred": 1,
+     "p_dur": [
+      0.593,
+      0.359,
+      0.048
+     ]
+    },
+    {
+     "text": "investors ",
+     "lang": "L2",
+     "y_sw": 1,
+     "y_dur": "3-6",
+     "p": 0.916,
+     "pred": 1,
+     "p_dur": [
+      0.539,
+      0.435,
+      0.026
+     ]
+    },
+    {
+     "text": "ke ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.177,
+     "pred": 0,
+     "p_dur": [
+      0.946,
+      0.05,
+      0.004
+     ]
+    },
+    {
+     "text": "liye ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.396,
+     "pred": 1,
+     "p_dur": [
+      0.9,
+      0.093,
+      0.007
+     ]
+    },
+    {
+     "text": "thoda ",
+     "lang": "L1",
+     "y_sw": 1,
+     "y_dur": "1-2",
+     "p": 0.802,
+     "pred": 1,
+     "p_dur": [
+      0.98,
+      0.018,
+      0.002
+     ]
+    },
+    {
+     "text": "concerning ",
+     "lang": "L2",
+     "y_sw": 1,
+     "y_dur": "3-6",
+     "p": 0.976,
+     "pred": 1,
+     "p_dur": [
+      0.805,
+      0.19,
+      0.005
+     ]
+    },
+    {
+     "text": "ho ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.004,
+     "pred": 0,
+     "p_dur": [
+      0.638,
+      0.309,
+      0.054
+     ]
+    },
+    {
+     "text": "sakti ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.001,
+     "pred": 0,
+     "p_dur": [
+      0.793,
+      0.145,
+      0.062
+     ]
+    },
+    {
+     "text": "hai, ",
+     "lang": "L1",
+     "y_sw": 1,
+     "y_dur": "1-2",
+     "p": 0.943,
+     "pred": 1,
+     "p_dur": [
+      0.722,
+      0.137,
+      0.141
+     ]
+    },
+    {
+     "text": "but ",
+     "lang": "L2",
+     "y_sw": 1,
+     "y_dur": "1-2",
+     "p": 0.044,
+     "pred": 0,
+     "p_dur": [
+      0.705,
+      0.234,
+      0.062
+     ]
+    },
+    {
+     "text": "agar ",
+     "lang": "L1",
+     "y_sw": 1,
+     "y_dur": "1-2",
+     "p": 0.442,
+     "pred": 1,
+     "p_dur": [
+      0.88,
+      0.108,
+      0.013
+     ]
+    },
+    {
+     "text": "proper ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.095,
+     "pred": 0,
+     "p_dur": [
+      0.898,
+      0.094,
+      0.008
+     ]
+    },
+    {
+     "text": "strategy ",
+     "lang": "L2",
+     "y_sw": 1,
+     "y_dur": "3-6",
+     "p": 0.506,
+     "pred": 1,
+     "p_dur": [
+      0.726,
+      0.259,
+      0.015
+     ]
+    },
+    {
+     "text": "banayi ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.232,
+     "pred": 0,
+     "p_dur": [
+      0.712,
+      0.194,
+      0.094
+     ]
+    },
+    {
+     "text": "jaye ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.3,
+     "pred": 0,
+     "p_dur": [
+      0.429,
+      0.343,
+      0.228
+     ]
+    },
+    {
+     "text": "toh ",
+     "lang": "L1",
+     "y_sw": 1,
+     "y_dur": "1-2",
+     "p": 0.397,
+     "pred": 1,
+     "p_dur": [
+      0.733,
+      0.205,
+      0.063
+     ]
+    },
+    {
+     "text": "recovery ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.65,
+     "pred": 1,
+     "p_dur": [
+      0.677,
+      0.317,
+      0.006
+     ]
+    },
+    {
+     "text": "possible ",
+     "lang": "L2",
+     "y_sw": 1,
+     "y_dur": "1-2",
+     "p": 0.949,
+     "pred": 1,
+     "p_dur": [
+      0.755,
+      0.242,
+      0.003
+     ]
+    },
+    {
+     "text": "hai.",
+     "lang": "L1",
+     "y_sw": -1,
+     "y_dur": null
+    }
+   ]
+  },
+  {
+   "strata": "Italian-English",
+   "label": "all switches right",
+   "l1": "Italian",
+   "l2": "English",
+   "words": [
+    {
+     "text": "Molti ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.01,
+     "pred": 0,
+     "p_dur": [
+      0.943,
+      0.026,
+      0.031
+     ]
+    },
+    {
+     "text": "giovani ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.004,
+     "pred": 0,
+     "p_dur": [
+      0.623,
+      0.119,
+      0.258
+     ]
+    },
+    {
+     "text": "detenuti ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.004,
+     "pred": 0,
+     "p_dur": [
+      0.295,
+      0.244,
+      0.46
+     ]
+    },
+    {
+     "text": "avevano ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.003,
+     "pred": 0,
+     "p_dur": [
+      0.606,
+      0.213,
+      0.18
+     ]
+    },
+    {
+     "text": "espresso ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.003,
+     "pred": 0,
+     "p_dur": [
+      0.774,
+      0.12,
+      0.107
+     ]
+    },
+    {
+     "text": "frustrazione ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.002,
+     "pred": 0,
+     "p_dur": [
+      0.092,
+      0.311,
+      0.598
+     ]
+    },
+    {
+     "text": "per ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.005,
+     "pred": 0,
+     "p_dur": [
+      0.383,
+      0.286,
+      0.331
+     ]
+    },
+    {
+     "text": "la ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.006,
+     "pred": 0,
+     "p_dur": [
+      0.553,
+      0.169,
+      0.278
+     ]
+    },
+    {
+     "text": "situazione, ",
+     "lang": "L1",
+     "y_sw": 1,
+     "y_dur": "7+",
+     "p": 0.782,
+     "pred": 1,
+     "p_dur": [
+      0.523,
+      0.142,
+      0.335
+     ]
+    },
+    {
+     "text": "and ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.001,
+     "pred": 0,
+     "p_dur": [
+      0.287,
+      0.278,
+      0.435
+     ]
+    },
+    {
+     "text": "this ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.001,
+     "pred": 0,
+     "p_dur": [
+      0.632,
+      0.141,
+      0.226
+     ]
+    },
+    {
+     "text": "latest ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.01,
+     "pred": 0,
+     "p_dur": [
+      0.749,
+      0.153,
+      0.098
+     ]
+    },
+    {
+     "text": "fire ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.02,
+     "pred": 0,
+     "p_dur": [
+      0.169,
+      0.424,
+      0.407
+     ]
+    },
+    {
+     "text": "was ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.001,
+     "pred": 0,
+     "p_dur": [
+      0.509,
+      0.381,
+      0.109
+     ]
+    },
+    {
+     "text": "a ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.003,
+     "pred": 0,
+     "p_dur": [
+      0.777,
+      0.183,
+      0.04
+     ]
+    },
+    {
+     "text": "clear ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.001,
+     "pred": 0,
+     "p_dur": [
+      0.828,
+      0.15,
+      0.023
+     ]
+    },
+    {
+     "text": "signal ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.021,
+     "pred": 0,
+     "p_dur": [
+      0.097,
+      0.642,
+      0.26
+     ]
+    },
+    {
+     "text": "of ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.003,
+     "pred": 0,
+     "p_dur": [
+      0.681,
+      0.271,
+      0.048
+     ]
+    },
+    {
+     "text": "their ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.003,
+     "pred": 0,
+     "p_dur": [
+      0.893,
+      0.091,
+      0.016
+     ]
+    },
+    {
+     "text": "desperation.",
+     "lang": "L2",
+     "y_sw": -1,
+     "y_dur": null
+    }
+   ]
+  },
+  {
+   "strata": "Italian-English",
+   "label": "with a mistake",
+   "l1": "Italian",
+   "l2": "English",
+   "words": [
+    {
+     "text": "Il ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.21,
+     "pred": 0,
+     "p_dur": [
+      0.994,
+      0.005,
+      0.001
+     ]
+    },
+    {
+     "text": "quartiere ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.062,
+     "pred": 0,
+     "p_dur": [
+      0.965,
+      0.014,
+      0.022
+     ]
+    },
+    {
+     "text": "di ",
+     "lang": "L1",
+     "y_sw": 1,
+     "y_dur": "1-2",
+     "p": 0.136,
+     "pred": 0,
+     "p_dur": [
+      0.927,
+      0.044,
+      0.029
+     ]
+    },
+    {
+     "text": "Pacific ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.342,
+     "pred": 0,
+     "p_dur": [
+      0.248,
+      0.347,
+      0.405
+     ]
+    },
+    {
+     "text": "Palisades ",
+     "lang": "L2",
+     "y_sw": 1,
+     "y_dur": "3-6",
+     "p": 0.854,
+     "pred": 1,
+     "p_dur": [
+      0.072,
+      0.299,
+      0.629
+     ]
+    },
+    {
+     "text": "affronterà ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.014,
+     "pred": 0,
+     "p_dur": [
+      0.524,
+      0.268,
+      0.208
+     ]
+    },
+    {
+     "text": "nuovi ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.014,
+     "pred": 0,
+     "p_dur": [
+      0.886,
+      0.064,
+      0.051
+     ]
+    },
+    {
+     "text": "incendi ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.043,
+     "pred": 0,
+     "p_dur": [
+      0.36,
+      0.347,
+      0.293
+     ]
+    },
+    {
+     "text": "presto, ",
+     "lang": "L1",
+     "y_sw": 1,
+     "y_dur": "1-2",
+     "p": 0.833,
+     "pred": 1,
+     "p_dur": [
+      0.787,
+      0.07,
+      0.142
+     ]
+    },
+    {
+     "text": "you ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.0,
+     "pred": 0,
+     "p_dur": [
+      0.986,
+      0.013,
+      0.002
+     ]
+    },
+    {
+     "text": "know?",
+     "lang": "L2",
+     "y_sw": -1,
+     "y_dur": null
+    }
+   ]
+  },
+  {
+   "strata": "Japanese-English",
+   "label": "all switches right",
+   "l1": "Japanese",
+   "l2": "English",
+   "words": [
+    {
+     "text": "4",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.016,
+     "pred": 0,
+     "p_dur": [
+      0.736,
+      0.127,
+      0.138
+     ]
+    },
+    {
+     "text": "月",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.002,
+     "pred": 0,
+     "p_dur": [
+      0.925,
+      0.058,
+      0.018
+     ]
+    },
+    {
+     "text": "後",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.001,
+     "pred": 0,
+     "p_dur": [
+      0.945,
+      0.042,
+      0.013
+     ]
+    },
+    {
+     "text": "半",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.003,
+     "pred": 0,
+     "p_dur": [
+      0.965,
+      0.027,
+      0.008
+     ]
+    },
+    {
+     "text": "には",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.077,
+     "pred": 0,
+     "p_dur": [
+      0.891,
+      0.096,
+      0.013
+     ]
+    },
+    {
+     "text": "初",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.002,
+     "pred": 0,
+     "p_dur": [
+      0.961,
+      0.037,
+      0.002
+     ]
+    },
+    {
+     "text": "夏",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.002,
+     "pred": 0,
+     "p_dur": [
+      0.952,
+      0.042,
+      0.006
+     ]
+    },
+    {
+     "text": "のような",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.009,
+     "pred": 0,
+     "p_dur": [
+      0.955,
+      0.043,
+      0.002
+     ]
+    },
+    {
+     "text": "天",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.0,
+     "pred": 0,
+     "p_dur": [
+      0.734,
+      0.157,
+      0.11
+     ]
+    },
+    {
+     "text": "気",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.0,
+     "pred": 0,
+     "p_dur": [
+      0.794,
+      0.179,
+      0.027
+     ]
+    },
+    {
+     "text": "になった。 ",
+     "lang": "L1",
+     "y_sw": 1,
+     "y_dur": "7+",
+     "p": 0.977,
+     "pred": 1,
+     "p_dur": [
+      0.006,
+      0.049,
+      0.945
+     ]
+    },
+    {
+     "text": "The ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.0,
+     "pred": 0,
+     "p_dur": [
+      0.892,
+      0.057,
+      0.051
+     ]
+    },
+    {
+     "text": "warm ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.0,
+     "pred": 0,
+     "p_dur": [
+      0.837,
+      0.058,
+      0.104
+     ]
+    },
+    {
+     "text": "weather ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.0,
+     "pred": 0,
+     "p_dur": [
+      0.253,
+      0.194,
+      0.553
+     ]
+    },
+    {
+     "text": "made ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.0,
+     "pred": 0,
+     "p_dur": [
+      0.84,
+      0.082,
+      0.078
+     ]
+    },
+    {
+     "text": "everyone ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.0,
+     "pred": 0,
+     "p_dur": [
+      0.663,
+      0.212,
+      0.125
+     ]
+    },
+    {
+     "text": "feel ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.0,
+     "pred": 0,
+     "p_dur": [
+      0.414,
+      0.397,
+      0.19
+     ]
+    },
+    {
+     "text": "like ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.001,
+     "pred": 0,
+     "p_dur": [
+      0.606,
+      0.191,
+      0.203
+     ]
+    },
+    {
+     "text": "summer ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.0,
+     "pred": 0,
+     "p_dur": [
+      0.281,
+      0.534,
+      0.185
+     ]
+    },
+    {
+     "text": "was ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.0,
+     "pred": 0,
+     "p_dur": [
+      0.82,
+      0.159,
+      0.022
+     ]
+    },
+    {
+     "text": "coming ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.0,
+     "pred": 0,
+     "p_dur": [
+      0.552,
+      0.343,
+      0.105
+     ]
+    },
+    {
+     "text": "soon.",
+     "lang": "L2",
+     "y_sw": -1,
+     "y_dur": null
+    }
+   ]
+  },
+  {
+   "strata": "Japanese-English",
+   "label": "with a mistake",
+   "l1": "Japanese",
+   "l2": "English",
+   "words": [
+    {
+     "text": "ベンフィカ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.009,
+     "pred": 0,
+     "p_dur": [
+      0.927,
+      0.031,
+      0.042
+     ]
+    },
+    {
+     "text": "が",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.033,
+     "pred": 0,
+     "p_dur": [
+      0.934,
+      0.061,
+      0.005
+     ]
+    },
+    {
+     "text": "ギリギリ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.004,
+     "pred": 0,
+     "p_dur": [
+      0.95,
+      0.045,
+      0.005
+     ]
+    },
+    {
+     "text": "で",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.038,
+     "pred": 0,
+     "p_dur": [
+      0.931,
+      0.063,
+      0.006
+     ]
+    },
+    {
+     "text": "勝",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.0,
+     "pred": 0,
+     "p_dur": [
+      0.881,
+      0.085,
+      0.034
+     ]
+    },
+    {
+     "text": "った",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.011,
+     "pred": 0,
+     "p_dur": [
+      0.75,
+      0.17,
+      0.08
+     ]
+    },
+    {
+     "text": "瞬",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.0,
+     "pred": 0,
+     "p_dur": [
+      0.835,
+      0.119,
+      0.046
+     ]
+    },
+    {
+     "text": "間、",
+     "lang": "L1",
+     "y_sw": 1,
+     "y_dur": "7+",
+     "p": 0.287,
+     "pred": 0,
+     "p_dur": [
+      0.106,
+      0.238,
+      0.656
+     ]
+    },
+    {
+     "text": "she ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.0,
+     "pred": 0,
+     "p_dur": [
+      0.086,
+      0.464,
+      0.45
+     ]
+    },
+    {
+     "text": "felt ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.004,
+     "pred": 0,
+     "p_dur": [
+      0.078,
+      0.507,
+      0.415
+     ]
+    },
+    {
+     "text": "her ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.001,
+     "pred": 0,
+     "p_dur": [
+      0.557,
+      0.293,
+      0.15
+     ]
+    },
+    {
+     "text": "heart ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.003,
+     "pred": 0,
+     "p_dur": [
+      0.173,
+      0.532,
+      0.295
+     ]
+    },
+    {
+     "text": "race ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.107,
+     "pred": 0,
+     "p_dur": [
+      0.099,
+      0.648,
+      0.254
+     ]
+    },
+    {
+     "text": "with ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.001,
+     "pred": 0,
+     "p_dur": [
+      0.504,
+      0.345,
+      0.151
+     ]
+    },
+    {
+     "text": "excitement.",
+     "lang": "L2",
+     "y_sw": -1,
+     "y_dur": null
+    }
+   ]
+  },
+  {
+   "strata": "Korean-English",
+   "label": "all switches right",
+   "l1": "Korean",
+   "l2": "English",
+   "words": [
+    {
+     "text": "그의 ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.015,
+     "pred": 0,
+     "p_dur": [
+      0.946,
+      0.05,
+      0.004
+     ]
+    },
+    {
+     "text": "죽음이 ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.011,
+     "pred": 0,
+     "p_dur": [
+      0.88,
+      0.111,
+      0.009
+     ]
+    },
+    {
+     "text": "많은 ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.001,
+     "pred": 0,
+     "p_dur": [
+      0.977,
+      0.022,
+      0.001
+     ]
+    },
+    {
+     "text": "팬들에게도 ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.014,
+     "pred": 0,
+     "p_dur": [
+      0.861,
+      0.13,
+      0.009
+     ]
+    },
+    {
+     "text": "영향을 ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.0,
+     "pred": 0,
+     "p_dur": [
+      0.86,
+      0.127,
+      0.013
+     ]
+    },
+    {
+     "text": "줬죠. ",
+     "lang": "L1",
+     "y_sw": 1,
+     "y_dur": "7+",
+     "p": 0.995,
+     "pred": 1,
+     "p_dur": [
+      0.006,
+      0.087,
+      0.907
+     ]
+    },
+    {
+     "text": "Many ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.0,
+     "pred": 0,
+     "p_dur": [
+      0.925,
+      0.025,
+      0.05
+     ]
+    },
+    {
+     "text": "people ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.0,
+     "pred": 0,
+     "p_dur": [
+      0.295,
+      0.15,
+      0.555
+     ]
+    },
+    {
+     "text": "around ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.0,
+     "pred": 0,
+     "p_dur": [
+      0.934,
+      0.028,
+      0.039
+     ]
+    },
+    {
+     "text": "the ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.001,
+     "pred": 0,
+     "p_dur": [
+      0.977,
+      0.012,
+      0.011
+     ]
+    },
+    {
+     "text": "world ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.0,
+     "pred": 0,
+     "p_dur": [
+      0.117,
+      0.177,
+      0.706
+     ]
+    },
+    {
+     "text": "will ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.0,
+     "pred": 0,
+     "p_dur": [
+      0.881,
+      0.056,
+      0.063
+     ]
+    },
+    {
+     "text": "be ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.0,
+     "pred": 0,
+     "p_dur": [
+      0.691,
+      0.229,
+      0.08
+     ]
+    },
+    {
+     "text": "thinking ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.0,
+     "pred": 0,
+     "p_dur": [
+      0.39,
+      0.246,
+      0.365
+     ]
+    },
+    {
+     "text": "of ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.0,
+     "pred": 0,
+     "p_dur": [
+      0.784,
+      0.146,
+      0.07
+     ]
+    },
+    {
+     "text": "him ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.0,
+     "pred": 0,
+     "p_dur": [
+      0.324,
+      0.475,
+      0.202
+     ]
+    },
+    {
+     "text": "on ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.0,
+     "pred": 0,
+     "p_dur": [
+      0.873,
+      0.108,
+      0.019
+     ]
+    },
+    {
+     "text": "the ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.0,
+     "pred": 0,
+     "p_dur": [
+      0.932,
+      0.061,
+      0.006
+     ]
+    },
+    {
+     "text": "anniversary.",
+     "lang": "L2",
+     "y_sw": -1,
+     "y_dur": null
+    }
+   ]
+  },
+  {
+   "strata": "Korean-English",
+   "label": "with a mistake",
+   "l1": "Korean",
+   "l2": "English",
+   "words": [
+    {
+     "text": "소니가 ",
+     "lang": "L1",
+     "y_sw": 1,
+     "y_dur": "1-2",
+     "p": 0.159,
+     "pred": 0,
+     "p_dur": [
+      0.509,
+      0.485,
+      0.007
+     ]
+    },
+    {
+     "text": "AI",
+     "lang": "L2",
+     "y_sw": 1,
+     "y_dur": "3-6",
+     "p": 0.967,
+     "pred": 1,
+     "p_dur": [
+      0.05,
+      0.718,
+      0.232
+     ]
+    },
+    {
+     "text": "로 ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.011,
+     "pred": 0,
+     "p_dur": [
+      0.938,
+      0.061,
+      0.001
+     ]
+    },
+    {
+     "text": "알로이를 ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.001,
+     "pred": 0,
+     "p_dur": [
+      0.961,
+      0.038,
+      0.001
+     ]
+    },
+    {
+     "text": "만든 ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.002,
+     "pred": 0,
+     "p_dur": [
+      0.921,
+      0.07,
+      0.009
+     ]
+    },
+    {
+     "text": "건 ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.03,
+     "pred": 0,
+     "p_dur": [
+      0.894,
+      0.087,
+      0.019
+     ]
+    },
+    {
+     "text": "아이러니였지, ",
+     "lang": "L1",
+     "y_sw": 1,
+     "y_dur": "1-2",
+     "p": 0.993,
+     "pred": 1,
+     "p_dur": [
+      0.856,
+      0.083,
+      0.061
+     ]
+    },
+    {
+     "text": "right?",
+     "lang": "L2",
+     "y_sw": -1,
+     "y_dur": null
+    }
+   ]
+  },
+  {
+   "strata": "Malay-English",
+   "label": "all switches right",
+   "l1": "Malay",
+   "l2": "English",
+   "words": [
+    {
+     "text": "Pemilik ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.115,
+     "pred": 0,
+     "p_dur": [
+      0.923,
+      0.067,
+      0.01
+     ]
+    },
+    {
+     "text": "syarikat ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.117,
+     "pred": 0,
+     "p_dur": [
+      0.913,
+      0.066,
+      0.021
+     ]
+    },
+    {
+     "text": "itu ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.024,
+     "pred": 0,
+     "p_dur": [
+      0.627,
+      0.18,
+      0.193
+     ]
+    },
+    {
+     "text": "akan ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.034,
+     "pred": 0,
+     "p_dur": [
+      0.637,
+      0.267,
+      0.096
+     ]
+    },
+    {
+     "text": "mempertimbangkan ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.029,
+     "pred": 0,
+     "p_dur": [
+      0.495,
+      0.37,
+      0.136
+     ]
+    },
+    {
+     "text": "strategi ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.033,
+     "pred": 0,
+     "p_dur": [
+      0.738,
+      0.168,
+      0.093
+     ]
+    },
+    {
+     "text": "perniagaan ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.012,
+     "pred": 0,
+     "p_dur": [
+      0.586,
+      0.235,
+      0.179
+     ]
+    },
+    {
+     "text": "baru ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.025,
+     "pred": 0,
+     "p_dur": [
+      0.181,
+      0.45,
+      0.368
+     ]
+    },
+    {
+     "text": "selepas ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.025,
+     "pred": 0,
+     "p_dur": [
+      0.311,
+      0.292,
+      0.396
+     ]
+    },
+    {
+     "text": "kes ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.071,
+     "pred": 0,
+     "p_dur": [
+      0.776,
+      0.143,
+      0.081
+     ]
+    },
+    {
+     "text": "ini ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.055,
+     "pred": 0,
+     "p_dur": [
+      0.153,
+      0.303,
+      0.544
+     ]
+    },
+    {
+     "text": "selesai, ",
+     "lang": "L1",
+     "y_sw": 1,
+     "y_dur": "1-2",
+     "p": 0.858,
+     "pred": 1,
+     "p_dur": [
+      0.478,
+      0.134,
+      0.388
+     ]
+    },
+    {
+     "text": "right?",
+     "lang": "L2",
+     "y_sw": -1,
+     "y_dur": null
+    }
+   ]
+  },
+  {
+   "strata": "Malay-English",
+   "label": "with a mistake",
+   "l1": "Malay",
+   "l2": "English",
+   "words": [
+    {
+     "text": "Pada ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.009,
+     "pred": 0,
+     "p_dur": [
+      0.891,
+      0.077,
+      0.032
+     ]
+    },
+    {
+     "text": "bulan ",
+     "lang": "L1",
+     "y_sw": 1,
+     "y_dur": "1-2",
+     "p": 0.009,
+     "pred": 0,
+     "p_dur": [
+      0.895,
+      0.051,
+      0.055
+     ]
+    },
+    {
+     "text": "lunar ",
+     "lang": "L2",
+     "y_sw": 1,
+     "y_dur": "7+",
+     "p": 0.022,
+     "pred": 0,
+     "p_dur": [
+      0.767,
+      0.126,
+      0.106
+     ]
+    },
+    {
+     "text": "kedua ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.002,
+     "pred": 0,
+     "p_dur": [
+      0.808,
+      0.1,
+      0.092
+     ]
+    },
+    {
+     "text": "tahun ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.004,
+     "pred": 0,
+     "p_dur": [
+      0.878,
+      0.051,
+      0.071
+     ]
+    },
+    {
+     "text": "Ular ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.046,
+     "pred": 0,
+     "p_dur": [
+      0.721,
+      0.134,
+      0.145
+     ]
+    },
+    {
+     "text": "ini, ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.084,
+     "pred": 0,
+     "p_dur": [
+      0.392,
+      0.202,
+      0.406
+     ]
+    },
+    {
+     "text": "terdapat ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.027,
+     "pred": 0,
+     "p_dur": [
+      0.694,
+      0.22,
+      0.086
+     ]
+    },
+    {
+     "text": "banyak ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.04,
+     "pred": 0,
+     "p_dur": [
+      0.816,
+      0.116,
+      0.068
+     ]
+    },
+    {
+     "text": "perubahan ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.006,
+     "pred": 0,
+     "p_dur": [
+      0.7,
+      0.171,
+      0.128
+     ]
+    },
+    {
+     "text": "dalam ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.039,
+     "pred": 0,
+     "p_dur": [
+      0.673,
+      0.171,
+      0.156
+     ]
+    },
+    {
+     "text": "tenaga ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.015,
+     "pred": 0,
+     "p_dur": [
+      0.633,
+      0.133,
+      0.234
+     ]
+    },
+    {
+     "text": "kosmik, ",
+     "lang": "L1",
+     "y_sw": 1,
+     "y_dur": "1-2",
+     "p": 0.725,
+     "pred": 1,
+     "p_dur": [
+      0.44,
+      0.187,
+      0.372
+     ]
+    },
+    {
+     "text": "right?",
+     "lang": "L2",
+     "y_sw": -1,
+     "y_dur": null
+    }
+   ]
+  },
+  {
+   "strata": "Philippines-English",
+   "label": "all switches right",
+   "l1": "Philippines",
+   "l2": "English",
+   "words": [
+    {
+     "text": "Inaasahan ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.003,
+     "pred": 0,
+     "p_dur": [
+      0.829,
+      0.086,
+      0.085
+     ]
+    },
+    {
+     "text": "ng ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.191,
+     "pred": 0,
+     "p_dur": [
+      0.867,
+      0.099,
+      0.034
+     ]
+    },
+    {
+     "text": "mga ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.183,
+     "pred": 0,
+     "p_dur": [
+      0.891,
+      0.077,
+      0.032
+     ]
+    },
+    {
+     "text": "doktor ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.019,
+     "pred": 0,
+     "p_dur": [
+      0.622,
+      0.228,
+      0.15
+     ]
+    },
+    {
+     "text": "na ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.04,
+     "pred": 0,
+     "p_dur": [
+      0.723,
+      0.137,
+      0.14
+     ]
+    },
+    {
+     "text": "mas ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.079,
+     "pred": 0,
+     "p_dur": [
+      0.904,
+      0.048,
+      0.048
+     ]
+    },
+    {
+     "text": "magiging ",
+     "lang": "L1",
+     "y_sw": 1,
+     "y_dur": "1-2",
+     "p": 0.366,
+     "pred": 1,
+     "p_dur": [
+      0.888,
+      0.067,
+      0.045
+     ]
+    },
+    {
+     "text": "effective ",
+     "lang": "L2",
+     "y_sw": 1,
+     "y_dur": "3-6",
+     "p": 0.948,
+     "pred": 1,
+     "p_dur": [
+      0.573,
+      0.365,
+      0.062
+     ]
+    },
+    {
+     "text": "ito ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.037,
+     "pred": 0,
+     "p_dur": [
+      0.151,
+      0.531,
+      0.319
+     ]
+    },
+    {
+     "text": "sa ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.337,
+     "pred": 0,
+     "p_dur": [
+      0.575,
+      0.233,
+      0.191
+     ]
+    },
+    {
+     "text": "mga ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.305,
+     "pred": 0,
+     "p_dur": [
+      0.656,
+      0.163,
+      0.181
+     ]
+    },
+    {
+     "text": "pasyente, ",
+     "lang": "L1",
+     "y_sw": 1,
+     "y_dur": "1-2",
+     "p": 0.867,
+     "pred": 1,
+     "p_dur": [
+      0.762,
+      0.135,
+      0.103
+     ]
+    },
+    {
+     "text": "you ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.0,
+     "pred": 0,
+     "p_dur": [
+      0.958,
+      0.039,
+      0.004
+     ]
+    },
+    {
+     "text": "know?",
+     "lang": "L2",
+     "y_sw": -1,
+     "y_dur": null
+    }
+   ]
+  },
+  {
+   "strata": "Philippines-English",
+   "label": "with a mistake",
+   "l1": "Philippines",
+   "l2": "English",
+   "words": [
+    {
+     "text": "Minsan ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.022,
+     "pred": 0,
+     "p_dur": [
+      0.925,
+      0.052,
+      0.023
+     ]
+    },
+    {
+     "text": "napapagod ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.011,
+     "pred": 0,
+     "p_dur": [
+      0.697,
+      0.166,
+      0.138
+     ]
+    },
+    {
+     "text": "din ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.009,
+     "pred": 0,
+     "p_dur": [
+      0.797,
+      0.13,
+      0.073
+     ]
+    },
+    {
+     "text": "siya, ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.415,
+     "pred": 1,
+     "p_dur": [
+      0.396,
+      0.245,
+      0.359
+     ]
+    },
+    {
+     "text": "pero ",
+     "lang": "L1",
+     "y_sw": 1,
+     "y_dur": "1-2",
+     "p": 0.295,
+     "pred": 0,
+     "p_dur": [
+      0.219,
+      0.252,
+      0.529
+     ]
+    },
+    {
+     "text": "worth ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.045,
+     "pred": 0,
+     "p_dur": [
+      0.652,
+      0.308,
+      0.041
+     ]
+    },
+    {
+     "text": "it ",
+     "lang": "L2",
+     "y_sw": 1,
+     "y_dur": "1-2",
+     "p": 0.778,
+     "pred": 1,
+     "p_dur": [
+      0.633,
+      0.335,
+      0.031
+     ]
+    },
+    {
+     "text": "naman, ",
+     "lang": "L1",
+     "y_sw": 1,
+     "y_dur": "1-2",
+     "p": 0.876,
+     "pred": 1,
+     "p_dur": [
+      0.87,
+      0.113,
+      0.017
+     ]
+    },
+    {
+     "text": "trust ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.01,
+     "pred": 0,
+     "p_dur": [
+      0.944,
+      0.055,
+      0.001
+     ]
+    },
+    {
+     "text": "me!",
+     "lang": "L2",
+     "y_sw": -1,
+     "y_dur": null
+    }
+   ]
+  },
+  {
+   "strata": "Russian-English",
+   "label": "all switches right",
+   "l1": "Russian",
+   "l2": "English",
+   "words": [
+    {
+     "text": "Никогда ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.002,
+     "pred": 0,
+     "p_dur": [
+      0.871,
+      0.088,
+      0.041
+     ]
+    },
+    {
+     "text": "не ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.008,
+     "pred": 0,
+     "p_dur": [
+      0.822,
+      0.127,
+      0.051
+     ]
+    },
+    {
+     "text": "думал, ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.0,
+     "pred": 0,
+     "p_dur": [
+      0.111,
+      0.091,
+      0.799
+     ]
+    },
+    {
+     "text": "что ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.049,
+     "pred": 0,
+     "p_dur": [
+      0.657,
+      0.208,
+      0.134
+     ]
+    },
+    {
+     "text": "футбол ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.03,
+     "pred": 0,
+     "p_dur": [
+      0.351,
+      0.438,
+      0.211
+     ]
+    },
+    {
+     "text": "может ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.006,
+     "pred": 0,
+     "p_dur": [
+      0.433,
+      0.51,
+      0.057
+     ]
+    },
+    {
+     "text": "выглядеть ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.025,
+     "pred": 0,
+     "p_dur": [
+      0.715,
+      0.244,
+      0.041
+     ]
+    },
+    {
+     "text": "так ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.036,
+     "pred": 0,
+     "p_dur": [
+      0.745,
+      0.168,
+      0.087
+     ]
+    },
+    {
+     "text": "круто, ",
+     "lang": "L1",
+     "y_sw": 1,
+     "y_dur": "1-2",
+     "p": 0.9,
+     "pred": 1,
+     "p_dur": [
+      0.825,
+      0.117,
+      0.058
+     ]
+    },
+    {
+     "text": "seriously.",
+     "lang": "L2",
+     "y_sw": -1,
+     "y_dur": null
+    }
+   ]
+  },
+  {
+   "strata": "Russian-English",
+   "label": "with a mistake",
+   "l1": "Russian",
+   "l2": "English",
+   "words": [
+    {
+     "text": "Как ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.005,
+     "pred": 0,
+     "p_dur": [
+      0.759,
+      0.154,
+      0.087
+     ]
+    },
+    {
+     "text": "врач, ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.02,
+     "pred": 0,
+     "p_dur": [
+      0.1,
+      0.162,
+      0.738
+     ]
+    },
+    {
+     "text": "я ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.009,
+     "pred": 0,
+     "p_dur": [
+      0.278,
+      0.272,
+      0.45
+     ]
+    },
+    {
+     "text": "обычно ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.008,
+     "pred": 0,
+     "p_dur": [
+      0.39,
+      0.398,
+      0.212
+     ]
+    },
+    {
+     "text": "не ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.004,
+     "pred": 0,
+     "p_dur": [
+      0.501,
+      0.297,
+      0.202
+     ]
+    },
+    {
+     "text": "интересуюсь ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.009,
+     "pred": 0,
+     "p_dur": [
+      0.82,
+      0.147,
+      0.034
+     ]
+    },
+    {
+     "text": "финансами, ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.616,
+     "pred": 1,
+     "p_dur": [
+      0.378,
+      0.191,
+      0.431
+     ]
+    },
+    {
+     "text": "но ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.133,
+     "pred": 0,
+     "p_dur": [
+      0.28,
+      0.184,
+      0.536
+     ]
+    },
+    {
+     "text": "такие ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.03,
+     "pred": 0,
+     "p_dur": [
+      0.822,
+      0.098,
+      0.079
+     ]
+    },
+    {
+     "text": "новости ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.055,
+     "pred": 0,
+     "p_dur": [
+      0.211,
+      0.576,
+      0.213
+     ]
+    },
+    {
+     "text": "вызывают ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.045,
+     "pred": 0,
+     "p_dur": [
+      0.75,
+      0.205,
+      0.045
+     ]
+    },
+    {
+     "text": "у ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.003,
+     "pred": 0,
+     "p_dur": [
+      0.719,
+      0.162,
+      0.119
+     ]
+    },
+    {
+     "text": "меня ",
+     "lang": "L1",
+     "y_sw": 1,
+     "y_dur": "1-2",
+     "p": 0.047,
+     "pred": 0,
+     "p_dur": [
+      0.836,
+      0.13,
+      0.034
+     ]
+    },
+    {
+     "text": "genuine ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.029,
+     "pred": 0,
+     "p_dur": [
+      0.589,
+      0.347,
+      0.064
+     ]
+    },
+    {
+     "text": "curiosity.",
+     "lang": "L2",
+     "y_sw": -1,
+     "y_dur": null
+    }
+   ]
+  },
+  {
+   "strata": "Spanish-English",
+   "label": "all switches right",
+   "l1": "Spanish",
+   "l2": "English",
+   "words": [
+    {
+     "text": "La ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.012,
+     "pred": 0,
+     "p_dur": [
+      0.942,
+      0.045,
+      0.013
+     ]
+    },
+    {
+     "text": "gente ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.001,
+     "pred": 0,
+     "p_dur": [
+      0.856,
+      0.071,
+      0.074
+     ]
+    },
+    {
+     "text": "buscaba ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.01,
+     "pred": 0,
+     "p_dur": [
+      0.791,
+      0.159,
+      0.05
+     ]
+    },
+    {
+     "text": "esperanza ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.005,
+     "pred": 0,
+     "p_dur": [
+      0.247,
+      0.543,
+      0.21
+     ]
+    },
+    {
+     "text": "en ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.013,
+     "pred": 0,
+     "p_dur": [
+      0.599,
+      0.234,
+      0.166
+     ]
+    },
+    {
+     "text": "tiempos ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.001,
+     "pred": 0,
+     "p_dur": [
+      0.805,
+      0.098,
+      0.098
+     ]
+    },
+    {
+     "text": "de ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.083,
+     "pred": 0,
+     "p_dur": [
+      0.804,
+      0.133,
+      0.063
+     ]
+    },
+    {
+     "text": "incertidumbre, ",
+     "lang": "L1",
+     "y_sw": 1,
+     "y_dur": "3-6",
+     "p": 0.865,
+     "pred": 1,
+     "p_dur": [
+      0.72,
+      0.159,
+      0.121
+     ]
+    },
+    {
+     "text": "what ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.0,
+     "pred": 0,
+     "p_dur": [
+      0.756,
+      0.186,
+      0.057
+     ]
+    },
+    {
+     "text": "a ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.003,
+     "pred": 0,
+     "p_dur": [
+      0.93,
+      0.057,
+      0.013
+     ]
+    },
+    {
+     "text": "time!",
+     "lang": "L2",
+     "y_sw": -1,
+     "y_dur": null
+    }
+   ]
+  },
+  {
+   "strata": "Spanish-English",
+   "label": "with a mistake",
+   "l1": "Spanish",
+   "l2": "English",
+   "words": [
+    {
+     "text": "Los ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.108,
+     "pred": 0,
+     "p_dur": [
+      0.984,
+      0.013,
+      0.003
+     ]
+    },
+    {
+     "text": "aficionados ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.004,
+     "pred": 0,
+     "p_dur": [
+      0.881,
+      0.079,
+      0.04
+     ]
+    },
+    {
+     "text": "estaban ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.004,
+     "pred": 0,
+     "p_dur": [
+      0.788,
+      0.136,
+      0.076
+     ]
+    },
+    {
+     "text": "nerviosos ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.008,
+     "pred": 0,
+     "p_dur": [
+      0.119,
+      0.513,
+      0.368
+     ]
+    },
+    {
+     "text": "todo ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.001,
+     "pred": 0,
+     "p_dur": [
+      0.822,
+      0.121,
+      0.058
+     ]
+    },
+    {
+     "text": "el ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.004,
+     "pred": 0,
+     "p_dur": [
+      0.651,
+      0.204,
+      0.145
+     ]
+    },
+    {
+     "text": "tiempo, ",
+     "lang": "L1",
+     "y_sw": 1,
+     "y_dur": "1-2",
+     "p": 0.931,
+     "pred": 1,
+     "p_dur": [
+      0.857,
+      0.103,
+      0.04
+     ]
+    },
+    {
+     "text": "especially ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.151,
+     "pred": 0,
+     "p_dur": [
+      0.079,
+      0.509,
+      0.412
+     ]
+    },
+    {
+     "text": "after ",
+     "lang": "L2",
+     "y_sw": 1,
+     "y_dur": "7+",
+     "p": 0.049,
+     "pred": 0,
+     "p_dur": [
+      0.257,
+      0.498,
+      0.244
+     ]
+    },
+    {
+     "text": "el ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.163,
+     "pred": 0,
+     "p_dur": [
+      0.538,
+      0.393,
+      0.069
+     ]
+    },
+    {
+     "text": "tercer ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.093,
+     "pred": 0,
+     "p_dur": [
+      0.928,
+      0.065,
+      0.006
+     ]
+    },
+    {
+     "text": "cuarto, ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.238,
+     "pred": 0,
+     "p_dur": [
+      0.671,
+      0.303,
+      0.026
+     ]
+    },
+    {
+     "text": "pero ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.26,
+     "pred": 0,
+     "p_dur": [
+      0.49,
+      0.352,
+      0.159
+     ]
+    },
+    {
+     "text": "al ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.011,
+     "pred": 0,
+     "p_dur": [
+      0.883,
+      0.099,
+      0.017
+     ]
+    },
+    {
+     "text": "final ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.147,
+     "pred": 0,
+     "p_dur": [
+      0.399,
+      0.545,
+      0.056
+     ]
+    },
+    {
+     "text": "celebraron ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.037,
+     "pred": 0,
+     "p_dur": [
+      0.663,
+      0.295,
+      0.042
+     ]
+    },
+    {
+     "text": "mucho.",
+     "lang": "L1",
+     "y_sw": -1,
+     "y_dur": null
+    }
+   ]
+  },
+  {
+   "strata": "Vietnamese-English",
+   "label": "all switches right",
+   "l1": "Vietnamese",
+   "l2": "English",
+   "words": [
+    {
+     "text": "Có ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.001,
+     "pred": 0,
+     "p_dur": [
+      0.958,
+      0.038,
+      0.004
+     ]
+    },
+    {
+     "text": "lẽ ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.015,
+     "pred": 0,
+     "p_dur": [
+      0.938,
+      0.045,
+      0.017
+     ]
+    },
+    {
+     "text": "mình ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.001,
+     "pred": 0,
+     "p_dur": [
+      0.771,
+      0.144,
+      0.085
+     ]
+    },
+    {
+     "text": "sẽ ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.023,
+     "pred": 0,
+     "p_dur": [
+      0.665,
+      0.23,
+      0.105
+     ]
+    },
+    {
+     "text": "chia ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.002,
+     "pred": 0,
+     "p_dur": [
+      0.921,
+      0.067,
+      0.013
+     ]
+    },
+    {
+     "text": "sẻ ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.007,
+     "pred": 0,
+     "p_dur": [
+      0.707,
+      0.218,
+      0.075
+     ]
+    },
+    {
+     "text": "tin ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.0,
+     "pred": 0,
+     "p_dur": [
+      0.84,
+      0.129,
+      0.031
+     ]
+    },
+    {
+     "text": "này ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.004,
+     "pred": 0,
+     "p_dur": [
+      0.571,
+      0.303,
+      0.125
+     ]
+    },
+    {
+     "text": "cho ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.011,
+     "pred": 0,
+     "p_dur": [
+      0.725,
+      0.172,
+      0.103
+     ]
+    },
+    {
+     "text": "đồng ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.002,
+     "pred": 0,
+     "p_dur": [
+      0.936,
+      0.038,
+      0.026
+     ]
+    },
+    {
+     "text": "nghiệp, ",
+     "lang": "L1",
+     "y_sw": 1,
+     "y_dur": "1-2",
+     "p": 0.929,
+     "pred": 1,
+     "p_dur": [
+      0.789,
+      0.118,
+      0.093
+     ]
+    },
+    {
+     "text": "you ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.0,
+     "pred": 0,
+     "p_dur": [
+      0.856,
+      0.125,
+      0.019
+     ]
+    },
+    {
+     "text": "know?",
+     "lang": "L2",
+     "y_sw": -1,
+     "y_dur": null
+    }
+   ]
+  },
+  {
+   "strata": "Vietnamese-English",
+   "label": "with a mistake",
+   "l1": "Vietnamese",
+   "l2": "English",
+   "words": [
+    {
+     "text": "Đúng ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.001,
+     "pred": 0,
+     "p_dur": [
+      0.973,
+      0.022,
+      0.005
+     ]
+    },
+    {
+     "text": "vậy, ",
+     "lang": "L1",
+     "y_sw": 1,
+     "y_dur": "1-2",
+     "p": 0.092,
+     "pred": 0,
+     "p_dur": [
+      0.487,
+      0.205,
+      0.308
+     ]
+    },
+    {
+     "text": "mortgage ",
+     "lang": "L2",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.139,
+     "pred": 0,
+     "p_dur": [
+      0.211,
+      0.31,
+      0.479
+     ]
+    },
+    {
+     "text": "applications ",
+     "lang": "L2",
+     "y_sw": 1,
+     "y_dur": "3-6",
+     "p": 0.636,
+     "pred": 1,
+     "p_dur": [
+      0.163,
+      0.348,
+      0.488
+     ]
+    },
+    {
+     "text": "đã ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.013,
+     "pred": 0,
+     "p_dur": [
+      0.822,
+      0.151,
+      0.027
+     ]
+    },
+    {
+     "text": "giảm ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.014,
+     "pred": 0,
+     "p_dur": [
+      0.803,
+      0.144,
+      0.053
+     ]
+    },
+    {
+     "text": "mạnh ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.003,
+     "pred": 0,
+     "p_dur": [
+      0.745,
+      0.199,
+      0.056
+     ]
+    },
+    {
+     "text": "tuần ",
+     "lang": "L1",
+     "y_sw": 0,
+     "y_dur": null,
+     "p": 0.0,
+     "pred": 0,
+     "p_dur": [
+      0.846,
+      0.098,
+      0.056
+     ]
+    },
+    {
+     "text": "trước.",
+     "lang": "L1",
+     "y_sw": -1,
+     "y_dur": null
+    }
+   ]
+  }
+ ]
+}
