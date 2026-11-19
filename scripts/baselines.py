@@ -47,8 +47,9 @@ COLUMNS = ["row_id", "sent_idx", "strata", "split", "first_language", "second_la
            "tokens", "langs", "lid_source", "y_sw", "y_dur"]
 
 
-def build(df: pd.DataFrame) -> dict[str, np.ndarray | list]:
-    """Features, keys and labels over all target positions of the given sentences."""
+def build(df: pd.DataFrame, lexical: bool = True) -> dict[str, np.ndarray | list]:
+    """Features, keys and labels over all target positions of the given sentences
+    (lexical=False skips the word features, which only the lexical baseline uses)."""
     X, out = [], {k: [] for k in ("row_id", "sent_idx", "word_pos", "strata", "y_sw", "y_dur", "lex")}
     for r in df.itertuples(index=False):
         y_sw, y_dur, tokens = list(r.y_sw), list(r.y_dur), list(r.tokens)
@@ -65,7 +66,8 @@ def build(df: pd.DataFrame) -> dict[str, np.ndarray | list]:
             out["strata"].append(r.strata)
             out["y_sw"].append(y_sw[t])
             out["y_dur"].append(y_dur[t])
-            out["lex"].append(lexical_features(tokens, t))
+            if lexical:
+                out["lex"].append(lexical_features(tokens, t))
     data = {k: (v if k == "lex" else np.array(v)) for k, v in out.items()}
     data["X"] = as_array(X)
     return data
@@ -106,16 +108,23 @@ class LogReg:
     def __init__(self, l2: float = 1e-4, max_iter: int = 200, seed: int = 0):
         self.l2, self.max_iter, self.seed = l2, max_iter, seed
 
-    def fit(self, X: np.ndarray, y: np.ndarray) -> "LogReg":
+    def fit(self, X: np.ndarray, y: np.ndarray, sample_weight: np.ndarray | None = None) -> "LogReg":
+        """sample_weight: a count per row, so identical rows can be fitted once with their count; the
+        objective is then exactly the mean loss over the expanded rows."""
         torch.manual_seed(self.seed)
         X, y = torch.from_numpy(X), torch.from_numpy(y.astype(np.int64))
+        w = None if sample_weight is None else torch.from_numpy(np.asarray(sample_weight, dtype=np.float64)).float()
         self.n_classes = int(y.max()) + 1
         self.layer = torch.nn.Linear(X.shape[1], self.n_classes)
         opt = torch.optim.LBFGS(self.layer.parameters(), max_iter=self.max_iter, line_search_fn="strong_wolfe")
 
         def closure():
             opt.zero_grad()
-            loss = torch.nn.functional.cross_entropy(self.layer(X), y) + self.l2 * self.layer.weight.pow(2).sum()
+            if w is None:
+                ce = torch.nn.functional.cross_entropy(self.layer(X), y)
+            else:
+                ce = (torch.nn.functional.cross_entropy(self.layer(X), y, reduction="none") * w).sum() / w.sum()
+            loss = ce + self.l2 * self.layer.weight.pow(2).sum()
             loss.backward()
             return loss
 

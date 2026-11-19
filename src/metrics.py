@@ -18,11 +18,12 @@ from sklearn.metrics import average_precision_score, confusion_matrix, f1_score,
 from src.labels import DURATION_NAMES, IGNORE
 
 
-def best_threshold(y_true: np.ndarray, p_switch: np.ndarray) -> float:
-    """Threshold maximizing switch F1. Choose it on training data, never on the evaluated split."""
+def best_threshold(y_true: np.ndarray, p_switch: np.ndarray, sample_weight: np.ndarray | None = None) -> float:
+    """Threshold maximizing switch F1. Choose it on training data, never on the evaluated split.
+    sample_weight: a count per row when identical rows are grouped."""
     from sklearn.metrics import precision_recall_curve
 
-    prec, rec, thr = precision_recall_curve(y_true, p_switch)
+    prec, rec, thr = precision_recall_curve(y_true, p_switch, sample_weight=sample_weight)
     f1 = 2 * prec[:-1] * rec[:-1] / np.clip(prec[:-1] + rec[:-1], 1e-12, None)
     return float(thr[int(np.argmax(f1))]) if len(thr) else 0.5
 
