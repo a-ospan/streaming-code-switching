@@ -68,6 +68,8 @@ week 12 alignment fix (runs tagged `_align2`).
 - **Why pairs differ.** Correlations with switch properties and recall standardized over switch types
   (`results/analysis/week12/`).
 - **Error taxonomy and examples** (`results/analysis/week13/`) and an **interactive demo** (`demo/`).
+- **Live demo** (notebook step 18): type your own sentence on Colab and the final XGLM model forecasts, at every
+  word, whether the next word will switch and for how long (`src/live.py`, tested in `tests/test_live.py`).
 
 Details: `results/comparisons/` (`*_align2` are the corrected comparisons), `results/analysis/`,
 `results/tuning/`. Reports: `reports/final_acm/Team10_Final_Report.pdf` (final),
@@ -87,6 +89,7 @@ src/                   reusable modules
   features.py          prefix-only baseline features, including the last-two-words features
   metrics.py           per-stratum and macro metrics, sigma of F1, confusion matrix
   model.py             causal dual-head predictor (XLM-R with causal mask, or XGLM)
+  live.py              forecasts for typed text, word by word (live demo)
   resources/           romanized Hindi word list (built from the corpus)
 scripts/               runnable entry points
   prepare_data.py      tokenize, tag, label and split the whole corpus
@@ -104,7 +107,7 @@ scripts/               runnable entry points
   lid_check.py         hand-validation sheets for the language tags, and their scoring
   build_roman_hindi_lexicon.py, make_report_figures.py, make_paper_figures.py, make_update2_figures.py,
   make_final_figures.py
-tests/                 73 pytest tests (labels, splits, no-lookahead, alignment, features, model, metrics,
+tests/                 81 pytest tests (labels, splits, no-lookahead, alignment, features, model, metrics,
                        comparison, baselines)
 notebooks/
   weeks4-6_pipeline.ipynb   the whole weeks 4-6 pipeline in one self-contained notebook
@@ -126,7 +129,7 @@ pip install -r requirements.txt
 huggingface-cli login                 # once; the dataset is gated
 python -m scripts.prepare_data        # about 10 minutes; reuses the committed splits
 python -m scripts.baselines --models majority logreg lexical   # about 4 minutes on a laptop
-python -m pytest -q tests             # 73 tests, about 2 minutes
+python -m pytest -q tests             # 81 tests, about 2 minutes
 ```
 
 Transformer training needs a GPU: open `notebooks/train_colab.ipynb` in Colab and follow its steps
@@ -161,7 +164,7 @@ To rebuild a report, compile its `main.tex` in `reports/final_acm/`, `reports/up
 1. `prepare_data` (data, labels, fixed splits), then `pytest`.
 2. `baselines` (validation and test predictions).
 3. Colab notebook: setup and checks (steps 1 to 8), first full runs (9 and 10), loss tuning (13), final runs
-   (14), test scoring (15), XGLM re-scoring after the alignment fix (16), loss-coefficient ablation (17).
+   (14), test scoring (15), XGLM re-scoring after the alignment fix (16), loss-coefficient ablation (17), live demo (18).
 4. `compare` (shared positions and `--end-to-end`), then the analysis scripts and `make_final_figures`.
 
 ## Conventions
