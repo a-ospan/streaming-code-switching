@@ -290,3 +290,4 @@ reports/final_acm/*.blg
 reports/final_acm/*.out
 reports/final_acm/main.pdf
 reports/final_acm/figures/*.png
+reports/final_submission/*.zip
