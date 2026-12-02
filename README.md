@@ -38,25 +38,40 @@ German-French). Hindi-English is reported as two strata (Devanagari and romanize
 
 ## Results (test split, scored once; macro average over 16 strata)
 
-Scored on the 1,503,105 test positions that every model can score; 95% intervals from a bootstrap over
-conversations; transformers are the mean of 3 seeds (seed spread at most 0.001).
+Scored on the 1,513,819 test positions that every model can score; 95% intervals from a bootstrap over
+conversations; transformers are the mean of 3 seeds (seed spread at most 0.001). XGLM is scored after the
+week 12 alignment fix (runs tagged `_align2`).
 
 | Model | Switch F1 [95% CI] | PR-AUC | sigma of F1 | Duration macro-F1 |
 |---|---|---|---|---|
-| Majority class | 0.000 | 0.118 | n/a | 0.202 |
-| Logistic regression | 0.559 [0.555, 0.563] | 0.534 | 0.080 | 0.534 |
-| Lexical logistic regression | 0.593 [0.589, 0.597] | 0.577 | 0.064 | 0.545 |
-| XLM-R (causal mask) | 0.713 [0.710, 0.717] | 0.773 | 0.064 | 0.598 |
-| **XGLM** | **0.722** [0.719, 0.726] | **0.783** | **0.063** | **0.604** |
+| Majority class | 0.000 | 0.118 | n/a | 0.201 |
+| Logistic regression | 0.558 [0.554, 0.562] | 0.533 | 0.079 | 0.534 |
+| Lexical logistic regression | 0.592 [0.588, 0.596] | 0.576 | 0.062 | 0.545 |
+| XLM-R (causal mask) | 0.713 [0.710, 0.717] | 0.773 | 0.063 | 0.598 |
+| **XGLM** | **0.722** [0.718, 0.725] | **0.782** | **0.062** | **0.604** |
 
-- XGLM minus XLM-R: +0.009 [+0.008, +0.010] switch F1, significant in 11 of 16 strata, never the reverse.
-- End to end (positions a tokenizer cannot score count as misses), the gap shrinks to +0.005, and XLM-R is
-  better in Cantonese, Chinese and Japanese, where XGLM cannot score 3 to 5% of the switch points.
+- XGLM minus XLM-R: +0.009 [+0.007, +0.010] switch F1, on shared positions and end to end alike; XGLM is
+  significantly better in 10 of 16 strata and XLM-R in none.
 - Test results are within 0.003 of validation for every model.
 
-Details: `results/comparisons/` (test and validation comparisons), `results/analysis/week11/` (error
-breakdowns), `results/tuning/week9_summary.csv` (loss tuning). Reports: `reports/update2_acm/Team10_ProjectUpdate2_Report.pdf`
-(Update 2) and `reports/update1_acm/` (Update 1).
+### Changes since Update 2 (weeks 12 to 14)
+
+- **Alignment fix.** Update 2 reported that XGLM could not score 3 to 5% of switch points in Cantonese, Chinese
+  and Japanese. The cause was our alignment (a lone space piece whose offset XGLM reports differently), not the
+  tokenizer. After the fix (`src/streaming.py`, with a test) XGLM loses 0.0% of switch points, and the earlier
+  claim that XLM-R wins in those strata is withdrawn.
+- **Loss-coefficient ablation.** Lowering `lambda_dur` to 0.25 or 0 keeps raising switch F1 while duration F1
+  stays flat: the duration task does not help switch detection (`results/tuning/week12_lambda_dur_grid.csv`).
+  The final models were not retrained.
+- **Full-data baseline.** The logistic regression refit on all 14.4M training positions (exactly, through
+  weighted distinct rows) is no better than on the 838k-position sample.
+- **Why pairs differ.** Correlations with switch properties and recall standardized over switch types
+  (`results/analysis/week12/`).
+- **Error taxonomy and examples** (`results/analysis/week13/`) and an **interactive demo** (`demo/`).
+
+Details: `results/comparisons/` (`*_align2` are the corrected comparisons), `results/analysis/`,
+`results/tuning/`. Reports: `reports/final_acm/Team10_Final_Report.pdf` (final),
+`reports/update2_acm/` (Update 2) and `reports/update1_acm/` (Update 1).
 
 ## Repository layout
 
@@ -80,16 +95,23 @@ scripts/               runnable entry points
   evaluate.py          score a trained run on a split with its saved weights (used once for test)
   compare.py           fair comparison: shared positions or end to end, seeds, bootstrap intervals
   analyze_errors.py    duration per class, switch errors by context, unscorable switch points
+  explain_gaps.py      what explains the gaps between pairs: correlations, standardized recall
+  baseline_full_data.py logistic regression on all training positions (grouped, weighted)
+  error_examples.py    error taxonomy and real examples
+  export_demo_data.py  sentences and precomputed predictions for the demo
   check_real_models.py no-lookahead, padding and learning checks on the real pretrained models
   check_alignment.py   tokenizer alignment report
   lid_check.py         hand-validation sheets for the language tags, and their scoring
-  build_roman_hindi_lexicon.py, make_report_figures.py, make_paper_figures.py, make_update2_figures.py
-tests/                 68 pytest tests (labels, splits, no-lookahead, features, model, metrics, comparison)
+  build_roman_hindi_lexicon.py, make_report_figures.py, make_paper_figures.py, make_update2_figures.py,
+  make_final_figures.py
+tests/                 73 pytest tests (labels, splits, no-lookahead, alignment, features, model, metrics,
+                       comparison, baselines)
 notebooks/
   weeks4-6_pipeline.ipynb   the whole weeks 4-6 pipeline in one self-contained notebook
   train_colab.ipynb         GPU work on Colab: checks, full runs, tuning, final runs, test scoring
 results/               small result files: splits, runs (metrics and configs), comparisons, analysis
-reports/               Update 1 and Update 2 reports (ACM LaTeX source and PDF), slides
+reports/               Update 1, Update 2 and final reports (ACM LaTeX source and PDF), slides
+demo/                  interactive word-by-word demo (open index.html through a local web server)
 ```
 
 Per-position predictions (`results/runs/*/predictions.parquet`) and model weights (`checkpoints/`) are not
@@ -104,7 +126,7 @@ pip install -r requirements.txt
 huggingface-cli login                 # once; the dataset is gated
 python -m scripts.prepare_data        # about 10 minutes; reuses the committed splits
 python -m scripts.baselines --models majority logreg lexical   # about 4 minutes on a laptop
-python -m pytest -q tests             # 68 tests
+python -m pytest -q tests             # 73 tests, about 2 minutes
 ```
 
 Transformer training needs a GPU: open `notebooks/train_colab.ipynb` in Colab and follow its steps
@@ -121,12 +143,26 @@ Comparisons and analyses (laptop, from the saved predictions):
 ```bash
 python -m scripts.compare --name my_comparison --runs logreg_val_seed13 lexical_val_seed13 \
     xlmr_lamdur0.5_s20000_seed13 xglm_lamdur0.5_s20000_seed13           # add --end-to-end for the other view
-python -m scripts.analyze_errors
-python -m scripts.make_update2_figures
+python -m scripts.analyze_errors --comparison val_shared_positions_align2 --out-name week12 \
+    --xglm-tag _align2 --extended-punct
+python -m scripts.explain_gaps
+python -m scripts.baseline_full_data
+python -m scripts.error_examples
+python -m scripts.export_demo_data
+python -m scripts.make_final_figures
+python -m http.server 8765 --directory demo    # then open http://localhost:8765
 ```
 
-To rebuild a report, compile its `main.tex` in `reports/update2_acm/` or `reports/update1_acm/` (pdflatex,
-bibtex, pdflatex twice) or upload that folder to Overleaf.
+To rebuild a report, compile its `main.tex` in `reports/final_acm/`, `reports/update2_acm/` or
+`reports/update1_acm/` (pdflatex, bibtex, pdflatex twice) or upload that folder to Overleaf.
+
+### Order to reproduce everything
+
+1. `prepare_data` (data, labels, fixed splits), then `pytest`.
+2. `baselines` (validation and test predictions).
+3. Colab notebook: setup and checks (steps 1 to 8), first full runs (9 and 10), loss tuning (13), final runs
+   (14), test scoring (15), XGLM re-scoring after the alignment fix (16), loss-coefficient ablation (17).
+4. `compare` (shared positions and `--end-to-end`), then the analysis scripts and `make_final_figures`.
 
 ## Conventions
 
