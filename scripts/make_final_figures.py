@@ -125,8 +125,25 @@ def standardization() -> None:
     save(fig, "standardization")
 
 
+def dataset_table() -> None:
+    """LaTeX table of corpus statistics per stratum (all splits), from results/data_summary.csv."""
+    d = pd.read_csv(RES / "data_summary.csv").groupby("strata")[["sentences", "tokens", "positions", "switches"]].sum()
+    d = d.sort_values("sentences", ascending=False)
+    rows = []
+    for name, r in d.iterrows():
+        rows.append(f"{label(name).replace('–', '--')} & {r.sentences:,} & {r.tokens / 1e3:,.0f}k & "
+                    f"{r.tokens / r.sentences:.1f} & {100 * r.switches / r.positions:.1f}\\% \\\\")
+    tot = d.sum()
+    rows.append("\\midrule")
+    rows.append(f"Total & {tot.sentences:,} & {tot.tokens / 1e6:.1f}M & {tot.tokens / tot.sentences:.1f} & "
+                f"{100 * tot.switches / tot.positions:.1f}\\% \\\\")
+    (OUT.parent / "tables").mkdir(exist_ok=True)
+    (OUT.parent / "tables" / "dataset.tex").write_text("\n".join(rows) + "\n", encoding="utf-8")
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
+    dataset_table()
     pair_f1()
     context()
     lambda_grid()
